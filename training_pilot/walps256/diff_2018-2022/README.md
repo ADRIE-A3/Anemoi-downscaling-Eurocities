@@ -104,3 +104,8 @@ Results: `eval/diff6b_smoke/smoke_check.md`, `smoke_maps_smoke40.png`, `smoke_ma
   comes for free (time-coherent, no own bias), but the EUR-12 12.5 km city signal and biases are copied (night UHI 0.6-0.8 K
   too weak in Lyon/Turin/Marseille); 16_baseline_figures_6b.py v4 (F09 feature-size axis, F10 legend).
 
+
+### 2026-12-02 additions (fine-tune round comparison)
+- `scripts/23_coherent_summary_6c.py` v2 (md5 f4193973): now MERGES into `eval/baseline_6b/coherent_summary_<tag>.json` instead of overwriting; used to add set `jja20_tf` (TEB-fixed target) for all 9 models. v1 copy kept as `scripts/.23_v1_backup.py`.
+- `scripts/28_compare_6c.py` v1 (md5 fe0b0298): plain python3, reads existing summary/coherent/UHI jsons and writes `eval/baseline_6b/compare_6c.md` + `.json` (A hour-by-hour even months vs drift-free and raw target; B jja20 time statistics; C 15-city night UHI). Recomputes nothing.
+- `logs/25_uhi_cities_imf_df.log`: 15-city UHI for diff6c_imf_df_x_parent/jja20 (added to uhi_cities_6c.json).
