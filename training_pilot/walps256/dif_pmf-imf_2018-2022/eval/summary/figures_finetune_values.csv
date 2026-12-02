@@ -1,0 +1,364 @@
+figure,setup,metric,value
+F20,dif_imf,uhi_err_lyon,0.49727296829223633
+F20,dif_imf,uhi_err_milan,0.2190643719264438
+F20,dif_imf,uhi_err_turin,0.4373813016074046
+F20,dif_imf,uhi_err_marseille,-0.013295199189867102
+F20,dif_imf,uhi_err_zurich,0.3738485489572798
+F20,dif_imf,uhi_err_nice,0.1486472146851674
+F20,dif_imf,uhi_err_grenoble,0.2558649437768117
+F20,dif_imf,uhi_err_genoa,0.4353544882365634
+F20,dif_imf,uhi_err_geneva,0.360777429171971
+F20,dif_imf,uhi_err_toulon,0.22279012841837753
+F20,dif_imf,uhi_err_bergamo,0.1832536799567086
+F20,dif_imf,uhi_err_brescia,0.282981710774558
+F20,dif_imf,uhi_err_verona,0.30183976888656616
+F20,dif_imf,uhi_err_avignon,0.23650463989802772
+F20,dif_imf,uhi_err_bern,0.18036146674837372
+F20,imf drift-free,uhi_err_lyon,0.31946884734289993
+F20,imf drift-free,uhi_err_milan,-0.04756990500858871
+F20,imf drift-free,uhi_err_turin,0.49921556881495865
+F20,imf drift-free,uhi_err_marseille,-0.5010445756571633
+F20,imf drift-free,uhi_err_zurich,0.15069574117660522
+F20,imf drift-free,uhi_err_nice,-0.1668544071061271
+F20,imf drift-free,uhi_err_grenoble,0.14959709984915603
+F20,imf drift-free,uhi_err_genoa,-0.44116348028182983
+F20,imf drift-free,uhi_err_geneva,-0.11185961961746216
+F20,imf drift-free,uhi_err_toulon,-0.0620831911052977
+F20,imf drift-free,uhi_err_bergamo,0.150346577167511
+F20,imf drift-free,uhi_err_brescia,-0.4022647844893592
+F20,imf drift-free,uhi_err_verona,-0.3405604830810003
+F20,imf drift-free,uhi_err_avignon,0.5341778823307581
+F20,imf drift-free,uhi_err_bern,0.3035081624984741
+F20,"imf drift-free, AR(1)",uhi_err_lyon,0.1525542650903975
+F20,"imf drift-free, AR(1)",uhi_err_milan,-0.1764451691082547
+F20,"imf drift-free, AR(1)",uhi_err_turin,0.40641466208866683
+F20,"imf drift-free, AR(1)",uhi_err_marseille,-0.569968091590064
+F20,"imf drift-free, AR(1)",uhi_err_zurich,0.16887023619243058
+F20,"imf drift-free, AR(1)",uhi_err_nice,-0.22018825156348099
+F20,"imf drift-free, AR(1)",uhi_err_grenoble,-0.06509840488433838
+F20,"imf drift-free, AR(1)",uhi_err_genoa,-0.403355692114149
+F20,"imf drift-free, AR(1)",uhi_err_geneva,-0.22500181198120117
+F20,"imf drift-free, AR(1)",uhi_err_toulon,-0.1466081397874015
+F20,"imf drift-free, AR(1)",uhi_err_bergamo,0.18436277764184128
+F20,"imf drift-free, AR(1)",uhi_err_brescia,-0.37472835608891075
+F20,"imf drift-free, AR(1)",uhi_err_verona,-0.41566554669822964
+F20,"imf drift-free, AR(1)",uhi_err_avignon,0.5453830701964242
+F20,"imf drift-free, AR(1)",uhi_err_bern,0.20041676930018815
+F20,pmf control on EUR-12,uhi_err_lyon,-0.590503011431013
+F20,pmf control on EUR-12,uhi_err_milan,0.19472309521266373
+F20,pmf control on EUR-12,uhi_err_turin,-0.8293828368186951
+F20,pmf control on EUR-12,uhi_err_marseille,-0.8033935534102576
+F20,pmf control on EUR-12,uhi_err_zurich,0.16243932928357818
+F20,pmf control on EUR-12,uhi_err_nice,-0.6436444989272527
+F20,pmf control on EUR-12,uhi_err_grenoble,-1.4567749670573644
+F20,pmf control on EUR-12,uhi_err_genoa,-0.3602404296398163
+F20,pmf control on EUR-12,uhi_err_geneva,-0.8205362132617406
+F20,pmf control on EUR-12,uhi_err_toulon,-0.47836341602461674
+F20,pmf control on EUR-12,uhi_err_bergamo,0.417777338198253
+F20,pmf control on EUR-12,uhi_err_brescia,-0.22744003364018028
+F20,pmf control on EUR-12,uhi_err_verona,0.3917109966278076
+F20,pmf control on EUR-12,uhi_err_avignon,0.15822400365557
+F20,pmf control on EUR-12,uhi_err_bern,0.17957716328757156
+F20,pmf city-free on EUR-12,uhi_err_lyon,0.816040439265115
+F20,pmf city-free on EUR-12,uhi_err_milan,1.2705915485109602
+F20,pmf city-free on EUR-12,uhi_err_turin,0.5185070548738753
+F20,pmf city-free on EUR-12,uhi_err_marseille,0.26807208572115204
+F20,pmf city-free on EUR-12,uhi_err_zurich,1.223448327609471
+F20,pmf city-free on EUR-12,uhi_err_nice,0.15862164327076522
+F20,pmf city-free on EUR-12,uhi_err_grenoble,-0.27547789471490036
+F20,pmf city-free on EUR-12,uhi_err_genoa,0.2966556378773282
+F20,pmf city-free on EUR-12,uhi_err_geneva,-0.07847864287240158
+F20,pmf city-free on EUR-12,uhi_err_toulon,0.18328863595213218
+F20,pmf city-free on EUR-12,uhi_err_bergamo,1.0390363420758928
+F20,pmf city-free on EUR-12,uhi_err_brescia,0.7833395940916881
+F20,pmf city-free on EUR-12,uhi_err_verona,0.983560630253383
+F20,pmf city-free on EUR-12,uhi_err_avignon,0.32683318427630836
+F20,pmf city-free on EUR-12,uhi_err_bern,0.7486946753093173
+F20,pmf urban-aug on EUR-12,uhi_err_lyon,0.18680238723754883
+F20,pmf urban-aug on EUR-12,uhi_err_milan,0.6688302585056851
+F20,pmf urban-aug on EUR-12,uhi_err_turin,-0.0526529720851352
+F20,pmf urban-aug on EUR-12,uhi_err_marseille,-0.3591439638819014
+F20,pmf urban-aug on EUR-12,uhi_err_zurich,1.0260737453188216
+F20,pmf urban-aug on EUR-12,uhi_err_nice,-0.28336267811911453
+F20,pmf urban-aug on EUR-12,uhi_err_grenoble,-0.552859996046339
+F20,pmf urban-aug on EUR-12,uhi_err_genoa,-0.12125859090260116
+F20,pmf urban-aug on EUR-12,uhi_err_geneva,-0.4372563873018538
+F20,pmf urban-aug on EUR-12,uhi_err_toulon,-0.10037227400711601
+F20,pmf urban-aug on EUR-12,uhi_err_bergamo,0.7985333970614841
+F20,pmf urban-aug on EUR-12,uhi_err_brescia,0.17820440019880013
+F20,pmf urban-aug on EUR-12,uhi_err_verona,0.6473924858229503
+F20,pmf urban-aug on EUR-12,uhi_err_avignon,0.23185767871992935
+F20,pmf urban-aug on EUR-12,uhi_err_bern,0.43709148679460785
+F20,"pmf control, own input",uhi_err_lyon,0.02541365793773087
+F20,"pmf control, own input",uhi_err_milan,0.04983873878206513
+F20,"pmf control, own input",uhi_err_turin,0.011081235749380802
+F20,"pmf control, own input",uhi_err_marseille,-0.03031532253537872
+F20,"pmf control, own input",uhi_err_zurich,0.11998460122517196
+F20,"pmf control, own input",uhi_err_nice,-0.0010236586843217488
+F20,"pmf control, own input",uhi_err_grenoble,0.048827171325683594
+F20,"pmf control, own input",uhi_err_genoa,0.11976836408887603
+F20,"pmf control, own input",uhi_err_geneva,0.15936229910169342
+F20,"pmf control, own input",uhi_err_toulon,0.07221857990537361
+F20,"pmf control, own input",uhi_err_bergamo,0.09146378721509651
+F20,"pmf control, own input",uhi_err_brescia,0.038706800767353666
+F20,"pmf control, own input",uhi_err_verona,0.07796193872179313
+F20,"pmf control, own input",uhi_err_avignon,0.04496411447014137
+F20,"pmf control, own input",uhi_err_bern,0.24048413549150727
+F20,"pmf city-free, own input",uhi_err_lyon,0.1350131630897522
+F20,"pmf city-free, own input",uhi_err_milan,0.21894095625196197
+F20,"pmf city-free, own input",uhi_err_turin,0.13992561612810395
+F20,"pmf city-free, own input",uhi_err_marseille,0.02747629795755646
+F20,"pmf city-free, own input",uhi_err_zurich,0.2194030029433116
+F20,"pmf city-free, own input",uhi_err_nice,0.030331867081778263
+F20,"pmf city-free, own input",uhi_err_grenoble,0.06547711576734283
+F20,"pmf city-free, own input",uhi_err_genoa,0.17328087772641876
+F20,"pmf city-free, own input",uhi_err_geneva,0.273157068661281
+F20,"pmf city-free, own input",uhi_err_toulon,0.12082264253071373
+F20,"pmf city-free, own input",uhi_err_bergamo,0.11383751886231552
+F20,"pmf city-free, own input",uhi_err_brescia,0.11852814470018669
+F20,"pmf city-free, own input",uhi_err_verona,0.15929217423711495
+F20,"pmf city-free, own input",uhi_err_avignon,0.030571140348911285
+F20,"pmf city-free, own input",uhi_err_bern,0.3424952370779857
+F20,"pmf urban-aug, own input",uhi_err_lyon,0.2516103472028459
+F20,"pmf urban-aug, own input",uhi_err_milan,0.380602615220206
+F20,"pmf urban-aug, own input",uhi_err_turin,0.28311628954751145
+F20,"pmf urban-aug, own input",uhi_err_marseille,0.09825700521469116
+F20,"pmf urban-aug, own input",uhi_err_zurich,0.29330699784415115
+F20,"pmf urban-aug, own input",uhi_err_nice,0.12792707341057907
+F20,"pmf urban-aug, own input",uhi_err_grenoble,0.15349640165056488
+F20,"pmf urban-aug, own input",uhi_err_genoa,0.26408029454095017
+F20,"pmf urban-aug, own input",uhi_err_geneva,0.38278105429240616
+F20,"pmf urban-aug, own input",uhi_err_toulon,0.2559387683868408
+F20,"pmf urban-aug, own input",uhi_err_bergamo,0.294102702822004
+F20,"pmf urban-aug, own input",uhi_err_brescia,0.28237704719815926
+F20,"pmf urban-aug, own input",uhi_err_verona,0.3566223042351859
+F20,"pmf urban-aug, own input",uhi_err_avignon,0.06815442868641441
+F20,"pmf urban-aug, own input",uhi_err_bern,0.39590539251055024
+F21,dif_imf,tas_hchg,1.4722682237625122
+F21,"dif_imf, AR(1)",tas_hchg,0.9917174577713013
+F21,imf drift-free,tas_hchg,1.0611422061920166
+F21,"imf drift-free, AR(1)",tas_hchg,0.8881655931472778
+F21,pmf control on EUR-12,tas_hchg,1.0522137880325317
+F21,"dif_pmf on EUR-12, AR(1)",tas_hchg,0.9360725283622742
+F21,pmf city-free on EUR-12,tas_hchg,1.0505518913269043
+F21,pmf urban-aug on EUR-12,tas_hchg,1.0515943765640259
+F21,"pmf control, own input",tas_hchg,1.033443570137024
+F21,dif_imf,huss_hchg,3.3448612689971924
+F21,"dif_imf, AR(1)",huss_hchg,1.3688275814056396
+F21,imf drift-free,huss_hchg,1.885538935661316
+F21,"imf drift-free, AR(1)",huss_hchg,0.9790877103805542
+F21,pmf control on EUR-12,huss_hchg,1.3878709077835083
+F21,"dif_pmf on EUR-12, AR(1)",huss_hchg,1.1071603298187256
+F21,pmf city-free on EUR-12,huss_hchg,1.3831430673599243
+F21,pmf urban-aug on EUR-12,huss_hchg,1.3841396570205688
+F21,"pmf control, own input",huss_hchg,1.130454659461975
+F21,dif_imf,pr_hchg,1.3330936431884766
+F21,"dif_imf, AR(1)",pr_hchg,0.8171104788780212
+F21,imf drift-free,pr_hchg,1.1967964172363281
+F21,"imf drift-free, AR(1)",pr_hchg,0.727426290512085
+F21,pmf control on EUR-12,pr_hchg,1.089805245399475
+F21,"dif_pmf on EUR-12, AR(1)",pr_hchg,1.0007526874542236
+F21,pmf city-free on EUR-12,pr_hchg,1.0887377262115479
+F21,pmf urban-aug on EUR-12,pr_hchg,1.0933560132980347
+F21,"pmf control, own input",pr_hchg,1.0018787384033203
+F21,dif_imf,uas_hchg,1.7392524480819702
+F21,"dif_imf, AR(1)",uas_hchg,0.7968371510505676
+F21,imf drift-free,uas_hchg,1.1731754541397095
+F21,"imf drift-free, AR(1)",uas_hchg,0.7031986713409424
+F21,pmf control on EUR-12,uas_hchg,1.0323827266693115
+F21,"dif_pmf on EUR-12, AR(1)",uas_hchg,0.8940647840499878
+F21,pmf city-free on EUR-12,uas_hchg,1.0315660238265991
+F21,pmf urban-aug on EUR-12,uas_hchg,1.0321656465530396
+F21,"pmf control, own input",uas_hchg,1.0185924768447876
+F21,dif_imf,tas_lag1,0.34731239080429077
+F21,dif_imf,tas_lag1_target,0.8610854148864746
+F21,"dif_imf, AR(1)",tas_lag1,0.8502056002616882
+F21,"dif_imf, AR(1)",tas_lag1_target,0.8610854148864746
+F21,imf drift-free,tas_lag1,0.3491007387638092
+F21,imf drift-free,tas_lag1_target,0.8610854148864746
+F21,"imf drift-free, AR(1)",tas_lag1,0.8250495791435242
+F21,"imf drift-free, AR(1)",tas_lag1_target,0.8610854148864746
+F21,pmf control on EUR-12,tas_lag1,0.44807371497154236
+F21,pmf control on EUR-12,tas_lag1_target,0.8610854148864746
+F21,"dif_pmf on EUR-12, AR(1)",tas_lag1,0.7870902419090271
+F21,"dif_pmf on EUR-12, AR(1)",tas_lag1_target,0.8610854148864746
+F21,pmf city-free on EUR-12,tas_lag1,0.44808170199394226
+F21,pmf city-free on EUR-12,tas_lag1_target,0.8610854148864746
+F21,pmf urban-aug on EUR-12,tas_lag1,0.4458327293395996
+F21,pmf urban-aug on EUR-12,tas_lag1_target,0.8610854148864746
+F21,"pmf control, own input",tas_lag1,0.5343236327171326
+F21,"pmf control, own input",tas_lag1_target,0.6797274351119995
+F21,dif_imf,huss_lag1,0.23857617378234863
+F21,dif_imf,huss_lag1_target,0.8839976787567139
+F21,"dif_imf, AR(1)",huss_lag1,0.8465546369552612
+F21,"dif_imf, AR(1)",huss_lag1_target,0.8839976787567139
+F21,imf drift-free,huss_lag1,0.19637712836265564
+F21,imf drift-free,huss_lag1_target,0.8839976787567139
+F21,"imf drift-free, AR(1)",huss_lag1,0.8112913370132446
+F21,"imf drift-free, AR(1)",huss_lag1_target,0.8839976787567139
+F21,pmf control on EUR-12,huss_lag1,0.2999134063720703
+F21,pmf control on EUR-12,huss_lag1_target,0.8839976787567139
+F21,"dif_pmf on EUR-12, AR(1)",huss_lag1,0.7306561470031738
+F21,"dif_pmf on EUR-12, AR(1)",huss_lag1_target,0.8839976787567139
+F21,pmf city-free on EUR-12,huss_lag1,0.3003714978694916
+F21,pmf city-free on EUR-12,huss_lag1_target,0.8839976787567139
+F21,pmf urban-aug on EUR-12,huss_lag1,0.300911545753479
+F21,pmf urban-aug on EUR-12,huss_lag1_target,0.8839976787567139
+F21,"pmf control, own input",huss_lag1,0.3417702615261078
+F21,"pmf control, own input",huss_lag1_target,0.55623459815979
+F21,dif_imf,Tmin_bias,-1.27655029296875
+F21,"dif_imf, AR(1)",Tmin_bias,-0.558837890625
+F21,imf drift-free,Tmin_bias,0.75335693359375
+F21,"imf drift-free, AR(1)",Tmin_bias,0.998687744140625
+F21,pmf control on EUR-12,Tmin_bias,0.82257080078125
+F21,"dif_pmf on EUR-12, AR(1)",Tmin_bias,0.975982666015625
+F21,pmf city-free on EUR-12,Tmin_bias,0.88238525390625
+F21,pmf urban-aug on EUR-12,Tmin_bias,0.86474609375
+F21,"pmf control, own input",Tmin_bias,-0.052276611328125
+F21,dif_imf,Tmax_bias,0.077850341796875
+F21,"dif_imf, AR(1)",Tmax_bias,-0.48046875
+F21,imf drift-free,Tmax_bias,0.460784912109375
+F21,"imf drift-free, AR(1)",Tmax_bias,0.183502197265625
+F21,pmf control on EUR-12,Tmax_bias,0.4769287109375
+F21,"dif_pmf on EUR-12, AR(1)",Tmax_bias,0.32611083984375
+F21,pmf city-free on EUR-12,Tmax_bias,0.52069091796875
+F21,pmf urban-aug on EUR-12,Tmax_bias,0.508026123046875
+F21,"pmf control, own input",Tmax_bias,0.062286376953125
+F21,dif_imf,trop,5.92149658203125
+F21,dif_imf,trop_target,7.5582122802734375
+F21,"dif_imf, AR(1)",trop,6.823757934570312
+F21,"dif_imf, AR(1)",trop_target,7.5582122802734375
+F21,imf drift-free,trop,8.319509887695313
+F21,imf drift-free,trop_target,7.5582122802734375
+F21,"imf drift-free, AR(1)",trop,8.466714477539062
+F21,"imf drift-free, AR(1)",trop_target,7.5582122802734375
+F21,pmf control on EUR-12,trop,8.275381469726563
+F21,pmf control on EUR-12,trop_target,7.5582122802734375
+F21,"dif_pmf on EUR-12, AR(1)",trop,8.3809814453125
+F21,"dif_pmf on EUR-12, AR(1)",trop_target,7.5582122802734375
+F21,pmf city-free on EUR-12,trop,8.317727661132812
+F21,pmf city-free on EUR-12,trop_target,7.5582122802734375
+F21,pmf urban-aug on EUR-12,trop,8.305914306640625
+F21,pmf urban-aug on EUR-12,trop_target,7.5582122802734375
+F21,"pmf control, own input",trop,7.517596435546875
+F21,"pmf control, own input",trop_target,7.5582122802734375
+F21,dif_imf,pr_daily_q999,23.48389478111263
+F21,dif_imf,pr_daily_q999_target,30.625557687759347
+F21,"dif_imf, AR(1)",pr_daily_q999,33.75577663803048
+F21,"dif_imf, AR(1)",pr_daily_q999_target,30.625557687759347
+F21,imf drift-free,pr_daily_q999,19.885478017806655
+F21,imf drift-free,pr_daily_q999_target,30.625557687759347
+F21,"imf drift-free, AR(1)",pr_daily_q999,28.819302659985155
+F21,"imf drift-free, AR(1)",pr_daily_q999_target,30.625557687759347
+F21,pmf control on EUR-12,pr_daily_q999,37.09896125030486
+F21,pmf control on EUR-12,pr_daily_q999_target,30.625557687759347
+F21,"dif_pmf on EUR-12, AR(1)",pr_daily_q999,37.89587179183812
+F21,"dif_pmf on EUR-12, AR(1)",pr_daily_q999_target,30.625557687759347
+F21,pmf city-free on EUR-12,pr_daily_q999,37.14230350494359
+F21,pmf city-free on EUR-12,pr_daily_q999_target,30.625557687759347
+F21,pmf urban-aug on EUR-12,pr_daily_q999,37.211637611389
+F21,pmf urban-aug on EUR-12,pr_daily_q999_target,30.625557687759347
+F21,"pmf control, own input",pr_daily_q999,29.230304964065056
+F21,"pmf control, own input",pr_daily_q999_target,30.625557687759347
+F21,dif_imf,wet_spell_h,1.417906849098634
+F21,dif_imf,wet_spell_h_target,2.2543536428831428
+F21,"dif_imf, AR(1)",wet_spell_h,2.7513528640012788
+F21,"dif_imf, AR(1)",wet_spell_h_target,2.2543536428831428
+F21,imf drift-free,wet_spell_h,1.3336820706837837
+F21,imf drift-free,wet_spell_h_target,2.2543536428831428
+F21,"imf drift-free, AR(1)",wet_spell_h,2.5178030610064335
+F21,"imf drift-free, AR(1)",wet_spell_h_target,2.2543536428831428
+F21,pmf control on EUR-12,wet_spell_h,2.546631673119097
+F21,pmf control on EUR-12,wet_spell_h_target,2.2543536428831428
+F21,"dif_pmf on EUR-12, AR(1)",wet_spell_h,2.8720390271324088
+F21,"dif_pmf on EUR-12, AR(1)",wet_spell_h_target,2.2543536428831428
+F21,pmf city-free on EUR-12,wet_spell_h,2.5468724193380026
+F21,pmf city-free on EUR-12,wet_spell_h_target,2.2543536428831428
+F21,pmf urban-aug on EUR-12,wet_spell_h,2.5468226120857698
+F21,pmf urban-aug on EUR-12,wet_spell_h_target,2.2543536428831428
+F21,"pmf control, own input",wet_spell_h,2.0084090580179303
+F21,"pmf control, own input",wet_spell_h_target,2.2543536428831428
+F21,dif_imf,pr_var5_10,0.7226268190403423
+F21,"dif_imf, AR(1)",pr_var5_10,0.5889906518752467
+F21,imf drift-free,pr_var5_10,0.6682041697893235
+F21,"imf drift-free, AR(1)",pr_var5_10,0.5409879844755626
+F21,pmf control on EUR-12,pr_var5_10,0.619953228668617
+F21,"dif_pmf on EUR-12, AR(1)",pr_var5_10,0.5310521058087213
+F21,pmf city-free on EUR-12,pr_var5_10,0.6219620489357103
+F21,pmf urban-aug on EUR-12,pr_var5_10,0.6428006526155943
+F21,"pmf control, own input",pr_var5_10,0.8425603823284291
+F22,dif_imf,tas_crps_df,0.6625292150542699
+F22,dif_imf,tas_crps_raw,0.7258085023920597
+F22,dif_imf,tas_ss_df,0.8270124971779544
+F22,imf drift-free,tas_crps_df,0.2829509384135914
+F22,imf drift-free,tas_crps_raw,1.0512044964181608
+F22,imf drift-free,tas_ss_df,0.9749119464044373
+F22,pmf control on EUR-12,tas_crps_df,0.6871379795584941
+F22,pmf control on EUR-12,tas_crps_raw,1.3443760249615764
+F22,pmf control on EUR-12,tas_ss_df,0.3890146453906794
+F22,pmf city-free on EUR-12,tas_crps_df,0.6882804009157609
+F22,pmf city-free on EUR-12,tas_crps_raw,1.339465064051409
+F22,pmf city-free on EUR-12,tas_ss_df,0.3900900692740702
+F22,pmf urban-aug on EUR-12,tas_crps_df,0.6798866320379608
+F22,pmf urban-aug on EUR-12,tas_crps_raw,1.3356879817676783
+F22,pmf urban-aug on EUR-12,tas_ss_df,0.3941771489540645
+F22,dif_imf,huss_crps_df,0.3233716173636155
+F22,dif_imf,huss_crps_raw,0.459792485489195
+F22,dif_imf,huss_ss_df,1.1219394795925077
+F22,imf drift-free,huss_crps_df,0.18835929269307572
+F22,imf drift-free,huss_crps_raw,0.592978034325348
+F22,imf drift-free,huss_ss_df,1.0167456271174342
+F22,pmf control on EUR-12,huss_crps_df,0.30750749122048676
+F22,pmf control on EUR-12,huss_crps_raw,0.7179141498092266
+F22,pmf control on EUR-12,huss_ss_df,0.3937542091046602
+F22,pmf city-free on EUR-12,huss_crps_df,0.30745426827449834
+F22,pmf city-free on EUR-12,huss_crps_raw,0.7178217453231857
+F22,pmf city-free on EUR-12,huss_ss_df,0.39323414263348155
+F22,pmf urban-aug on EUR-12,huss_crps_df,0.3070926061201946
+F22,pmf urban-aug on EUR-12,huss_crps_raw,0.7179026390433544
+F22,pmf urban-aug on EUR-12,huss_ss_df,0.39387225535551307
+F22,dif_imf,psl_crps_df,47.71240215207034
+F22,dif_imf,psl_crps_raw,70.17092612539518
+F22,dif_imf,psl_ss_df,0.8393391368272093
+F22,imf drift-free,psl_crps_df,9.975712168923092
+F22,imf drift-free,psl_crps_raw,88.65590444540571
+F22,imf drift-free,psl_ss_df,0.881053312078995
+F22,pmf control on EUR-12,psl_crps_df,19.138974415277616
+F22,pmf control on EUR-12,psl_crps_raw,94.42704084349883
+F22,pmf control on EUR-12,psl_ss_df,0.4700022685047021
+F22,pmf city-free on EUR-12,psl_crps_df,19.06451873919559
+F22,pmf city-free on EUR-12,psl_crps_raw,94.40431404635883
+F22,pmf city-free on EUR-12,psl_ss_df,0.47082659737757043
+F22,pmf urban-aug on EUR-12,psl_crps_df,19.04706649012706
+F22,pmf urban-aug on EUR-12,psl_crps_raw,94.39409645857265
+F22,pmf urban-aug on EUR-12,psl_ss_df,0.47058805331590975
+F22,dif_imf,uas_crps_df,0.45829362599986784
+F22,dif_imf,uas_crps_raw,0.5472835025519843
+F22,dif_imf,uas_ss_df,1.1724547413937634
+F22,imf drift-free,uas_crps_df,0.3008809293847448
+F22,imf drift-free,uas_crps_raw,0.6898531401710868
+F22,imf drift-free,uas_ss_df,0.9716436505600202
+F22,pmf control on EUR-12,uas_crps_df,0.5552182326093771
+F22,pmf control on EUR-12,uas_crps_raw,0.9383701028416338
+F22,pmf control on EUR-12,uas_ss_df,0.35093392366076026
+F22,pmf city-free on EUR-12,uas_crps_df,0.5550674912088154
+F22,pmf city-free on EUR-12,uas_crps_raw,0.938315519784372
+F22,pmf city-free on EUR-12,uas_ss_df,0.3506383714849707
+F22,pmf urban-aug on EUR-12,uas_crps_df,0.5550957452732586
+F22,pmf urban-aug on EUR-12,uas_crps_raw,0.9383009412039032
+F22,pmf urban-aug on EUR-12,uas_ss_df,0.3507855274835939
+F22,dif_imf,pr_crps_df,0.07518652099282817
+F22,dif_imf,pr_crps_raw,0.0788118556797605
+F22,dif_imf,pr_ss_df,0.8714542840766847
+F22,imf drift-free,pr_crps_df,0.07745407109986632
+F22,imf drift-free,pr_crps_raw,0.07607456110093024
+F22,imf drift-free,pr_ss_df,0.7933685612947241
+F22,pmf control on EUR-12,pr_crps_df,0.09914881582879703
+F22,pmf control on EUR-12,pr_crps_raw,0.11461241406406084
+F22,pmf control on EUR-12,pr_ss_df,0.20932144699188765
+F22,pmf city-free on EUR-12,pr_crps_df,0.09914513114249937
+F22,pmf city-free on EUR-12,pr_crps_raw,0.1146097124536955
+F22,pmf city-free on EUR-12,pr_ss_df,0.2089860245992797
+F22,pmf urban-aug on EUR-12,pr_crps_df,0.09910326483739615
+F22,pmf urban-aug on EUR-12,pr_crps_raw,0.11455664328848911
+F22,pmf urban-aug on EUR-12,pr_ss_df,0.21207359631592776

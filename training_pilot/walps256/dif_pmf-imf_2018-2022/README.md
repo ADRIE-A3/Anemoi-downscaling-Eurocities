@@ -123,3 +123,19 @@ Results: `eval/diff6b_smoke/smoke_check.md`, `smoke_maps_smoke40.png`, `smoke_ma
 - scripts/00_preflight.py v4 (md5 1585f15c): P8 maps the two folder moves (graphs -> common/graphs, data/side/sub_walps256 -> side) in the
   6a template before the diff (otherwise the relocated graph path counted as an unmarked setting change). After v4: P8 PASS with
   10 changed setting lines, the same count as before the move. v3 copy kept as scripts/.00_preflight_v3_backup.py.
+
+### 2026-12-02 evening: AR(1) sampling of dif_imf_driftfree + member saturation check
+- slurm/sample_6b.sbatch job 24221049 (dev-g): diff6c_imf_df_x_parent, label jja20_ar6 = 2022-07-23..08-05, 5 members, 20 steps, --churn 0 --noise ar1 --tau 6
+  (same sampler settings as diff6b_x_parent/jja20_ar6). Scoring job 24221050 (eval_6b.sbatch, sets jja20_ar6_tf, jja20_ar6_tf_df).
+- scripts/29_check_member_saturation.py v1 (md5 63eea674) + slurm/check_saturation.sbatch (md5 9a35ebf9): RH > 1.02 / > 1.10, huss < 0 and dry rain
+  of the sampled members, with the TEB-fixed and drift-free targets on the same hours (definitions of script 27) ->
+  eval/summary/member_saturation.json. Job 24221051: imf drift-free jja20 + even20, dif_imf jja20 + jja20_ar6 + fin_ep20, pmf control on EUR-12 jja20 + even20.
+- slurm/watch_ar6_imf_driftfree.sh: after scoring, saturation check of jja20_ar6, 23_coherent_summary_6c.py (jja20_ar6_tf) and
+  25_uhi_cities_6c.py (jja20_ar6); log logs/watch_ar6_imf_driftfree.log.
+- scripts/29_check_member_saturation.py v1.1 (md5 f8eb0f29): v1 crashed (member count overwrote the members results); job 24222173 ran all 8 sets.
+- Re-scored the earlier AR(1) sets against the TEB-fixed target: eval_6b job 24222279 (diff6b_x_parent and diff6b_xperf_on_x_parent, set jja20_ar6_tf),
+  then 23_coherent_summary_6c.py. The old coherent entries jja20_v3/_c0/_frz/_ar6/_ar24 were recomputed (they held the tropical-night value of the
+  v1 double-division bug, e.g. dif_imf AR(1) 1.37 -> 6.82).
+- scripts/28_compare_6c.py v2 (md5 d094aa4a): AR(1) rows (tables B, C) + table D (member humidity consistency). v1 copy scripts/.28_v1_backup.py.
+- scripts/30_figures_finetune.py v1.1 (md5 593bd4ae): figures F20 (15-city night UHI), F21 (time statistics), F22 (hour-by-hour scores vs drift-free
+  target), F23 (F16 time series for 6 setups) in eval/summary/figures/, values in eval/summary/figures_finetune_values.csv.
