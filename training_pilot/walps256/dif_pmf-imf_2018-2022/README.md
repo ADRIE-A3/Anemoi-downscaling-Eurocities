@@ -153,3 +153,14 @@ Results: `eval/diff6b_smoke/smoke_check.md`, `smoke_maps_smoke40.png`, `smoke_ma
 - scripts/31_scorecard_finetune.py v1.1 (md5 471a61e4): F24 scorecard (imf models / pmf models on EUR-12 / best vs best), eval/summary/scorecard_finetune.{md,json};
   errors scaled per row over all models, CRPS rows shown but not ranked. UHI of diff6b_x_parent/jja20_ar6 and diff6b_xperf_on_x_parent/jja20(+_ar6) added (25).
 - AR(1) sampling of the urban-aug pmf on EUR-12 (small-g 24225333, eval 24225334); slurm/watch_ua_ar6.sh (md5 f28b9d5e) then runs 23, 25, 29 (pmf sets) and 31.
+
+### 2026-12-03 night: results of drift-free v2; cross test and noise tests (user decisions)
+- v2 pipeline ALL DONE 01:09 EET: humidity consistent (RH>1.02 0.02 % summer / 0.11 % even months; dry rain summer 2.3 %, target 3.7 %), other statistics as v1,
+  but huss hourly change 1.47 (v1 0.98) and huss large-scale departure from EUR-12 0.78 g/kg (v1 0.09; EUROCITIES 0.87): consistent, not drift-free in humidity.
+- scripts/33_target_detail_lag1.py v1 (md5 6d5969d4): target-detail decorrelation per variable -> eval/summary/target_detail_lag1.json.
+  Summer block tau = -1/ln(lag-1): huss 8.1, pr 1.3, psl 15.5, tas 6.7, uas 2.9, vas 3.1 h (below 25 km: 1.1-2.6 h).
+- scripts/11_sample_2022.py v5 (md5 dfa1e5c1): --tau also per variable (huss=..,pr=..,...); rho vector over the last (variable) axis of the starting noise;
+  a single value gives exactly v4. v4 copy scripts/.11_v4_backup.py.
+- slurm/run_cross_tau_tests.sh (md5 e9e5285b): dev-g queue (one GPU job at a time): test 1 = imf models on COARSENED EUROCITIES (dif_imf_on_coarsened,
+  dif_imf_driftfree_v2_on_coarsened; even20 + jja20_ar6), test 2 = noise settings on v2 (jja20_tauv, jja20_ar6_ch, jja20_tauv_ch). Log logs/run_cross_tau_tests.log.
+- Urban-aug AR(1) sampling 24225333 moved from small-g to dev-g in place (scontrol update, 30 min limit); watch_ua_ar6.sh still waits for it.

@@ -35,7 +35,8 @@ WHAT IT DOES
     --noise independent (default): starting noise from torch.manual_seed as in v3 (so with --churn 0 the starting noise of
                 each hour/member is identical to the v3 draw; only the churn differs).
             frozen: every hour of a member uses the same starting noise z_m (drawn once per member).
-            ar1   : z_m(t) = rho z_m(t-1) + sqrt(1 - rho^2) eps_m(t), rho = exp(-1/tau), --tau in hours; z_m(first hour of a
+            ar1   : z_m(t) = rho z_m(t-1) + sqrt(1 - rho^2) eps_m(t), rho = exp(-1/tau), --tau in hours (v5: also per variable,
+                    e.g. --tau huss=6,pr=2,psl=6,tas=6,uas=3,vas=3; then rho is a vector over the last (variable) axis of the noise); z_m(first hour of a
                     contiguous run of selected hours) = eps_m(that hour). At every hour z_m(t) is still N(0, I), so each hour
                     remains a valid draw; only the link between consecutive hours changes.
             eps_m(t) comes from a CPU torch.Generator seeded with (seed * 1_000_003 + zarr index) * 101 + member + 7 (frozen:
@@ -68,7 +69,7 @@ ap.add_argument("--seed", type=int, default=1)
 ap.add_argument("--fp32", action="store_true")
 ap.add_argument("--churn", type=float, default=None, help="override S_churn of the checkpoint sampler (v4)")
 ap.add_argument("--noise", choices=("independent", "frozen", "ar1"), default="independent", help="starting-noise mode (v4)")
-ap.add_argument("--tau", type=float, default=None, help="AR(1) decorrelation time in hours (--noise ar1, v4)")
+ap.add_argument("--tau", type=str, default=None, help="AR(1) decorrelation time in hours (--noise ar1, v4); v5: one value or var=value list")
 ap.add_argument("--zarr-suffix", default="", help="e.g. -tebfix: read eurocities-{x,f}-walps256-2018-2022<suffix>.zarr (v4, 6c)")
 ap.add_argument("--x-zarr", default=None, help="input zarr path relative to /walps256_sqsh (or absolute); overrides the tag rule (v4)")
 a = ap.parse_args()
@@ -140,7 +141,16 @@ class StartNoise:
         torch.randn = _randn
         if exc[0] is None: assert self.used == 1, f"starting-noise call seen {self.used} times (expected 1)"
 
-rho = float(np.exp(-1.0 / a.tau)) if a.noise == "ar1" else None
+NOISE_VARS = ["huss", "pr", "psl", "tas", "uas", "vas"]   # v5: order of the last axis of the starting noise = order of the model output (as stored)
+if a.noise == "ar1" and "=" in a.tau:                     # v5: per-variable tau
+    _tv = dict((kv.split("=")[0], float(kv.split("=")[1])) for kv in a.tau.split(","))
+    assert sorted(_tv) == sorted(NOISE_VARS), f"--tau needs all of {NOISE_VARS}, got {sorted(_tv)}"
+    rho = [float(np.exp(-1.0 / _tv[v])) for v in NOISE_VARS]
+    RHO = torch.tensor(rho, dtype=torch.float64); SQ = torch.sqrt(1.0 - RHO ** 2)
+elif a.noise == "ar1":
+    rho = float(np.exp(-1.0 / float(a.tau))); RHO, SQ = rho, float(np.sqrt(1.0 - rho ** 2))
+else:
+    rho = RHO = SQ = None
 run_start = {}          # zarr index -> zarr index of the first hour of its contiguous run within idx_all
 r0 = idx_all[0]
 for k_, i_ in enumerate(idx_all):
@@ -155,7 +165,7 @@ def start_noise(i, mm):
         Z[mm] = (s0, eps_draw(s0, mm))                      # (re)start the recurrence at the run start, spin up to i
     while Z[mm][0] < int(i):
         t_ = Z[mm][0] + 1
-        Z[mm] = (t_, rho * Z[mm][1] + np.sqrt(1.0 - rho ** 2) * eps_draw(t_, mm))
+        Z[mm] = (t_, RHO * Z[mm][1] + SQ * eps_draw(t_, mm))   # v5: RHO/SQ scalars, or (6,) tensors broadcast over the variable axis
     return Z[mm][1]
 print(f"noise mode {a.noise} tau {a.tau} rho {rho} churn override {a.churn}", flush=True)
 out = np.lib.format.open_memmap(f"{OUTD}/samples_r{rank}.npy.part", mode="w+", dtype=np.float32, shape=(len(idx), M, 6, 65536))
@@ -183,7 +193,7 @@ out.flush(); del out
 os.replace(f"{OUTD}/samples_r{rank}.npy.part", f"{OUTD}/samples_r{rank}.npy")
 spc = float(np.mean(secs[1:])) if len(secs) > 1 else float(secs[0])
 info = dict(tag=a.tag, label=a.label, checkpoint=ck, checkpoint_md5=ckmd5, fp32=a.fp32, members=M, steps=a.steps,
-            inference_defaults=str(inf), seed=a.seed, x_zarr=XP, zarr_suffix=a.zarr_suffix, churn_override=a.churn, noise=a.noise, tau_h=a.tau, ar1_rho=rho, script_version=4, rank=rank, ntask=ntask, n_hours=int(len(idx)),
+            inference_defaults=str(inf), seed=a.seed, x_zarr=XP, zarr_suffix=a.zarr_suffix, churn_override=a.churn, noise=a.noise, tau_h=a.tau, ar1_rho=rho, noise_vars=NOISE_VARS, script_version=5, rank=rank, ntask=ntask, n_hours=int(len(idx)),
             zarr_index=[int(i) for i in idx], dates=[str(d) for d in dates[idx]], variables=list(xd.variables),
             s_first_call=float(secs[0]), s_per_call=spc, s_per_member_hour=spc,
             gpu_h_per_member_hour=spc / 3600 / 2,   # LUMI bills 1 GPU-h per 2 GCD-h (D26)
