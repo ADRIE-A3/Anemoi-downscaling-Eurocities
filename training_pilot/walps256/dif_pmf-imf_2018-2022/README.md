@@ -139,3 +139,13 @@ Results: `eval/diff6b_smoke/smoke_check.md`, `smoke_maps_smoke40.png`, `smoke_ma
 - scripts/28_compare_6c.py v2 (md5 d094aa4a): AR(1) rows (tables B, C) + table D (member humidity consistency). v1 copy scripts/.28_v1_backup.py.
 - scripts/30_figures_finetune.py v1.1 (md5 593bd4ae): figures F20 (15-city night UHI), F21 (time statistics), F22 (hour-by-hour scores vs drift-free
   target), F23 (F16 time series for 6 setups) in eval/summary/figures/, values in eval/summary/figures_finetune_values.csv.
+
+### 2026-12-02 night: imf fine-tune on the drift-free target v2 (user decision)
+- Target v2 built on Hortense: GIS/analysis/ANEMOI_downscaling/driftfree_target_v2 (scripts/01_make_ydf_v2_zarr.py + .sbatch, job 14584899;
+  watcher scripts/02_watch_transfer.sh copies the image to datasets/walps256/2018-2022_tebfix_y_driftfree_v2/, checks md5 + manifest + open_dataset,
+  then starts slurm/run_imf_driftfree_v2.sh here). v2 = v1 for tas/psl/uas/vas; huss = EUROCITIES RH (clipped to [0, 1]) x q_sat at the shifted
+  tas and surface pressure (RH <= 1, dry rain as EUROCITIES); pr unchanged. Hortense test (first 144 h): check 1 4e-16, max RH 1.0000001,
+  dry rain y = v2 = 2.02 %, large-scale huss residual vs EUR-12 0.51 (y) -> 0.46 g/kg (v2; v1 0).
+- configs/dif_imf_driftfree_v2_x_parent.yaml (md5 64aefab1): as diff6c_imf_df_x_parent.yaml, only dataset_y = ../dfv2_sqsh/eurocities-y-dfv2-...zarr and run_tag.
+- slurm/run_imf_driftfree_v2.sh (md5 3e16bcfb): pre-flight, chain on dev-g, sampling jja20_ar6 (AR(1) tau 6 h, churn 0) + even20, scoring,
+  scripts 29/23/25. Eval folder eval/dif_imf_driftfree_v2 (eval/baseline_6b/dif_imf_driftfree_v2_x_parent -> symlink). Log logs/run_imf_driftfree_v2.log.
