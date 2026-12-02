@@ -1,0 +1,34 @@
+# dif_imf_driftfree_v3_x_parent.yaml -- dif_imf (diff6b_x_parent, epoch 20) fine-tuned on the DRIFT-FREE TARGET v3
+# Path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/dif_pmf-imf_2018-2022/configs/dif_imf_driftfree_v3_x_parent.yaml
+# Start: slurm/run_imf_driftfree_v3.sh (DATA_SQSH = TEB-fixed image, EXTRA_SQSH = walps256_y_dfv3_2018-2022-tebfix.sqsh:/dfv3_sqsh)
+# Eval folder (descriptive model name): eval/dif_imf_driftfree_v3. The run_tag keeps 'x_parent': 11_sample_2022.py / 14_evaluate_6b.py pick the
+# EUR-12 input and the det x_parent twin from 'parent' in the tag.
+# IDENTICAL to diff6c_imf_df_x_parent.yaml / dif_imf_driftfree_v2_x_parent.yaml EXCEPT the target:
+#  - y = drift-free target v3, built on Hortense (GIS/analysis/ANEMOI_downscaling/driftfree_target_v3/scripts/01_make_ydf_v3_zarr.py):
+#    tas, psl, uas, vas as v1/v2; humidity: the >100 km / <100 km split on relative humidity (RH from EUR-12 above 100 km, from EUROCITIES
+#    below), capped at saturation, converted to huss at the shifted tas and surface pressure (consistent AND drift-free); pr unchanged.
+#  - v1 / v2 / v3 differ only in the humidity treatment.
+defaults:
+  - diff6b_x_parent
+  - _self_
+
+run_tag: dif_imf_driftfree_v3_x_parent   # CHANGED (6b) (6c) (v3 target)
+hardware:
+  paths:
+    warm_start: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/dif_pmf-imf_2018-2022/output/diff6b_x_parent/checkpoint/fd23399c0f324572a8981529ffd97cee   # CHANGED (6b) (6c)
+  files:
+    dataset_x: eurocities-x-parent-walps256-2018-2022-tebfix.zarr   # CHANGED (6b) (6c)
+    dataset_y: ../dfv3_sqsh/eurocities-y-dfv3-walps256-2018-2022-tebfix.zarr   # CHANGED (6b) (6c): drift-free target v3
+    dataset_y_forcings: eurocities-f-walps256-2018-2022-tebfix.zarr   # CHANGED (6b) (6c)
+    warm_start: anemoi-by_epoch-epoch_019-step_087600.ckpt   # CHANGED (6b) (6c): 6b-2, epoch 20
+training:
+  load_weights_only: True    # CHANGED (6b) (6c)
+  transfer_learning: True    # CHANGED (6b) (6c)
+  max_steps: 17520           # CHANGED (6b) (6c): 4 epochs
+  lr:
+    warmup: 500              # CHANGED (6b) (6c)
+    rate: 3.125e-5           # CHANGED (6b) (6c): effective 8 x 3.125e-5 = 2.5e-4
+    iterations: 17520        # CHANGED (6b) (6c)
+diagnostics:
+  checkpoint:
+    every_n_epochs: {save_frequency: 1, num_models_saved: 4}   # CHANGED (6b) (6c)

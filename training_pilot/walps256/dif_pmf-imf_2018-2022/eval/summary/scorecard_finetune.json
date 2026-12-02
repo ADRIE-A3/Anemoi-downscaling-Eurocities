@@ -141,7 +141,7 @@
   },
   "(b) pmf models applied to EUR-12 input": {
    "dif_pmf on EUR-12": {
-    "score": 0.6312984628672064,
+    "score": 0.607383189160958,
     "values": {
      "CRPS tas vs drift-free [K]": 0.6911383891477245,
      "CRPS tas vs TEB-fixed [K]": 1.3492718669417956,
@@ -171,11 +171,11 @@
      "tas variance 5-10 km (ratio)": 1.1871685186833323,
      "night UHI MAE, 15 cities [K]": 0.5095214657840275,
      "night UHI bias [K]": -0.31643967075007307,
-     "RH > 1.02 [% px-h]": null
+     "RH > 1.02 [% px-h]": 0.13132095336914062
     }
    },
    "dif_pmf on EUR-12 AR(1)": {
-    "score": 0.5582779078744432,
+    "score": 0.5374395514172923,
     "values": {
      "CRPS tas vs drift-free [K]": 0.6911383891477245,
      "CRPS tas vs TEB-fixed [K]": 1.3492718669417956,
@@ -205,7 +205,7 @@
      "tas variance 5-10 km (ratio)": 1.1272375880324919,
      "night UHI MAE, 15 cities [K]": 0.5084270196301597,
      "night UHI bias [K]": -0.34516456297465736,
-     "RH > 1.02 [% px-h]": null
+     "RH > 1.02 [% px-h]": 0.1205135527111235
     }
    },
    "pmf control on EUR-12": {
@@ -243,7 +243,7 @@
     }
    },
    "pmf city-free on EUR-12": {
-    "score": 0.670178517505073,
+    "score": 0.6438362051246478,
     "values": {
      "CRPS tas vs drift-free [K]": 0.6882804009157609,
      "CRPS tas vs TEB-fixed [K]": 1.339465064051409,
@@ -273,11 +273,11 @@
      "tas variance 5-10 km (ratio)": 1.1986299631837332,
      "night UHI MAE, 15 cities [K]": 0.598043089111646,
      "night UHI bias [K]": 0.5508488841000058,
-     "RH > 1.02 [% px-h]": null
+     "RH > 1.02 [% px-h]": 0.12595131283714656
     }
    },
    "pmf urban-aug on EUR-12": {
-    "score": 0.6081630209741947,
+    "score": 0.5846151574699197,
     "values": {
      "CRPS tas vs drift-free [K]": 0.6798866320379608,
      "CRPS tas vs TEB-fixed [K]": 1.3356879817676783,
@@ -307,7 +307,41 @@
      "tas variance 5-10 km (ratio)": 1.1996790016700416,
      "night UHI MAE, 15 cities [K]": 0.40544618013359257,
      "night UHI bias [K]": 0.1511919318210511,
-     "RH > 1.02 [% px-h]": null
+     "RH > 1.02 [% px-h]": 0.11932918003627231
+    }
+   },
+   "pmf urban-aug on EUR-12 AR(1)": {
+    "score": 0.5040161020839511,
+    "values": {
+     "CRPS tas vs drift-free [K]": 0.6798866320379608,
+     "CRPS tas vs TEB-fixed [K]": 1.3356879817676783,
+     "CRPS huss vs drift-free [g/kg]": 0.3070926061201946,
+     "CRPS huss vs TEB-fixed [g/kg]": 0.7179026390433544,
+     "CRPS psl vs drift-free [Pa]": 19.04706649012706,
+     "CRPS psl vs TEB-fixed [Pa]": 94.39409645857265,
+     "CRPS uas vs drift-free [m/s]": 0.5550957452732586,
+     "CRPS uas vs TEB-fixed [m/s]": 0.9383009412039032,
+     "CRPS pr vs drift-free [mm/h]": 0.09910326483739615,
+     "CRPS pr vs TEB-fixed [mm/h]": 0.11455664328848911,
+     "spread/skill tas vs drift-free": 0.3941771489540645,
+     "spread/skill huss vs drift-free": 0.39387225535551307,
+     "spread/skill pr vs drift-free": 0.21207359631592776,
+     "hourly change tas (ratio)": 0.9362182021141052,
+     "hourly change huss (ratio)": 1.1075761318206787,
+     "hourly change uas (ratio)": 0.8956302404403687,
+     "hourly change pr (ratio)": 1.01023268699646,
+     "lag-1 tas": 0.7868297100067139,
+     "lag-1 huss": 0.7310540676116943,
+     "Tmin bias [K]": 1.014923095703125,
+     "Tmax bias [K]": 0.356109619140625,
+     "tropical nights": 8.410543823242188,
+     "daily pr q99.9 [mm]": 38.193554714202094,
+     "wet-spell length [h]": 2.863265664637996,
+     "pr variance 5-10 km (ratio)": 0.5860124689653912,
+     "tas variance 5-10 km (ratio)": 1.1430486450061756,
+     "night UHI MAE, 15 cities [K]": 0.3855729458587511,
+     "night UHI bias [K]": 0.08870774926174255,
+     "RH > 1.02 [% px-h]": 0.10903040568033855
     }
    }
   },
@@ -346,42 +380,42 @@
      "RH > 1.02 [% px-h]": 0.016218821207682293
     }
    },
-   "dif_pmf on EUR-12 AR(1)": {
-    "score": 0.5582779078744432,
+   "pmf urban-aug on EUR-12 AR(1)": {
+    "score": 0.5040161020839511,
     "values": {
-     "CRPS tas vs drift-free [K]": 0.6911383891477245,
-     "CRPS tas vs TEB-fixed [K]": 1.3492718669417956,
-     "CRPS huss vs drift-free [g/kg]": 0.3091218807927987,
-     "CRPS huss vs TEB-fixed [g/kg]": 0.7203376921219834,
-     "CRPS psl vs drift-free [Pa]": 19.246507783761952,
-     "CRPS psl vs TEB-fixed [Pa]": 94.62636731595884,
-     "CRPS uas vs drift-free [m/s]": 0.5578520217954573,
-     "CRPS uas vs TEB-fixed [m/s]": 0.94141557373433,
-     "CRPS pr vs drift-free [mm/h]": 0.09934492478571573,
-     "CRPS pr vs TEB-fixed [mm/h]": 0.11484793052632877,
-     "spread/skill tas vs drift-free": 0.3757608463495268,
-     "spread/skill huss vs drift-free": 0.37879757847899564,
-     "spread/skill pr vs drift-free": 0.20627579767880405,
-     "hourly change tas (ratio)": 0.9360725283622742,
-     "hourly change huss (ratio)": 1.1071603298187256,
-     "hourly change uas (ratio)": 0.8940647840499878,
-     "hourly change pr (ratio)": 1.0007526874542236,
-     "lag-1 tas": 0.7870902419090271,
-     "lag-1 huss": 0.7306561470031738,
-     "Tmin bias [K]": 0.975982666015625,
-     "Tmax bias [K]": 0.32611083984375,
-     "tropical nights": 8.3809814453125,
-     "daily pr q99.9 [mm]": 37.89587179183812,
-     "wet-spell length [h]": 2.8720390271324088,
-     "pr variance 5-10 km (ratio)": 0.5310521058087213,
-     "tas variance 5-10 km (ratio)": 1.1272375880324919,
-     "night UHI MAE, 15 cities [K]": 0.5084270196301597,
-     "night UHI bias [K]": -0.34516456297465736,
-     "RH > 1.02 [% px-h]": null
+     "CRPS tas vs drift-free [K]": 0.6798866320379608,
+     "CRPS tas vs TEB-fixed [K]": 1.3356879817676783,
+     "CRPS huss vs drift-free [g/kg]": 0.3070926061201946,
+     "CRPS huss vs TEB-fixed [g/kg]": 0.7179026390433544,
+     "CRPS psl vs drift-free [Pa]": 19.04706649012706,
+     "CRPS psl vs TEB-fixed [Pa]": 94.39409645857265,
+     "CRPS uas vs drift-free [m/s]": 0.5550957452732586,
+     "CRPS uas vs TEB-fixed [m/s]": 0.9383009412039032,
+     "CRPS pr vs drift-free [mm/h]": 0.09910326483739615,
+     "CRPS pr vs TEB-fixed [mm/h]": 0.11455664328848911,
+     "spread/skill tas vs drift-free": 0.3941771489540645,
+     "spread/skill huss vs drift-free": 0.39387225535551307,
+     "spread/skill pr vs drift-free": 0.21207359631592776,
+     "hourly change tas (ratio)": 0.9362182021141052,
+     "hourly change huss (ratio)": 1.1075761318206787,
+     "hourly change uas (ratio)": 0.8956302404403687,
+     "hourly change pr (ratio)": 1.01023268699646,
+     "lag-1 tas": 0.7868297100067139,
+     "lag-1 huss": 0.7310540676116943,
+     "Tmin bias [K]": 1.014923095703125,
+     "Tmax bias [K]": 0.356109619140625,
+     "tropical nights": 8.410543823242188,
+     "daily pr q99.9 [mm]": 38.193554714202094,
+     "wet-spell length [h]": 2.863265664637996,
+     "pr variance 5-10 km (ratio)": 0.5860124689653912,
+     "tas variance 5-10 km (ratio)": 1.1430486450061756,
+     "night UHI MAE, 15 cities [K]": 0.3855729458587511,
+     "night UHI bias [K]": 0.08870774926174255,
+     "RH > 1.02 [% px-h]": 0.10903040568033855
     }
    }
   }
  },
  "best_imf": "dif_imf AR(1)",
- "best_pmf": "dif_pmf on EUR-12 AR(1)"
+ "best_pmf": "pmf urban-aug on EUR-12 AR(1)"
 }

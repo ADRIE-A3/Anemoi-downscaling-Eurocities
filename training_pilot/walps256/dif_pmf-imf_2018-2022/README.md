@@ -164,3 +164,10 @@ Results: `eval/diff6b_smoke/smoke_check.md`, `smoke_maps_smoke40.png`, `smoke_ma
 - slurm/run_cross_tau_tests.sh (md5 e9e5285b): dev-g queue (one GPU job at a time): test 1 = imf models on COARSENED EUROCITIES (dif_imf_on_coarsened,
   dif_imf_driftfree_v2_on_coarsened; even20 + jja20_ar6), test 2 = noise settings on v2 (jja20_tauv, jja20_ar6_ch, jja20_tauv_ch). Log logs/run_cross_tau_tests.log.
 - Urban-aug AR(1) sampling 24225333 moved from small-g to dev-g in place (scontrol update, 30 min limit); watch_ua_ar6.sh still waits for it.
+
+### 2026-12-03: drift-free target v3 (user decision, prioritised over the future-run conversion)
+- Built on Hortense: GIS/analysis/ANEMOI_downscaling/driftfree_target_v3 (01_make_ydf_v3_zarr.py md5 7449cbe7, 01_make_ydf_v3.sbatch, job 14585138 on cpu_milan_rhel9;
+  watcher 02_watch_transfer.sh on login57 -> datasets/walps256/2018-2022_tebfix_y_driftfree_v3/, mount /dfv3_sqsh, then starts slurm/run_imf_driftfree_v3.sh).
+  v3 = v1/v2 for tas/psl/uas/vas; humidity: clip(RH_y - LP_100km(RH_y - RH_x), 0, 1) x q_sat at the shifted tas and p_s (RH_x = EUR-12 bilinear RH on the fine grid).
+- configs/dif_imf_driftfree_v3_x_parent.yaml (md5 40f1f509): as v2, dataset_y = ../dfv3_sqsh/eurocities-y-dfv3-...zarr.
+- slurm/run_imf_driftfree_v3.sh (md5 8435e149): as v2 + sampling set jja20_tauv (per-variable tau huss=8,pr=1.3,psl=15,tas=7,uas=3,vas=3, churn 0), sampling on dev-g.
