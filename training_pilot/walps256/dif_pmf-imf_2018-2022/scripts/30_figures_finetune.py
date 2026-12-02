@@ -18,6 +18,8 @@ Colours: dif_imf orange, imf drift-free red, pmf control blue, pmf city-free gre
 dashed line; pmf on its own input (upper-limit diagnostic) = light bar with black edge.
 v1 2026-12-02; v1.1: F21 target drawn per bar (lag-1 of the detail vs the bilinear input depends on the input: 0.86 on EUR-12,
       0.68 on own input; v1 drew only the last one as a line), legends of F21/F22 kept inside the saved figure (bbox_inches tight).
+      v1.2: F23 shows ONE member (member 1) as a line and the 5-member range as shading, first 7 days (user: 5 overlaid members
+      made the jumpiness of a single member hard to judge).
 """
 import csv, json, os
 import numpy as np
@@ -152,15 +154,16 @@ for ri, k in enumerate(rows_):
     assert list(map(str, z["point_names"])) == pn
     for ci, (v, p) in enumerate((("tas", "milan_centre"), ("pr", "highest_mountain"))):
         a_ = ax[ri, ci]; j = pn.index(p); M = z[f"{v}__pt_mem"]; tt = np.arange(M.shape[0])
-        for m in range(M.shape[1]):
-            a_.plot(tt, M[:, m, j], color=S[k][6], lw=0.6, alpha=0.7, ls="--" if S[k][7] else "-", label="memb" if m == 0 else None)
-        a_.plot(tt, z[f"{v}__pt_bil"][:, j], color="0.7", lw=1.0, label="bilinear EUR-12")
-        a_.plot(tt, zt[f"{v}__pt_target"][:, j], "k", lw=1.3, label="target (TEB-fixed)")
+        H = slice(0, 168); th = tt[H]
+        a_.fill_between(th, M[H, :, j].min(1), M[H, :, j].max(1), color=S[k][6], alpha=0.22, lw=0, label="range of 5 memb")
+        a_.plot(th, M[H, 0, j], color=S[k][6], lw=1.3, label="member 1")
+        a_.plot(th, z[f"{v}__pt_bil"][H, j], color="0.6", lw=1.0, ls=":", label="bilinear EUR-12")
+        a_.plot(th, zt[f"{v}__pt_target"][H, j], "k", lw=1.3, label="target (TEB-fixed)")
         if v == "pr": a_.set_ylim(bottom=0)
         a_.set_ylabel(f"{v} [{DUNIT[v]}]"); a_.grid(alpha=0.3); a_.legend(fontsize=7, ncol=3, loc="upper right")
         a_.set_title(f"{lab(k)}: {v} at {p.replace('_', ' ')}")
 for a_ in ax[-1]: a_.set_xlabel("hours since 2022-07-23T00 UTC")
-fig.suptitle("F23  Hourly time series at one pixel for the different setups (EUR-12 input, 5 memb; dashed = AR(1) noise tau 6 h); same block as the F16 JJA panels")
+fig.suptitle("F23  Hourly time series at one pixel, first 7 days of the 2022-07-23..08-05 block, EUR-12 input: member 1 (line) and the range of the 5 members (shading); rows with AR(1) = AR(1) noise tau 6 h")
 save(fig, "F23_timeseries_setups")
 
 with open(f"{SU}/figures_finetune_values.csv", "w", newline="") as f:

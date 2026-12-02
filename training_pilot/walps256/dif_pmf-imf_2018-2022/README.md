@@ -149,3 +149,7 @@ Results: `eval/diff6b_smoke/smoke_check.md`, `smoke_maps_smoke40.png`, `smoke_ma
 - configs/dif_imf_driftfree_v2_x_parent.yaml (md5 64aefab1): as diff6c_imf_df_x_parent.yaml, only dataset_y = ../dfv2_sqsh/eurocities-y-dfv2-...zarr and run_tag.
 - slurm/run_imf_driftfree_v2.sh (md5 3e16bcfb): pre-flight, chain on dev-g, sampling jja20_ar6 (AR(1) tau 6 h, churn 0) + even20, scoring,
   scripts 29/23/25. Eval folder eval/dif_imf_driftfree_v2 (eval/baseline_6b/dif_imf_driftfree_v2_x_parent -> symlink). Log logs/run_imf_driftfree_v2.log.
+- scripts/30_figures_finetune.py v1.2 (md5 cac32ad7): F23 shows member 1 + range of the 5 members, first 7 days (user: overlaid members unclear).
+- scripts/31_scorecard_finetune.py v1.1 (md5 471a61e4): F24 scorecard (imf models / pmf models on EUR-12 / best vs best), eval/summary/scorecard_finetune.{md,json};
+  errors scaled per row over all models, CRPS rows shown but not ranked. UHI of diff6b_x_parent/jja20_ar6 and diff6b_xperf_on_x_parent/jja20(+_ar6) added (25).
+- AR(1) sampling of the urban-aug pmf on EUR-12 (small-g 24225333, eval 24225334); slurm/watch_ua_ar6.sh (md5 f28b9d5e) then runs 23, 25, 29 (pmf sets) and 31.
