@@ -1,0 +1,41 @@
+📦 Path          : data/zarr/eurocities-f-walps256-2018-2022.zarr
+🔢 Format version: 0.22.0
+
+📅 Date      start: 2018-01-01 01:00
+📅 Date      end  : 2022-12-31 22:00
+⏰ Frequency  : 1h
+🚫 Missing    : 0
+🌎 Resolution : None
+🌎 Field shape: [256, 256]
+
+📅 Data start : None
+📅 Data end   : None
+
+📐 Shape      : 43,822 × 14 × 1 × 65,536 (149.8 GiB)
+💽 Size       : 52.3 GiB (52.3 GiB)
+📁 Files      : 43,854
+
+
+                                   Statistics                                   
+┏━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Index ┃ Variable   ┃       Min ┃      Max ┃      Mean ┃   Stdev ┃ Units      ┃
+┡━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━┩
+│     0 │ cos_julia… │        -1 │        1 │ -2.85e-05 │   0.707 │ dimension… │
+│     1 │ cos_latit… │     0.669 │    0.742 │     0.706 │  0.0205 │ dimension… │
+│     2 │ cos_local… │    -0.999 │    0.999 │ -2.82e-05 │   0.707 │ dimension… │
+│     3 │ cos_longi… │     0.977 │    0.998 │     0.989 │ 0.00593 │ dimension… │
+│     4 │ insolation │         0 │    0.946 │     0.227 │   0.291 │ dimension… │
+│     5 │ land_frac… │         0 │      100 │      78.6 │    40.2 │ %          │
+│     6 │ orog       │     -14.2 │ 3.96e+03 │       627 │     717 │ m          │
+│     7 │ orog_diff  │ -1.37e+03 │  1.6e+03 │      5.57 │     213 │ m          │
+│     8 │ sea_fract… │         0 │      100 │      20.2 │    39.9 │ %          │
+│     9 │ sfturf     │         0 │       90 │      1.73 │     6.8 │ %          │
+│    10 │ sin_julia… │        -1 │        1 │  4.42e-06 │   0.707 │ dimension… │
+│    11 │ sin_latit… │     0.671 │    0.743 │     0.708 │  0.0204 │ dimension… │
+│    12 │ sin_local… │    -0.999 │    0.999 │ -4.09e-06 │   0.707 │ dimension… │
+│    13 │ sin_longi… │    0.0677 │    0.215 │     0.143 │  0.0406 │ dimension… │
+└───────┴────────────┴───────────┴──────────┴───────────┴─────────┴────────────┘
+
+🔋 Dataset ready, last update 1 hour ago.
+📊 Statistics ready.
+

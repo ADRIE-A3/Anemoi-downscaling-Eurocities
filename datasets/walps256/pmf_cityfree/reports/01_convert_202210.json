@@ -1,0 +1,24 @@
+{
+ "month": "202210",
+ "run": "run_20211001",
+ "skipped_existing": [],
+ "files": {
+  "huss_isba": {
+   "var": "huss_isba",
+   "shape": [
+    744,
+    1440,
+    1440
+   ],
+   "time_ok": true,
+   "n_time": 744,
+   "n_expected": 744,
+   "nan_in_sampled_slices": 0,
+   "mid_slice_min": 0.0018366350559517741,
+   "mid_slice_max": 0.016727782785892487,
+   "ok": true
+  }
+ },
+ "step2_removed": true,
+ "minutes": 23.3
+}

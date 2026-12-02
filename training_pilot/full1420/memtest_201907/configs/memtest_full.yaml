@@ -1,0 +1,56 @@
+# =====================================================================================
+# memtest_full.yaml -- 4c full-domain memory/speed test (July 2019, 1420x1420 = 2,016,400 points)
+# Path : /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/full1420/memtest_201907/configs/memtest_full.yaml
+# Base : base_det_x_perfect.yaml = copy of the step-4 config det_201907/configs/det_x_perfect.yaml
+#        (same model: 512 channels, 8 processor layers, deterministic, bf16; md5 in docs/README.md)
+# Used by slurm/memtest.sbatch, which adds per-run overrides on the command line:
+#   run_tag, hardware.num_gpus_per_model, hardware.num_gpus_per_node, model.encoder/decoder.num_chunks
+# Only lines below differ from the base. This is a SPEED/MEMORY test: the loss values mean nothing.
+# =====================================================================================
+defaults:
+  - base_det_x_perfect
+  - _self_
+
+run_tag: full_memtest
+hardware:
+  paths:
+    data: /full1420_sqsh                                     # squashfs mount of the 4 full-domain zarrs
+    output: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/full1420/memtest_201907/output/${run_tag}/
+    truncation: /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/full1420/data/side/                               # full-domain x->y bilinear matrix
+    # DECISION: the walps256 residual stats are reused. They only scale the target; for a memory/speed
+    # test that is harmless (no quality is judged). Full-domain stats over 2018-2021 come with step 6+.
+    residual_statistics: /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/walps256/data/side/sub_walps256/
+    graph: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/full1420/graphs/
+    logs:
+      mlflow: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/mlflow/                                     # same shared store -> same dashboard
+  files:
+    dataset_x: eurocities-x-perfect-201907.zarr
+    dataset_y: eurocities-y-201907.zarr
+    dataset_y_forcings: eurocities-f-201907.zarr
+    residual_statistics: residual_stats_x_perfect_train201907.npy
+    truncation: interp_x_to_y.npz
+    graph: full1420_hidden10km.pt                              # built by scripts/01_build_graph_full.py
+graph:
+  nodes:
+    hidden:
+      node_builder: {_target_: anemoi.graphs.nodes.NPZFileNodes, npz_file: "/scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/full1420/graphs/hidden_fine4_355x355.npz"}
+dataloader:
+  num_workers: {training: 4, validation: 1, test: 1, predict: 1}
+  limit_batches: {training: null, validation: 1, test: 1, predict: 1}
+training:
+  max_steps: 12                 # 2 warm-up steps (excluded from the medians) + 10 measured steps
+  num_sanity_val_steps: 1       # one validation batch before training = also measures the forward-only path
+  lr: {warmup: 2, rate: 5.0e-4, iterations: "${training.max_steps}", min: 3e-7}
+diagnostics:
+  enable_checkpointing: False   # no checkpoints for a memory test (saves time and files)
+  callbacks:
+  - _target_: det_callbacks.PerfMonitor
+    every_n_steps: 1
+    warmup_steps: 2
+    csv_path: ${hardware.paths.output}perf.csv
+  log:
+    mlflow:
+      experiment_name: 'full1420_memtest_201907'
+      run_name: ${run_tag}
+    interval: 1
+  print_memory_summary: True

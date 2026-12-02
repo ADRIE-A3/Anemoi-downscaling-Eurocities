@@ -1,0 +1,8 @@
+- run_tag=w1024_g2
+- hardware.num_gpus_per_model=2
+- hardware.num_gpus_per_node=2
+- model.encoder.num_chunks=4
+- model.decoder.num_chunks=4
+- model.encoder.shard_strategy=edges
+- model.decoder.shard_strategy=edges
+- model.num_channels=1024

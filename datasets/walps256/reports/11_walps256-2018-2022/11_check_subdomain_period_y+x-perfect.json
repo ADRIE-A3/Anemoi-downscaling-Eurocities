@@ -1,0 +1,136 @@
+{
+ "y": {
+  "shape": [
+   43822,
+   6,
+   1,
+   65536
+  ],
+  "T1_dates_vars": true,
+  "T2_latlon": true,
+  "T3_values": true,
+  "T3_n_hours": 85,
+  "T3_maxdiff": 0.0,
+  "T4_nonfinite": 0,
+  "T5_stats": true,
+  "stats_minmax_diff": 0.0,
+  "stats_mean_rel": 4.916349551024187e-13,
+  "stats_std_rel": 3.693020246130298e-11,
+  "T6_stats_period": true,
+  "stats_period": [
+   "2018-01-01T01:00:00",
+   "2021-12-31T23:00:00"
+  ],
+  "P1_pilot_overlap": {
+   "hours": 744,
+   "maxabs_per_variable": {
+    "huss": 0.0,
+    "pr": 0.0,
+    "psl": 0.0,
+    "tas": 0.0,
+    "uas": 0.0,
+    "vas": 0.0
+   }
+  },
+  "ok": true,
+  "seconds": 994.5
+ },
+ "x-perfect": {
+  "shape": [
+   43822,
+   6,
+   1,
+   3249
+  ],
+  "T1_dates_vars": true,
+  "T2_latlon": true,
+  "T3_values": true,
+  "T3_n_hours": 85,
+  "T3_maxdiff": 0.0,
+  "T4_nonfinite": 0,
+  "T5_stats": true,
+  "stats_minmax_diff": 0.0,
+  "stats_mean_rel": 3.077872542275352e-13,
+  "stats_std_rel": 2.4363992074190583e-11,
+  "T6_stats_period": true,
+  "stats_period": [
+   "2018-01-01T01:00:00",
+   "2021-12-31T23:00:00"
+  ],
+  "P1_pilot_overlap": {
+   "hours": 744,
+   "maxabs_per_variable": {
+    "huss": 0.0,
+    "pr": 0.0,
+    "psl": 0.0,
+    "tas": 0.0,
+    "uas": 0.0,
+    "vas": 0.0
+   }
+  },
+  "ok": true,
+  "seconds": 433.4
+ },
+ "f": {
+  "shape": [
+   43822,
+   14,
+   1,
+   65536
+  ],
+  "T1_dates_vars": true,
+  "T2_latlon": true,
+  "T3_values": true,
+  "T3_n_hours": 85,
+  "T3_maxdiff": 0.0,
+  "T4_nonfinite": 0,
+  "T5_stats": true,
+  "stats_minmax_diff": 0.0,
+  "stats_mean_rel": 1.6172601936096986e-10,
+  "stats_std_rel": 2.0693059044212147e-10,
+  "T6_stats_period": true,
+  "stats_period": [
+   "2018-01-01T01:00:00",
+   "2021-12-31T23:00:00"
+  ],
+  "P1_pilot_overlap": {
+   "hours": 744,
+   "maxabs_per_variable": {
+    "cos_julian_day": 0.0,
+    "cos_latitude": 0.0,
+    "cos_local_time": 0.0,
+    "cos_longitude": 0.0,
+    "insolation": 0.0,
+    "land_fraction_nolakes": 0.0,
+    "orog": 0.0,
+    "orog_diff": 0.0,
+    "sea_fraction": 0.0,
+    "sfturf": 0.0,
+    "sin_julian_day": 0.0,
+    "sin_latitude": 0.0,
+    "sin_local_time": 0.0,
+    "sin_longitude": 0.0
+   }
+  },
+  "ok": true,
+  "seconds": 1193.7
+ },
+ "matrix": {
+  "shape": [
+   65536,
+   3249
+  ],
+  "row_sums": [
+   0.9999999999999998,
+   1.0000000000000002
+  ],
+  "interp_latlon_maxdiff_deg": 1.5081269566508126e-11,
+  "T7": true
+ },
+ "ok": true,
+ "seconds": 1195.6,
+ "groups": [
+  "y",
+  "x-perfect"
+ ]
+}

@@ -1,0 +1,147 @@
+config diff6c_imf_df_x_parent: run_tag diff6c_imf_df_x_parent
+[PASS] P1 image: /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/walps256/walps256_zarr_2018-2022-tebfix.sqsh size 67516809216, .md5 marker f13dd513c15ed82708d2e7a6eea20de3
+[PASS] P1 image: /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/walps256/walps256_y_df_2018-2022-tebfix.sqsh size 49243226112, .md5 marker ecdd8654dd650916e6c0dd103285eecd
+[PASS] P2 mount: zarrs under /walps256_sqsh: eurocities-x-parent-walps256-2018-2022-tebfix.zarr, eurocities-y-df-walps256-2018-2022-tebfix.zarr, eurocities-f-walps256-2018-2022-tebfix.zarr
+[PASS] P2 dates: 43822 hourly dates 2018-01-01T01:00:00..2022-12-31T22:00:00, identical in x/y/f
+[PASS] P2 variables: x,y = ['huss', 'pr', 'psl', 'tas', 'uas', 'vas']; f = 14 forcings == data.forcing
+[PASS] P2 stats period dataset_x: 2018-01-01T01:00:00 .. 2021-12-31T23:00:00
+[PASS] P2 stats period dataset_y: 2018-01-01T01:00:00 .. 2021-12-31T23:00:00
+[PASS] P2 stats period dataset_y_forcings: 2018-01-01T01:00:00 .. 2021-12-31T23:00:00
+[PASS] P3 split: train 2018-01-01T01:00:00..2021-12-31T23:00:00 (35063 h), validation 2022-01-01T00:00:00..2022-12-31T22:00:00 (8759 h), test 2022-12-31T22:00:00
+[PASS] P4 residual stats: residual_stats_x_parent_train2018-2021.npy: keys ok, period in summary ['2018-01-01T01:00:00', '2021-12-31T23:00:00']; stdev huss 0.00105, pr 0.000182, psl 148, tas 2.37, uas 1.64, vas 1.62
+[PASS] P5 graph: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/graphs//walps256_hidden10km.pt md5 7df9c7ee3b57deb5b3ff6bb1a4c3a098
+[PASS] P5 interp matrix: interp_x_to_y.npz shape (65536, 3249), nnz/row 4.0
+[PASS] P6 effective lr: 1 node x 8 GCDs x lr.rate 3.125e-05 / 1 = 0.00025 (expect 0.00025)
+[PASS] P6 schedule: warmup 500, iterations 17520, max_steps (config default) 17520
+[PASS] P7 model: 512 ch, 16 layers (chunks 16), heads 8/8/8, mappers edges x4, precision bf16-mixed
+[PASS] P7b diffusion: approach probabilistic_low_noise; sigma ~ lognormal(-1.2, 1.2), sigma_data 1.0; sampler karras 88.0->0.03 rho 7.0, 40 heun steps, churn 2.5
+---- diff period_2018-2022/configs/det6a_x_perfect.yaml (6a) -> configs/diff6b_x_perfect.yaml ----
+  --- det6a_x_perfect.yaml (6a)
+  +++ diff6b_x_perfect.yaml
+  @@ -2,3 +2,3 @@
+  -# det6a_x_perfect.yaml -- anemoi-core ds-collab training config, walps256, step 6a (deterministic, 2018-2022)
+  -# Path : /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/period_2018-2022/configs/det6a_x_perfect.yaml
+  -# Start: slurm/train_6a.sbatch det6a_x_perfect   (normally through slurm/submit_chain.sh, which chains + resumes)
+  +# diff6b_x_perfect.yaml -- anemoi-core ds-collab training config, walps256, step 6b (DIFFUSION, low-noise stage, 2018-2022)
+  +# Path : /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/configs/diff6b_x_perfect.yaml
+  +# Start: slurm/train_6b.sbatch diff6b_x_perfect   (normally through slurm/submit_chain.sh, which chains + resumes)
+  @@ -6,2 +6,2 @@
+  -# One flat file (no Hydra `defaults` groups) so every setting is visible here. Made from the step-4 config
+  -# training_pilot/walps256/det_201907/configs/det_x_perfect.yaml (md5 eec99dfe62d5756f1e19e9782a04b511).
+  +# One flat file (no Hydra `defaults` groups). Made from the 6a config
+  +#   training_pilot/walps256/period_2018-2022/configs/det6a_x_perfect.yaml (md5 in docs/DECISIONS.md D6b-1).
+  @@ -9,3 +9,5 @@
+  -#   # CHANGED (6a)  = differs from the step-4 config (reason in period_2018-2022/docs/DECISIONS.md, D6a-*)
+  -# `scripts/00_preflight.py` prints the full diff against the step-4 config before every first submission.
+  -# The x_parent variant (det6a_x_parent.yaml) loads this file and overrides 3 lines.
+  +#   # CHANGED (6a)  = differs from the step-4 config (reason in period_2018-2022/docs/DECISIONS.md, D6a-*), unchanged in 6b
+  +#   # CHANGED (6b)  = differs from the 6a config (reason in diff_2018-2022/docs/DECISIONS.md, D6b-*)
+  +# `scripts/00_preflight.py` prints the full diff against det6a_x_perfect.yaml before every job and FAILs on a changed
+  +# setting line without a "(6b)" marker. Everything that is not marked (6b) is IDENTICAL to 6a (same model, data, lr, graph),
+  +# so 6a is the deterministic twin of this run.
+  @@ -17 +19 @@
+  -run_tag: det6a_x_perfect   # CHANGED (6a): names output/<run_tag>/ and the mlflow run; overridden in det6a_x_parent.yaml
+  +run_tag: diff6b_x_perfect  # CHANGED (6b): names output/<run_tag>/ and the mlflow run
+  @@ -104,2 +106,2 @@
+  -    data: /walps256_sqsh       # CHANGED (6a): squashfs mount (walps256_zarr_2018-2022.sqsh, D21), bound by slurm/train_6a.sbatch
+  -    output: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/period_2018-2022/output/${run_tag}/   # CHANGED (6a)
+  +    data: /walps256_sqsh       # CHANGED (6a): squashfs mount (walps256_zarr_2018-2022.sqsh, D21), bound by slurm/train_6b.sbatch
+  +    output: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/${run_tag}/   # CHANGED (6b): own step-6b folder
+  @@ -112 +114 @@
+  -      mlflow: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/period_2018-2022/mlflow/   # CHANGED (6a): ONE shared mlflow store for all step-6 runs (scripts/mlflow_dashboard.sh)
+  +      mlflow: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/mlflow/   # CHANGED (6b): ONE mlflow store for all step-6b runs (scripts/mlflow_dashboard.sh)
+  @@ -183,4 +185,4 @@
+  -      # CHANGED: deterministic inference = ONE denoiser call at the training sigma (5e5, downscaler.py:245).
+  -      # With the Heun sampler and S_churn=0, one step from sigma=5e5 to 0 returns exactly the
+  -      # denoiser output D(x) (diffusion_samplers.py:465-491). Stored in the checkpoint -> used by
+  -      # anemoi-inference (model.sample(), downscaler_encoder_processor_decoder.py:835).
+  +      # CHANGED (6b): diffusion sampling = the ds-collab LOW-NOISE defaults (downscaler_encoder_processor_decoder.py:81-95),
+  +      # written out here so they are stored in the checkpoint and visible: Karras schedule sigma 88 -> 0.03, rho 7,
+  +      # 40 Heun steps (= 79 network calls per member), stochastic churn 2.5 between sigma 0.75 and 88, S_noise 1.05.
+  +      # (Anemoi-D2: EDM with 40 Heun steps.) 11_sample_2022.py can override num_steps (20 vs 40 test).
+  @@ -188,2 +190,2 @@
+  -        noise_scheduler: {schedule_type: "manual", sigmas: [500000.0], sigma_max: 500000.0, sigma_min: 500000.0, num_steps: 1}
+  -        diffusion_sampler: {sampler: "heun", S_churn: 0.0, S_min: 0.0, S_max: 1.0e+12, S_noise: 1.0}
+  +        noise_scheduler: {schedule_type: "karras", sigma_max: 88.0, sigma_min: 0.03, rho: 7.0, num_steps: 40}   # CHANGED (6b)
+  +        diffusion_sampler: {sampler: "heun", S_churn: 2.5, S_min: 0.75, S_max: 88.0, S_noise: 1.05}   # CHANGED (6b)
+  @@ -255,3 +257,5 @@
+  -  # CHANGED (example: probabilistic_low_noise). sigma fixed at 5e5 -> c_in*y_noised is pure noise,
+  -  # c_skip~0, c_out~1, loss weight~1: plain MSE regression of the normalised residual (downscaler.py:245-253)
+  -  training_approach: deterministic
+  +  # CHANGED (6b): back to the ds-collab example value. Each sample gets its own noise level
+  +  # sigma = exp(N(log_normal_mean -1.2, log_normal_std 1.2)) (median 0.30, 95% range 0.03-3.2; downscaler.py:237-243);
+  +  # the network denoises y_residual + sigma*noise, loss weighted by (sigma^2+1)/sigma^2 (EDM, sigma_data 1).
+  +  # The high-noise stage (probabilistic_high_noise) is a later fine-tune (run 6b-4), not this file.
+  +  training_approach: probabilistic_low_noise   # CHANGED (6b)
+  @@ -277,3 +281,4 @@
+  -  # CHANGED (6a): total length = 10 epochs x 4,380 steps (35,063 h split over 8 GCDs x 4 workers, D6a-3).
+  -  # The launcher overrides max_steps per job (a whole number of epochs per job); lr.iterations stays the total.
+  -  max_steps: 43800
+  +  # CHANGED (6b): total length = 20 epochs x 4,380 steps (6a: 10). Diffusion learns a distribution and converges more
+  +  # slowly; the CRPS of the saved epochs decides the useful length afterwards (D6b-3). The launcher overrides
+  +  # max_steps per job (a whole number of epochs per job); lr.iterations stays the total.
+  +  max_steps: 87600
+  @@ -283 +288 @@
+  -    iterations: 43800      # CHANGED (6a): fixed total for the cosine schedule, NOT ${training.max_steps} (which changes per job)
+  +    iterations: 87600      # CHANGED (6b): fixed total for the cosine schedule (20 epochs), NOT ${training.max_steps}
+  @@ -327 +332 @@
+  -    every_n_epochs: {save_frequency: 1, num_models_saved: 10}      # CHANGED (6a): keep every epoch (10 x ~0.75 GB) for the O12 overfit check / best-epoch choice
+  +    every_n_epochs: {save_frequency: 1, num_models_saved: 20}      # CHANGED (6b): keep every epoch (20 x ~0.75 GB) for the CRPS-based length choice
+  @@ -338 +343 @@
+  -      experiment_name: 'walps256_period_2018-2022'   # CHANGED (6a)
+  +      experiment_name: 'walps256_diff_2018-2022'   # CHANGED (6b)
+---- end diff ----
+[PASS] P8 config diff: 10 changed setting lines, 0 without a (6b) marker
+---- diff6c_imf_df_x_parent.yaml (applied on top of diff6b_x_perfect) ----
+# diff6c_imf_df_x_parent.yaml -- step 6c fix 2: imf diffusion (6b-2, dif_imf) fine-tuned on the DRIFT-FREE target y_df
+# Path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/configs/diff6c_imf_df_x_parent.yaml
+# Start: submit_chain.sh with DATA_SQSH = the TEB-fixed image and EXTRA_SQSH = walps256_y_df_2018-2022-tebfix.sqsh:/dfy_sqsh
+# Hydra loads diff6b_x_perfect, then diff6b_x_parent (x_parent input + x_parent residual statistics), then this file.
+# The run_tag contains 'x_parent' on purpose: 11_sample_2022.py / 14_evaluate_6b.py pick the EUR-12 input and the 6a x_parent twin.
+# WHAT CHANGES vs diff6b_x_parent (all marked (6b)/(6c)):
+#  - target y = y_df = y - LP_100km(y - M.x_parent) (scripts/22_make_ydf_zarr.py; pr unchanged), from the TEB-fixed EUROCITIES:
+#    the model is no longer asked to produce EUROCITIES weather above 100 km that EUR-12 does not have (drift), so it needs no
+#    member spread there; everything below 100 km (incl. the city's 12.5 km cell warming) is still learned.
+#  - input x and forcings f from the TEB-fixed image (x_parent is EUR-12 itself, unchanged by the TEB fix).
+#  - weights from 6b-2 epoch 20 (warm_start, load_weights_only + transfer_learning); normaliser/residual statistics = 6b-2's
+#    (persistent buffers overwritten by the loaded weights, D6b-11). Note: the residual y_df - M.x has less variance than
+#    y - M.x (no drift), so in normalised units the target is narrower than in 6b-2 training.
+#  - 4 epochs (17,520 steps), peak effective lr 2.5e-4, warm-up 500, cosine to 3e-7 (as 6b-3 and the 6c pmf runs).
+defaults:
+  - diff6b_x_parent
+  - _self_
+
+run_tag: diff6c_imf_df_x_parent   # CHANGED (6b) (6c)
+hardware:
+  paths:
+    warm_start: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6b_x_parent/checkpoint/fd23399c0f324572a8981529ffd97cee   # CHANGED (6b) (6c)
+  files:
+    dataset_x: eurocities-x-parent-walps256-2018-2022-tebfix.zarr   # CHANGED (6b) (6c)
+    dataset_y: ../dfy_sqsh/eurocities-y-df-walps256-2018-2022-tebfix.zarr   # CHANGED (6b) (6c): drift-free target
+    dataset_y_forcings: eurocities-f-walps256-2018-2022-tebfix.zarr   # CHANGED (6b) (6c)
+    warm_start: anemoi-by_epoch-epoch_019-step_087600.ckpt   # CHANGED (6b) (6c): 6b-2, epoch 20
+training:
+  load_weights_only: True    # CHANGED (6b) (6c)
+  transfer_learning: True    # CHANGED (6b) (6c)
+  max_steps: 17520           # CHANGED (6b) (6c): 4 epochs
+  lr:
+    warmup: 500              # CHANGED (6b) (6c)
+    rate: 3.125e-5           # CHANGED (6b) (6c): effective 8 x 3.125e-5 = 2.5e-4
+    iterations: 17520        # CHANGED (6b) (6c)
+diagnostics:
+  checkpoint:
+    every_n_epochs: {save_frequency: 1, num_models_saved: 4}   # CHANGED (6b) (6c)
+---- end ----
+[PASS] P9 epoch size: 35063 training hours / 8 ranks / 4 workers -> 4380 steps per epoch (35040 samples; limit None); validation 1094 hours per rank (8752 of 8759)
+[PASS] P10 pyshims/det_callbacks.py: md5 7409a61470660c9d3ed9c8c5b39d58e9
+[PASS] P10 pyshims/icecream.py: md5 58202dae767c5931095ee6196a8caa31
+[PASS] P10 pyshims/apex/__init__.py: md5 18cdfcb3cd807e52a253c6ca36419b09
+[PASS] P10 patches/anemoi_datasets_xy.py: md5 5794fe3288e2546ddbd2328408d5fe9f
+[PASS] P11 output: 0 run dir(s) with last.ckpt: [] -> the job will START FRESH
+[PASS] P12 warm start: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6b_x_parent/checkpoint/fd23399c0f324572a8981529ffd97cee/anemoi-by_epoch-epoch_019-step_087600.ckpt (0.76 GB); load_weights_only True, transfer_learning True; 17520 steps (<= 4 epochs = 1 job: True); run dirs 0 (must be 0)
+
+SUMMARY 24 PASS, 0 WARN, 0 FAIL
+STEPS_PER_EPOCH 4380
+TOTAL_STEPS 17520
+EFFECTIVE_LR 0.00025
+RESULT PASS

@@ -1,0 +1,4098 @@
+{
+ "runs": {
+  "diff6b_x_parent": {
+   "lab": "dif_imf memb",
+   "c": "tab:orange"
+  },
+  "diff6b_xperf_on_x_parent": {
+   "lab": "dif_pmf_on_parent memb (test)",
+   "c": "tab:purple"
+  },
+  "diff6b_x_perfect": {
+   "lab": "dif_pmf memb (own input, ideal)",
+   "c": "tab:blue"
+  }
+ },
+ "rows": [
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "crps",
+   "value": 0.459793257869927
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "mae_det",
+   "value": 0.6537751677895111
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "mae_bil",
+   "value": 0.7773440370655414
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "rmse_mean",
+   "value": 0.9924805287330057
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "rmse_det",
+   "value": 0.9550984085956088
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.8398931200167513
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "bias_mem",
+   "value": -0.01435353027623763
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "bias_det",
+   "value": 0.0557798215506115
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.7032895718944798
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_mem",
+   "value": 0.9727818602404797
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_det",
+   "value": 0.378143258322594
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_bil",
+   "value": 0.002778317884621463
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_mem",
+   "value": 0.959565729915047
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_det",
+   "value": 0.9506264943909575
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_bil",
+   "value": 0.8595719996179066
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "crps",
+   "value": 0.0788118556797605
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "mae_det",
+   "value": 0.12324277132410974
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "mae_bil",
+   "value": 0.12484092509326096
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "rmse_mean",
+   "value": 0.6300196151061636
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "rmse_det",
+   "value": 0.5758576950938639
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.7171448596603343
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "bias_mem",
+   "value": -0.0019786966838526024
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "bias_det",
+   "value": 0.005239287234959899
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.6394846110081159
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_mem",
+   "value": 0.7304574274766407
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_det",
+   "value": 0.05930885501639988
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_bil",
+   "value": 0.0011880110196210649
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_mem",
+   "value": 0.3444441784878963
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_det",
+   "value": 0.2946783825368018
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_bil",
+   "value": 0.4564045979878442
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "crps",
+   "value": 70.17092612539518
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "mae_det",
+   "value": 90.43925107093085
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "mae_bil",
+   "value": 102.79292445476094
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "rmse_mean",
+   "value": 128.06016316976454
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "rmse_det",
+   "value": 119.06957177350579
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.6118377108106612
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "bias_mem",
+   "value": -36.01934354456644
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "bias_det",
+   "value": -21.663683868589857
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.7758901726238382
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_mem",
+   "value": 0.8305424942153304
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_det",
+   "value": 0.545443082433027
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_bil",
+   "value": 0.000196105941245808
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_mem",
+   "value": 1.0042554285111152
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_det",
+   "value": 0.9692409916751641
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_bil",
+   "value": 0.9289987578823162
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "crps",
+   "value": 0.7258398976076506
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "mae_det",
+   "value": 1.0151913520928089
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "mae_bil",
+   "value": 1.6928686561813164
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "rmse_mean",
+   "value": 1.5298440885382993
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "rmse_det",
+   "value": 1.4597728663561107
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.7323795470976433
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "bias_mem",
+   "value": -0.21972330571854456
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "bias_det",
+   "value": -0.21310440011669896
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.7149784088599035
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_mem",
+   "value": 0.9507795215084216
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_det",
+   "value": 0.6932831983055014
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_bil",
+   "value": 0.0013702892955765815
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_mem",
+   "value": 0.9900129212190465
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_det",
+   "value": 0.997297275293136
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_bil",
+   "value": 0.9948323171940454
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "crps",
+   "value": 0.5472835025519843
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "mae_det",
+   "value": 0.8558429523294391
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "mae_bil",
+   "value": 1.0420231196036758
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "rmse_mean",
+   "value": 1.4150123725116277
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "rmse_det",
+   "value": 1.3674123915665157
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.848208131557618
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "bias_mem",
+   "value": 0.13074492509380764
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "bias_det",
+   "value": 0.02478202284070033
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.6394672072281303
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_mem",
+   "value": 0.7713467638542134
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_det",
+   "value": 0.15661329106235986
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_bil",
+   "value": 0.001397792645564126
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_mem",
+   "value": 0.9211589023637013
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_det",
+   "value": 0.7326026384563983
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_bil",
+   "value": 1.2292104549240856
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "crps",
+   "value": 0.5401165666646663
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "mae_det",
+   "value": 0.8375034759810039
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "mae_bil",
+   "value": 1.0726736530662069
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "rmse_mean",
+   "value": 1.3571739037010777
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "rmse_det",
+   "value": 1.30023582058716
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.8651841175687985
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "bias_mem",
+   "value": 0.034808367310755914
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "bias_det",
+   "value": 0.024075093253633707
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.6449126268186582
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_mem",
+   "value": 0.7554097625430545
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_det",
+   "value": 0.1566593160630239
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_bil",
+   "value": 0.0018382283059817119
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_mem",
+   "value": 0.9296044879051658
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_det",
+   "value": 0.7245833531821801
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_bil",
+   "value": 1.2467430580251926
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "crps",
+   "value": 0.7203385322733968
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "mae_det",
+   "value": 0.6537751677895111
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "mae_bil",
+   "value": 0.7773440370655414
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "rmse_mean",
+   "value": 1.1388530069048282
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "rmse_det",
+   "value": 0.9550984085956088
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.18927065282087638
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "bias_mem",
+   "value": 0.07401654218587993
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "bias_det",
+   "value": 0.0557798215506115
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 1.1018138463547709
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_mem",
+   "value": 1.2286159587016432
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_det",
+   "value": 0.378143258322594
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_bil",
+   "value": 0.002778317884621463
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_mem",
+   "value": 0.8905834446170892
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_det",
+   "value": 0.9506264943909575
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_bil",
+   "value": 0.8595719996179066
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "crps",
+   "value": 0.11484793052632877
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "mae_det",
+   "value": 0.12324277132410974
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "mae_bil",
+   "value": 0.12484092509326096
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "rmse_mean",
+   "value": 0.6928253859653147
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "rmse_det",
+   "value": 0.5758576950938639
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.1662054023246674
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "bias_mem",
+   "value": 0.0017483004684343
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "bias_det",
+   "value": 0.005239287234959899
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.9318837063822282
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_mem",
+   "value": 0.43984207727629887
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_det",
+   "value": 0.05930885501639988
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_bil",
+   "value": 0.0011880110196210649
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_mem",
+   "value": 0.47929639078866665
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_det",
+   "value": 0.2946783825368018
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_bil",
+   "value": 0.4564045979878442
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "crps",
+   "value": 94.62636731595884
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "mae_det",
+   "value": 90.43925107093085
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "mae_bil",
+   "value": 102.79292445476094
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "rmse_mean",
+   "value": 137.31462648664333
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "rmse_det",
+   "value": 119.06957177350579
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.14052612863825745
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "bias_mem",
+   "value": -18.955944162985634
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "bias_det",
+   "value": -21.663683868589857
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 1.0462975554910785
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_mem",
+   "value": 1.39208452105108
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_det",
+   "value": 0.545443082433027
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_bil",
+   "value": 0.000196105941245808
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_mem",
+   "value": 0.9664650867140023
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_det",
+   "value": 0.9692409916751641
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_bil",
+   "value": 0.9289987578823162
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "crps",
+   "value": 1.3493114046331167
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "mae_det",
+   "value": 1.0151913520928089
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "mae_bil",
+   "value": 1.6928686561813164
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "rmse_mean",
+   "value": 2.1386513520752226
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "rmse_det",
+   "value": 1.4597728663561107
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.2301531305113892
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "bias_mem",
+   "value": -0.34973310534694485
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "bias_det",
+   "value": -0.21310440011669896
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 1.3291202706283127
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_mem",
+   "value": 0.8995135156545171
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_det",
+   "value": 0.6932831983055014
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_bil",
+   "value": 0.0013702892955765815
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_mem",
+   "value": 1.0348843257795168
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_det",
+   "value": 0.997297275293136
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_bil",
+   "value": 0.9948323171940454
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "crps",
+   "value": 0.94141557373433
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "mae_det",
+   "value": 0.8558429523294391
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "mae_bil",
+   "value": 1.0420231196036758
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "rmse_mean",
+   "value": 1.6182688461692292
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "rmse_det",
+   "value": 1.3674123915665157
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.19930933664121347
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "bias_mem",
+   "value": 0.00598086844747654
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "bias_det",
+   "value": 0.02478202284070033
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 1.099986359847889
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_mem",
+   "value": 1.452993213404245
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_det",
+   "value": 0.15661329106235986
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_bil",
+   "value": 0.001397792645564126
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_mem",
+   "value": 1.2876792436426436
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_det",
+   "value": 0.7326026384563983
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_bil",
+   "value": 1.2292104549240856
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "crps",
+   "value": 0.9703782200006812
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "mae_det",
+   "value": 0.8375034759810039
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "mae_bil",
+   "value": 1.0726736530662069
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "rmse_mean",
+   "value": 1.625992271078998
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "rmse_det",
+   "value": 1.30023582058716
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.20587112558860135
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "bias_mem",
+   "value": 0.0085750502106755
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "bias_det",
+   "value": 0.024075093253633707
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 1.1586557522809506
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_mem",
+   "value": 1.401307941094524
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_det",
+   "value": 0.1566593160630239
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_bil",
+   "value": 0.0018382283059817119
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_mem",
+   "value": 1.3072136105808916
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_det",
+   "value": 0.7245833531821801
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_bil",
+   "value": 1.2467430580251926
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "crps",
+   "value": 0.0646735886253036
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "mae_det",
+   "value": 0.09380238914356852
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "mae_bil",
+   "value": 0.19768137598191515
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "rmse_mean",
+   "value": 0.17984684859852593
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "rmse_det",
+   "value": 0.15951909904021525
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "ss",
+   "value": 1.0399318137298394
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "bias_mem",
+   "value": 5.929123548167043e-06
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "bias_det",
+   "value": 7.310901623841779e-05
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.6894663261328872
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_mem",
+   "value": 1.1020562406934837
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_det",
+   "value": 0.6901271999783314
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_bil",
+   "value": 0.003223580580719498
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_mem",
+   "value": 1.0000361397349269
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_det",
+   "value": 0.999615448135066
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "huss",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_bil",
+   "value": 0.9636599810081232
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "crps",
+   "value": 0.015349052610445918
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "mae_det",
+   "value": 0.02066714451239316
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "mae_bil",
+   "value": 0.033828485628356664
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "rmse_mean",
+   "value": 0.1720120450959651
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "rmse_det",
+   "value": 0.14088561539708697
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.8142808596644601
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "bias_mem",
+   "value": 0.00019113705770049287
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "bias_det",
+   "value": 0.00104148278745674
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.7426789221530714
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_mem",
+   "value": 0.7807308369268323
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_det",
+   "value": 0.643127953566309
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_bil",
+   "value": 0.004449891354915292
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_mem",
+   "value": 0.994995917137438
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_det",
+   "value": 0.995462166183665
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "pr",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_bil",
+   "value": 0.9480168933330531
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "crps",
+   "value": 3.798550996110167
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "mae_det",
+   "value": 5.495412364838615
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "mae_bil",
+   "value": 19.295444734512813
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "rmse_mean",
+   "value": 11.400382082703524
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "rmse_det",
+   "value": 9.998550557037369
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.8862055277019215
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "bias_mem",
+   "value": -0.0014059751752823117
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "bias_det",
+   "value": -0.013204953027149987
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.6912221947918771
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_mem",
+   "value": 0.9547469114974507
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_det",
+   "value": 0.8703718692145314
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_bil",
+   "value": 0.003149537956628612
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_mem",
+   "value": 0.9998764217970083
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_det",
+   "value": 1.0000663737850393
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "psl",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_bil",
+   "value": 0.9674240555673466
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "crps",
+   "value": 0.11629032195749044
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "mae_det",
+   "value": 0.1917471399952081
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "mae_bil",
+   "value": 0.8530592530197094
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "rmse_mean",
+   "value": 0.3526216151585941
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "rmse_det",
+   "value": 0.342965934688197
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.9711859375725428
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "bias_mem",
+   "value": 0.00031976682865726095
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "bias_det",
+   "value": -0.00032306641214601106
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.6064774784145235
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_mem",
+   "value": 0.982796172844232
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_det",
+   "value": 0.9005178336674854
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_bil",
+   "value": 0.003246896013093017
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_mem",
+   "value": 1.0001501163885216
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_det",
+   "value": 1.0004136031018986
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "tas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_bil",
+   "value": 0.9612193865625845
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "crps",
+   "value": 0.09488824365772378
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "mae_det",
+   "value": 0.14082538684751467
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "mae_bil",
+   "value": 0.4073022653869316
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "rmse_mean",
+   "value": 0.24230083521910434
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "rmse_det",
+   "value": 0.21861771966061735
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.971965287834302
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "bias_mem",
+   "value": 0.00019773919622381335
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "bias_det",
+   "value": -7.623385819112273e-05
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.6738006958963194
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_mem",
+   "value": 0.9338161443489643
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_det",
+   "value": 0.8277011542940027
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_bil",
+   "value": 0.0017593858110602927
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_mem",
+   "value": 0.9997592755743654
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_det",
+   "value": 0.9998718801629982
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "uas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_bil",
+   "value": 0.9546909377687564
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "crps",
+   "value": 0.09621181604590863
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "mae_det",
+   "value": 0.14271372467136828
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "mae_bil",
+   "value": 0.42081835737995144
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "rmse_mean",
+   "value": 0.24951279915968824
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "rmse_det",
+   "value": 0.2236292341976801
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.9686173197450014
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "bias_mem",
+   "value": 8.834728868078923e-05
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "bias_det",
+   "value": -0.00010270965481319373
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.6741595194677935
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_mem",
+   "value": 0.9139713765399761
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_det",
+   "value": 0.8179592122944043
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "variance_ratio_5-10km_bil",
+   "value": 0.001782854707630371
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_mem",
+   "value": 1.0000814888130725
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_det",
+   "value": 1.0005703589626334
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "even",
+   "var": "vas",
+   "region": "all",
+   "metric": "variance_ratio_100-640km_bil",
+   "value": 0.9531940899368125
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "huss",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_mem",
+   "value": 3.444451093673706
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "huss",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_det",
+   "value": 0.7551753520965576
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "huss",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.6766461198007415
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "huss",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.9255499120212607
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_mem",
+   "value": 1.5671318769454956
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_det",
+   "value": 0.2000402957201004
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.5455204947129195
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.9699708139553188
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "psl",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_mem",
+   "value": 2.5773611068725586
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "psl",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_det",
+   "value": 0.93924880027771
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "psl",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.6030793475680857
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "psl",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.8130371011204061
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_mem",
+   "value": 1.5448334217071533
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_det",
+   "value": 0.9046411514282227
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.7293113649393608
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.7942282294203641
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "uas",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_mem",
+   "value": 1.6762460470199585
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "uas",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_det",
+   "value": 0.4115869700908661
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "uas",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.6355125096167848
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "uas",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.9431551077743675
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "vas",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_mem",
+   "value": 1.7196581363677979
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "vas",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_det",
+   "value": 0.412733256816864
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "vas",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.6393505171871074
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "vas",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.9613655924198341
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "dmax_bias_K_mem",
+   "value": 0.0771547332406044
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "dmax_bias_K_det",
+   "value": -0.825110912322998
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "dmax_bias_K_bil",
+   "value": 0.12236058712005615
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "dmin_bias_K_mem",
+   "value": -1.2766855955123901
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "dmin_bias_K_det",
+   "value": -0.3045671880245209
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "dmin_bias_K_bil",
+   "value": 1.1164648532867432
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "city",
+   "metric": "tropical_nights_target",
+   "value": 11.665395614871306
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "city",
+   "metric": "tropical_nights_det",
+   "value": 11.327931363203051
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "city",
+   "metric": "tropical_nights_mem",
+   "value": 10.458341277407055
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "city",
+   "metric": "tropical_nights_bil",
+   "value": 10.456625357483317
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "rural_lowland",
+   "metric": "tropical_nights_target",
+   "value": 10.01332059352518
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "rural_lowland",
+   "metric": "tropical_nights_det",
+   "value": 9.587061600719425
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "rural_lowland",
+   "metric": "tropical_nights_mem",
+   "value": 6.7179743705035975
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "rural_lowland",
+   "metric": "tropical_nights_bil",
+   "value": 11.541479316546763
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "mountain",
+   "metric": "tropical_nights_target",
+   "value": 0.09357114335152403
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "mountain",
+   "metric": "tropical_nights_det",
+   "value": 0.006522028483961134
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "mountain",
+   "metric": "tropical_nights_mem",
+   "value": 0.005124450951683748
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "mountain",
+   "metric": "tropical_nights_bil",
+   "value": 0.7453746838812725
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "daily_total_q0.999_target",
+   "value": 30.625557687759347
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "mean_wet_spell_hours_target",
+   "value": 2.2543536428831428
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "daily_total_q0.999_det",
+   "value": 15.88126725864394
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "mean_wet_spell_hours_det",
+   "value": 3.8564086255360186
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "daily_total_q0.999_mem",
+   "value": 23.48389478111263
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "mean_wet_spell_hours_mem",
+   "value": 1.417906849098634
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_03UTC_target",
+   "value": 2.420118484521782
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_15UTC_target",
+   "value": 1.1718270031640219
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_03UTC_det",
+   "value": 2.731166171619098
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_15UTC_det",
+   "value": 1.2340936974161423
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_03UTC_mem",
+   "value": 2.6391956784780675
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_15UTC_mem",
+   "value": 1.2891644445063075
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_03UTC_bil",
+   "value": 1.5868956265128458
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_15UTC_bil",
+   "value": 1.0682370542463104
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_03UTC_target",
+   "value": 2.7780050007168477
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_15UTC_target",
+   "value": 1.5291281467604076
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_03UTC_det",
+   "value": 2.951133987293397
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_15UTC_det",
+   "value": 1.980127981998919
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_03UTC_mem",
+   "value": 3.2752915440872292
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_15UTC_mem",
+   "value": 2.057150022072094
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_03UTC_bil",
+   "value": 1.1951957378623328
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_15UTC_bil",
+   "value": 1.070210064179069
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_03UTC_target",
+   "value": 2.875203447303964
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_15UTC_target",
+   "value": 1.487486047820401
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_03UTC_det",
+   "value": 2.7192636269161232
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_15UTC_det",
+   "value": 1.2630939751546992
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_03UTC_mem",
+   "value": 3.3126054256182926
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_15UTC_mem",
+   "value": 1.4698618856460186
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_03UTC_bil",
+   "value": 0.7458099004141486
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_15UTC_bil",
+   "value": 0.7122486516710467
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_03UTC_target",
+   "value": 2.097922047145837
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_15UTC_target",
+   "value": -1.394772680102603
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_03UTC_det",
+   "value": 1.8243532112720564
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_15UTC_det",
+   "value": -0.8332651185195264
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_03UTC_mem",
+   "value": 2.0846388029757774
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_15UTC_mem",
+   "value": -0.8763109496918177
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_03UTC_bil",
+   "value": 0.38581255044890994
+  },
+  {
+   "run": "diff6b_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_15UTC_bil",
+   "value": -1.7214000196706496
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "huss",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_mem",
+   "value": 1.3712444305419922
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "huss",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_det",
+   "value": 0.7551753520965576
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "huss",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 1.0268665765031406
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "huss",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.2206042253605993
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_mem",
+   "value": 0.9911215901374817
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_det",
+   "value": 0.2000402957201004
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.9136061100513335
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.2937708756059824
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "psl",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_mem",
+   "value": 1.103533387184143
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "psl",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_det",
+   "value": 0.93924880027771
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "psl",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.93278574504664
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "psl",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.1637129481592164
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_mem",
+   "value": 1.048617959022522
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_det",
+   "value": 0.9046411514282227
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 1.358663369319624
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.2455629206263457
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "uas",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_mem",
+   "value": 1.0694373846054077
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "uas",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_det",
+   "value": 0.4115869700908661
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "uas",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 1.076566286552578
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "uas",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.2624970746235163
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "vas",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_mem",
+   "value": 1.0875792503356934
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "vas",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_det",
+   "value": 0.412733256816864
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "vas",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 1.1168449285030921
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "vas",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.26765978727903644
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "dmax_bias_K_mem",
+   "value": 0.4723450243473053
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "dmax_bias_K_det",
+   "value": -0.825110912322998
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "dmax_bias_K_bil",
+   "value": 0.12236058712005615
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "dmin_bias_K_mem",
+   "value": 0.8257490992546082
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "dmin_bias_K_det",
+   "value": -0.3045671880245209
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "dmin_bias_K_bil",
+   "value": 1.1164648532867432
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "city",
+   "metric": "tropical_nights_target",
+   "value": 11.665395614871306
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "city",
+   "metric": "tropical_nights_det",
+   "value": 11.327931363203051
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "city",
+   "metric": "tropical_nights_mem",
+   "value": 11.436034318398475
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "city",
+   "metric": "tropical_nights_bil",
+   "value": 10.456625357483317
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "rural_lowland",
+   "metric": "tropical_nights_target",
+   "value": 10.01332059352518
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "rural_lowland",
+   "metric": "tropical_nights_det",
+   "value": 9.587061600719425
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "rural_lowland",
+   "metric": "tropical_nights_mem",
+   "value": 11.305699190647482
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "rural_lowland",
+   "metric": "tropical_nights_bil",
+   "value": 11.541479316546763
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "mountain",
+   "metric": "tropical_nights_target",
+   "value": 0.09357114335152403
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "mountain",
+   "metric": "tropical_nights_det",
+   "value": 0.006522028483961134
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "mountain",
+   "metric": "tropical_nights_mem",
+   "value": 0.47573539198722214
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "mountain",
+   "metric": "tropical_nights_bil",
+   "value": 0.7453746838812725
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "daily_total_q0.999_target",
+   "value": 30.625557687759347
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "mean_wet_spell_hours_target",
+   "value": 2.2543536428831428
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "daily_total_q0.999_det",
+   "value": 15.88126725864394
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "mean_wet_spell_hours_det",
+   "value": 3.8564086255360186
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "daily_total_q0.999_mem",
+   "value": 37.02355215454031
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "mean_wet_spell_hours_mem",
+   "value": 2.566678642933179
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_03UTC_target",
+   "value": 2.420118484521782
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_15UTC_target",
+   "value": 1.1718270031640219
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_03UTC_det",
+   "value": 2.731166171619098
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_15UTC_det",
+   "value": 1.2340936974161423
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_03UTC_mem",
+   "value": 2.6049325000337427
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_15UTC_mem",
+   "value": 1.8157090603685266
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_03UTC_bil",
+   "value": 1.5868956265128458
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_15UTC_bil",
+   "value": 1.0682370542463104
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_03UTC_target",
+   "value": 2.7780050007168477
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_15UTC_target",
+   "value": 1.5291281467604076
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_03UTC_det",
+   "value": 2.951133987293397
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_15UTC_det",
+   "value": 1.980127981998919
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_03UTC_mem",
+   "value": 2.1819149987575583
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_15UTC_mem",
+   "value": 1.6027157419339062
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_03UTC_bil",
+   "value": 1.1951957378623328
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_15UTC_bil",
+   "value": 1.070210064179069
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_03UTC_target",
+   "value": 2.875203447303964
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_15UTC_target",
+   "value": 1.487486047820401
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_03UTC_det",
+   "value": 2.7192636269161232
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_15UTC_det",
+   "value": 1.2630939751546992
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_03UTC_mem",
+   "value": 2.0451905139693234
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_15UTC_mem",
+   "value": 1.5644534248116597
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_03UTC_bil",
+   "value": 0.7458099004141486
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_15UTC_bil",
+   "value": 0.7122486516710467
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_03UTC_target",
+   "value": 2.097922047145837
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_15UTC_target",
+   "value": -1.394772680102603
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_03UTC_det",
+   "value": 1.8243532112720564
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_15UTC_det",
+   "value": -0.8332651185195264
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_03UTC_mem",
+   "value": 1.2939082142989895
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_15UTC_mem",
+   "value": -1.1774286059462464
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_03UTC_bil",
+   "value": 0.38581255044890994
+  },
+  {
+   "run": "diff6b_xperf_on_x_parent",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_15UTC_bil",
+   "value": -1.7214000196706496
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "huss",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_mem",
+   "value": 1.1358964443206787
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "huss",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_det",
+   "value": 0.9359707236289978
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "huss",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.7178001320516599
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "huss",
+   "region": "all",
+   "metric": "ss",
+   "value": 1.037018676083887
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_mem",
+   "value": 1.0612308979034424
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_det",
+   "value": 0.9435378909111023
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.6460232980753368
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.9574948735958579
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "psl",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_mem",
+   "value": 1.0096617937088013
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "psl",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_det",
+   "value": 0.9842329621315002
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "psl",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.6129282948626443
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "psl",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.9736335630814342
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_mem",
+   "value": 1.0359805822372437
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_det",
+   "value": 0.9884448051452637
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.5989084702730313
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.956902978437109
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "uas",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_mem",
+   "value": 1.027811050415039
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "uas",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_det",
+   "value": 0.9148010611534119
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "uas",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.6957045919124728
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "uas",
+   "region": "all",
+   "metric": "ss",
+   "value": 0.9978378673782959
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "vas",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_mem",
+   "value": 1.0316743850708008
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "vas",
+   "region": "all",
+   "metric": "rms_hourly_change_over_target_det",
+   "value": 0.9148440361022949
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "vas",
+   "region": "all",
+   "metric": "crps_over_mae6a",
+   "value": 0.6914671556123816
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "vas",
+   "region": "all",
+   "metric": "ss",
+   "value": 1.0092587709827765
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "dmax_bias_K_mem",
+   "value": 0.06323562562465668
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "dmax_bias_K_det",
+   "value": -0.036591727286577225
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "dmax_bias_K_bil",
+   "value": -0.14036260545253754
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "dmin_bias_K_mem",
+   "value": -0.05300449952483177
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "dmin_bias_K_det",
+   "value": 0.011294988915324211
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "all",
+   "metric": "dmin_bias_K_bil",
+   "value": 0.05232907459139824
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "city",
+   "metric": "tropical_nights_target",
+   "value": 11.665395614871306
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "city",
+   "metric": "tropical_nights_det",
+   "value": 11.71115347950429
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "city",
+   "metric": "tropical_nights_mem",
+   "value": 11.7069590085796
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "city",
+   "metric": "tropical_nights_bil",
+   "value": 10.041944709246902
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "rural_lowland",
+   "metric": "tropical_nights_target",
+   "value": 10.01332059352518
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "rural_lowland",
+   "metric": "tropical_nights_det",
+   "value": 10.022763039568344
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "rural_lowland",
+   "metric": "tropical_nights_mem",
+   "value": 9.962297661870503
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "rural_lowland",
+   "metric": "tropical_nights_bil",
+   "value": 10.006351169064748
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "mountain",
+   "metric": "tropical_nights_target",
+   "value": 0.09357114335152403
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "mountain",
+   "metric": "tropical_nights_det",
+   "value": 0.0911087448422734
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "mountain",
+   "metric": "tropical_nights_mem",
+   "value": 0.0808199121522694
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "mountain",
+   "metric": "tropical_nights_bil",
+   "value": 0.23026753627046453
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "daily_total_q0.999_target",
+   "value": 30.625557687759347
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "mean_wet_spell_hours_target",
+   "value": 2.2543536428831428
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "daily_total_q0.999_det",
+   "value": 30.342263624190974
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "mean_wet_spell_hours_det",
+   "value": 2.4366712665746686
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "daily_total_q0.999_mem",
+   "value": 29.196865436553768
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "pr",
+   "region": "all",
+   "metric": "mean_wet_spell_hours_mem",
+   "value": 2.0068564794218813
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_03UTC_target",
+   "value": 2.420118484521782
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_15UTC_target",
+   "value": 1.1718270031640219
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_03UTC_det",
+   "value": 2.4337994105545704
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_15UTC_det",
+   "value": 1.2083508378549936
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_03UTC_mem",
+   "value": 2.4640850520102213
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_15UTC_mem",
+   "value": 1.1978858052811099
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_03UTC_bil",
+   "value": 1.4847421731589552
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_milan",
+   "metric": "uhi_K_15UTC_bil",
+   "value": 0.6571291452675568
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_03UTC_target",
+   "value": 2.7780050007168477
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_15UTC_target",
+   "value": 1.5291281467604076
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_03UTC_det",
+   "value": 2.7877545905131336
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_15UTC_det",
+   "value": 1.558285424288479
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_03UTC_mem",
+   "value": 2.793269350302776
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_15UTC_mem",
+   "value": 1.5454245534014253
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_03UTC_bil",
+   "value": 1.5841377453926262
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_lyon",
+   "metric": "uhi_K_15UTC_bil",
+   "value": 0.9960831380774948
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_03UTC_target",
+   "value": 2.875203447303964
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_15UTC_target",
+   "value": 1.487486047820401
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_03UTC_det",
+   "value": 2.924601066485406
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_15UTC_det",
+   "value": 1.5622155231257986
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_03UTC_mem",
+   "value": 2.8817198666375954
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_15UTC_mem",
+   "value": 1.580110776806095
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_03UTC_bil",
+   "value": 1.2416082169034641
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_turin",
+   "metric": "uhi_K_15UTC_bil",
+   "value": 0.6798711314258981
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_03UTC_target",
+   "value": 2.097922047145837
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_15UTC_target",
+   "value": -1.394772680102603
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_03UTC_det",
+   "value": 2.049548003794302
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_15UTC_det",
+   "value": -1.4056474619332076
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_03UTC_mem",
+   "value": 2.0579515110775204
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_15UTC_mem",
+   "value": -1.4141855826096403
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_03UTC_bil",
+   "value": 0.9312148655448189
+  },
+  {
+   "run": "diff6b_x_perfect",
+   "set": "jja20",
+   "var": "tas",
+   "region": "uhi_marseille",
+   "metric": "uhi_K_15UTC_bil",
+   "value": -1.8674766269993646
+  }
+ ]
+}

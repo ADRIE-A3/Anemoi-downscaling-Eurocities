@@ -1,0 +1,16 @@
+date: 2026-11-25T18:00:02+02:00  job: 24027790  node: nid007965  cfg: det_x_perfect  run_tag: x_perfect
+venv: /pfs/lustrep2/scratch/project_465003133/adriaens/ANEMOI_downscaling/containers/anemoi-venv-20261125.sqsh
+image  /pfs/lustrep3/scratch/project_462000394/containers/tested-containers/lumi-pytorch-rocm-6.2.4-python-3.12-pytorch-v2.7.1-dockerhash-0d479e852886.sif
+anemoi-core      8e465e5ff937a84d80fcb5ae47421866a44807ed  (ds-collab)  2026-09-29T13:57:07Z
+anemoi-inference 5b3f9cbbd602c7be424bfbccf0c14a15ea9a0ab8  (feat/downscaling-core-lam)  2026-11-18T13:54:54Z
+f2c6cd3ea44b4ece442b0ae2025c739b  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/configs/det_x_parent.yaml
+49e0f326c383135daebb247c7f4877f2  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/configs/det_x_perfect.yaml
+5546704c1a74a0c735deb15c371b6799  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/configs/graph_walps256.yaml
+6df19eb28c7963facd45f71c9b3321fc  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/pyshims/det_callbacks.py
+58202dae767c5931095ee6196a8caa31  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/pyshims/icecream.py
+18cdfcb3cd807e52a253c6ca36419b09  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/pyshims/apex/__init__.py
+5794fe3288e2546ddbd2328408d5fe9f  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/patches/anemoi_datasets_xy.py
+96465ae55c91e2fbcb8e92093f43ce77  /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/walps256/data/side/sub_walps256/interp_x_to_y.npz
+de6ce9747da6674cd591e59b53e36f64  /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/walps256/data/side/sub_walps256/residual_stats_x_parent_train201907.npy
+9b2757e7c6bc3a7e2cb83edfde20b164  /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/walps256/data/side/sub_walps256/residual_stats_x_perfect_train201907.npy
+7df9c7ee3b57deb5b3ff6bb1a4c3a098  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/graphs/walps256_hidden10km.pt

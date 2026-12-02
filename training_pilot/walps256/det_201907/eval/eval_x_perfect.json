@@ -1,0 +1,104 @@
+{
+ "tag": "x_perfect",
+ "netcdf": "/scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/inference/x_perfect/heldout_201907.nc",
+ "n_hours": 145,
+ "grid_max_dlat": 0.0,
+ "grid_max_dlon": 0.0,
+ "check_c_pass": true,
+ "metrics": [
+  {
+   "var": "huss",
+   "unit": "kg/kg",
+   "rmse_emu": 0.00033182608712799353,
+   "bias_emu": -7.542408798732641e-07,
+   "rmse_bil": 0.00045810000179811235,
+   "bias_bil": 1.387861586536653e-06,
+   "ratio": 0.7243529487568774,
+   "neg_frac_emu": 0.0,
+   "rmse_emu_clip0": 0.00033182608712799353
+  },
+  {
+   "var": "pr",
+   "unit": "kg m-2 s-1",
+   "rmse_emu": 7.655353784963485e-05,
+   "bias_emu": -1.2161613229492632e-06,
+   "rmse_bil": 9.102478437447577e-05,
+   "bias_bil": 2.169643455222681e-08,
+   "ratio": 0.8410186124110304,
+   "neg_frac_emu": 0.4362938190328664,
+   "rmse_emu_clip0": 7.652623838063727e-05
+  },
+  {
+   "var": "psl",
+   "unit": "Pa",
+   "rmse_emu": 14.402493057017518,
+   "bias_emu": 0.5538698730797603,
+   "rmse_bil": 54.276303019304606,
+   "bias_bil": 0.013572828650464922,
+   "ratio": 0.2653550860288871,
+   "neg_frac_emu": "",
+   "rmse_emu_clip0": ""
+  },
+  {
+   "var": "tas",
+   "unit": "K",
+   "rmse_emu": 0.5935272046070283,
+   "bias_emu": -0.025857642649448124,
+   "rmse_bil": 1.6177133375631814,
+   "bias_bil": -0.0006015922405525232,
+   "ratio": 0.3668926940424929,
+   "neg_frac_emu": "",
+   "rmse_emu_clip0": ""
+  },
+  {
+   "var": "uas",
+   "unit": "m/s",
+   "rmse_emu": 0.5516307322594949,
+   "bias_emu": 0.00021425883469797168,
+   "rmse_bil": 0.6669333963398342,
+   "bias_bil": -5.9593477352460975e-05,
+   "ratio": 0.8271151741491333,
+   "neg_frac_emu": "",
+   "rmse_emu_clip0": ""
+  },
+  {
+   "var": "vas",
+   "unit": "m/s",
+   "rmse_emu": 0.5578594501762482,
+   "bias_emu": 0.00023967651544002223,
+   "rmse_bil": 0.6844551220546451,
+   "bias_bil": -0.00032629246688897507,
+   "ratio": 0.8150416765114223,
+   "neg_frac_emu": "",
+   "rmse_emu_clip0": ""
+  }
+ ],
+ "crosscheck": {
+  "checkpoint": "/scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect/checkpoint/8958cdc4756a457e883f3cd3becbe965/inference-last.ckpt",
+  "note": "direct predict_step with f-zarr forcings vs anemoi-inference (earthkit forcings)",
+  "rows": [
+   {
+    "date": "2019-07-26T14:00:00",
+    "rel_diff": {
+     "huss": 0.07152874374740727,
+     "pr": 0.025356428353425445,
+     "psl": 0.12863187940459644,
+     "tas": 0.08680772348804161,
+     "uas": 0.07232145659048077,
+     "vas": 0.06454609069948822
+    }
+   },
+   {
+    "date": "2019-07-30T04:00:00",
+    "rel_diff": {
+     "huss": 0.05457292548900886,
+     "pr": 0.009632286842515603,
+     "psl": 0.06905707553144506,
+     "tas": 0.059948290228714805,
+     "uas": 0.02419987382861232,
+     "vas": 0.026458532823976248
+    }
+   }
+  ]
+ }
+}

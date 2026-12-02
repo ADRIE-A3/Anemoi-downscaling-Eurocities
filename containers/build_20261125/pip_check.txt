@@ -1,0 +1,4 @@
+latex2sympy2-extended 1.0.6 has requirement antlr4-python3-runtime==4.13.2, but you have antlr4-python3-runtime 4.9.3.
+lighteval 0.10.1.dev0 has requirement numpy>=2, but you have numpy 1.26.4.
+opencv-python-headless 4.12.0.88 has requirement numpy<2.3.0,>=2; python_version >= "3.9", but you have numpy 1.26.4.
+wandb 0.21.1 has requirement protobuf!=4.21.0,!=5.28.0,<7,>=3.19.0; python_version > "3.9" and sys_platform == "linux", but you have protobuf 7.36.2.

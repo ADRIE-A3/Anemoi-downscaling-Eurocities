@@ -1,0 +1,30 @@
+# diff6c_pmf_urbaug.yaml -- step 6c: pmf diffusion fine-tune with an URBAN-AUGMENTED input (user decision 2 Dec 2026)
+# Path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/configs/diff6c_pmf_urbaug.yaml
+# Start: slurm/run_6c.sh pipeline 'urbaug' (DATA_SQSH = TEB-fixed image, EXTRA_SQSH = walps256_x_urbaug_2018-2022-tebfix.sqsh:/urbaug_sqsh)
+# Same as diff6c_pmf_cityfree.yaml except the input: x = x_cf + a (x_std - x_cf) for tas/huss with a random per hour/cell in 0..1.25
+# (scripts/26_make_urbaug_x_zarr.py), so the model must read the city warming already in its input and add only what is missing.
+# Starts from 6b-1 (dif_pmf) epoch 20, 4 epochs, effective lr 2.5e-4, TEB-fixed target; must not be resumed (D6b-11).
+defaults:
+  - diff6b_x_perfect
+  - _self_
+
+run_tag: diff6c_pmf_urbaug   # CHANGED (6b) (6c)
+hardware:
+  paths:
+    warm_start: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6b_x_perfect/checkpoint/e37220f88c564eebaf2df4c332c400f9   # CHANGED (6b) (6c)
+  files:
+    dataset_x: ../urbaug_sqsh/eurocities-x-perfect-urbaug-walps256-2018-2022-tebfix.zarr   # CHANGED (6b) (6c)
+    dataset_y: eurocities-y-walps256-2018-2022-tebfix.zarr   # CHANGED (6b) (6c): TEB-fixed target
+    dataset_y_forcings: eurocities-f-walps256-2018-2022-tebfix.zarr   # CHANGED (6b) (6c)
+    warm_start: anemoi-by_epoch-epoch_019-step_087600.ckpt   # CHANGED (6b) (6c): 6b-1, epoch 20
+training:
+  load_weights_only: True    # CHANGED (6b) (6c)
+  transfer_learning: True    # CHANGED (6b) (6c)
+  max_steps: 17520           # CHANGED (6b) (6c): 4 epochs
+  lr:
+    warmup: 500              # CHANGED (6b) (6c)
+    rate: 3.125e-5           # CHANGED (6b) (6c): effective 8 x 3.125e-5 = 2.5e-4
+    iterations: 17520        # CHANGED (6b) (6c)
+diagnostics:
+  checkpoint:
+    every_n_epochs: {save_frequency: 1, num_models_saved: 4}   # CHANGED (6b) (6c)

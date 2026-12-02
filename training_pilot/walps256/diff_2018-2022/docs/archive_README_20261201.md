@@ -1,0 +1,93 @@
+# Step 6b -- diffusion pilot on walps256, 2018-2022 (train 2018-2021, validate/test 2022)
+
+Folder: `/scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/`
+(6a, the deterministic twin, is in `../period_2018-2022/` and is not changed by anything here.)
+
+Goal (research plan step 6b): first real Anemoi-D2 diffusion training. Framework per input (x_perfect / x_parent /
+hybrid), 20 vs 40 sampler steps, high-noise fine-tune, first time-coherence metrics on real members (D18), measured
+diffusion step and sampling cost (O18). Decisions: `docs/DECISIONS.md` (D6b-*). What to check: `docs/WHAT_TO_LOOK_AT.md`.
+
+## Run sequence (one after the other on dev-g, unless `sbatch --test-only` shows small-g starting earlier)
+| run | config | what | status |
+|---|---|---|---|
+| 6b-0 smoke | `diff6b_smoke` | 1 epoch low-noise x_perfect, then 2 days x 5 members, 40 and 20 Heun steps, scored vs 6a on the same hours | started 2026-11-28 |
+| 6b-1 | `diff6b_x_perfect` | low-noise, x_perfect, 20 epochs | started 2026-11-28 18:32 LUMI (17:32 CET) |
+| 6b-2 | `diff6b_x_parent` | low-noise, x_parent, 20 epochs | queued behind 6b-1 (run_after.sh) |
+| 6b-3 | `diff6b_hybrid_x_parent` | 6b-1 epoch-20 weights, 4 epochs on x_parent, peak lr 2.5e-4 (D6b-11) | started 2026-11-30 |
+| 6b-4 | `diff6b_*_hn` | high-noise fine-tune of the best 1-2 runs (+10 % steps) | after 6b-3 |
+
+## Files (all paths relative to this folder)
+| file | what it does |
+|---|---|
+| `configs/diff6b_x_perfect.yaml` | flat training config; = 6a `det6a_x_perfect.yaml` (md5 cd3d872964c4feb202baeea021a7efad) + the `(6b)` lines (diffusion approach, sampler, 20 epochs, folders) |
+| `configs/diff6b_x_parent.yaml` | 6b-2: the same 3 overrides as the 6a x_parent twin (x_parent zarr + its residual statistics) |
+| `configs/diff6b_hybrid_x_parent.yaml` | 6b-3 hybrid: warm start from 6b-1 epoch 20, x_parent input, 4 epochs, lr 2.5e-4 (D6b-11) |
+| `slurm/run_hybrid_6b.sh` | 6b-3 unattended: one training job, then run_select_6b.sh for epochs 1-4 (log logs/run_hybrid_6b.log, logs/run_select_hybrid.log) |
+| `scripts/14_evaluate_6b.py` | thorough ensemble evaluation of one sample set (skill, calibration, realism, pr, time coherence, daily extremes, UHI) -> eval/baseline_6b/<run>/<set>/results.npz (D6b-14) |
+| `scripts/15_choose_blocks_6b.py` | objective choice of the four 14-day blocks of 2022 -> docs/blocks_6b.json (D6b-12) |
+| `scripts/16_baseline_figures_6b.py` | figures F01-F17 + baseline_6b_metrics.csv of the baseline report (login node) |
+| `slurm/eval_6b.sbatch` | CPU job (debug) running 14_evaluate_6b.py for `EVAL_RUNS="tag label set;..."` |
+| `slurm/run_baseline_blocks_6b.sh` | Part B unattended: block sampling for 6b-1/6b-2 after the hybrid scoring, then evaluation (log logs/run_baseline_blocks_6b.log) |
+| `docs/report_6b_baseline.md` | the compact baseline report of 6b-1/6b-2 with figures |
+| `configs/diff6b_smoke.yaml` | smoke test on top of it: 1 epoch, own short cosine schedule, validation cut to 100 batches per GCD |
+| `slurm/train_6b.sbatch` | training job (copy of 6a `train_6a.sbatch`; RAM staging, pre-flight, resume, seed per job, provenance) |
+| `slurm/submit_chain.sh` | chains dev-g jobs to the end of a run (copy of 6a v3; job name `c6b_<run_tag>`) |
+| `slurm/run_after.sh` | starts a chain when another has logged DONE (copy of 6a) |
+| `slurm/sample_6b.sbatch` | sampling job: `SAMPLE_RUNS="<label> <options>;..." sbatch slurm/sample_6b.sbatch <run_tag>`, then scoring |
+| `slurm/run_smoke_6b.sh` | whole smoke test unattended (training chain -> sampling job), log `logs/run_smoke_6b.log` |
+| `scripts/00_preflight.py`, `scripts/preflight.sh` | pre-flight checks P1-P11 (6a) with P7b (diffusion settings) and P8 diff vs the 6a config |
+| `scripts/ckpt_info.py` | resume state of a run (copy of 6a, folder changed) |
+| `scripts/11_sample_2022.py` | draws M members per hour (one sampler call per member, D6b-9), raw physical units, reproducible seeds, timing |
+| `scripts/92_test_sample_cpu.py` | login-node CPU test of the sampling code path with the 6a checkpoint (found the batched-members bug, D6b-9) |
+| `scripts/13_select_epoch_6b.py` | epoch choice from the per-epoch CRPS (rule D6b-10) -> eval/<run>/select_summary.{json,md}, select_vs_epoch.png |
+| `scripts/06_plot_curves_6b.py` | training curves of 6b runs (loss, per-variable trend, lr, speed); trend only, not skill |
+| `slurm/score_6b.sbatch` | CPU scoring job: 12_smoke_check_6b.py --name <name> (+ 13 for name 'select') |
+| `slurm/run_select_6b.sh` | unattended epoch selection + even-month final score for 6b-1 and 6b-2, after 6b-2 (log logs/run_select_6b.log) |
+| `scripts/12_smoke_check_6b.py` | CRPS / MAE / spread-skill / fine-scale and pr checks + maps vs target, bilinear and 6a on the same hours |
+| `scripts/mlflow_dashboard.sh` | live MLflow dashboard on `mlflow/` (experiment `walps256_diff_2018-2022`) |
+| `pyshims/`, `patches/` | the step-4 workarounds (O14), copied unchanged from 6a (md5 checked by pre-flight P10) |
+
+## 6b-0 smoke test
+Start (done for you on 2026-11-28): `(setsid nohup bash slurm/run_smoke_6b.sh > logs/run_smoke_6b.log 2>&1 < /dev/null &)`
+Checks:
+1. diffusion training runs on 8 GCDs; s/step and memory vs 6a (0.435 s/step, 1.9 GB/GCD) -> O18; validation loss falls.
+2. sampling works through `predict_step` (5 members, one call each); s per member-hour for 40 and 20 steps -> cost of 6b selection,
+   final scoring and the whole ensemble.
+3. members differ from each other, carry fine-scale detail (fine-std / gradient ratio near 1, unlike 6a), pr negatives fraction.
+4. first CRPS vs 6a MAE on the same 48 hours (only indicative after 1 epoch).
+5. pr transform option (O13): moved to 6c by user decision (DECISIONS D6b-2); not part of 6b.
+Results: `eval/diff6b_smoke/smoke_check.md`, `smoke_maps_smoke40.png`, `smoke_maps_smoke20.png`, `smoke_metrics.csv`.
+
+## Run log
+- 2026-11-28 16:55: folder created (kit md5s in docs/MD5SUMS_upload_20261128.txt); pre-flight diff6b_smoke: first FAIL on P8
+  (3 changed lines whose (6b) marker was > 3 lines above), inline markers added -> 22 PASS, 0 FAIL.
+- 2026-11-28 17:04: smoke test 6b-0 started on uan02 (`logs/run_smoke_6b.log`); training job 24102157 queued on dev-g.
+- 2026-11-28 17:10-17:35: CPU test `scripts/92_test_sample_cpu.py` (6a checkpoint, 2 members). v1 (batched members) FAILED in the
+  edge-sharded mapper (log `logs/92_test_sample_cpu_v1_batched.log`) -> 11_sample_2022.py v2 draws members one call each (D6b-9).
+  v2: T1 shape OK, T3 step override OK. T2 'CHECK' is a too strict test (max pixel difference / field std; pr is ~0 everywhere at
+  2022-07-18T12, so its std is tiny); the two deterministic draws differ by <= 0.59 Pa psl, 0.06 K tas because the 6a model still
+  sees a random pure-noise input channel. No action.
+- 2026-11-28 18:21 (LUMI time; 17:21 CET): smoke test 6b-0 PASSED. Training job 24102157 (1 epoch, 35 min, 2.37 GPU-h, 0.415 s/step,
+  1.9 GB/GCD; val loss 0.480 at the end), sampling job 24103544 (48 h x 5 members x 40 + 20 steps, 0.55 GPU-h; 7.5 s per member-hour
+  at 40 steps, 3.8 s at 20). Result eval/diff6b_smoke/smoke_check.md: spread-skill 0.99-1.19; member fine-scale std ratio
+  1.01-1.10 and gradient ratio 1.02-1.18 (6a det 0.87-0.99); CRPS < 6a MAE only for pr after 1 epoch (expected; 6a had 10);
+  pr wet-hour frequency / intensity / p99.9 of a member close to the target; 20 vs 40 steps: CRPS within 1 %.
+- 2026-11-28 18:32 LUMI (17:32 CET): user go for 6b-1 + 6b-2. Pre-flight diff6b_x_perfect and diff6b_x_parent: 22 PASS each.
+  Chain diff6b_x_perfect started on uan04 (`logs/chain_diff6b_x_perfect.log`, first job 24103935, 5 jobs of 4 epochs);
+  `slurm/run_after.sh diff6b_x_perfect diff6b_x_parent` waits on uan04 (`logs/run_after_diff6b_x_parent.log`) and starts the
+  x_parent chain when 6b-1 logs DONE. Expected: 6b-1 done ~13 h of node time after its start, 6b-2 ~13 h after that.
+- 2026-11-29 10:10 CET: 6b-1 finished at 06:31 CET (20 epochs, 5 jobs, ~48 GPU-h; validation loss 0.516 -> lowest 0.230 at epoch 18,
+  0.266 at epoch 20, noisy by design). 6b-2 started 06:33 CET via run_after.sh. User go: epoch selection after 6b-2 (D6b-10).
+  Added 11_sample_2022.py v3 (--months/--day-step/--hours-of-day), 12_smoke_check_6b.py v2 (--name/--no-maps/--maps, cache),
+  13_select_epoch_6b.py, 06_plot_curves_6b.py, slurm/score_6b.sbatch, slurm/run_select_6b.sh.
+- 2026-11-29 10:30 CET: tests: kit md5 + bash -n OK; 12_smoke_check_6b.py v2 on the smoke samples (--name test12v2) reproduces the
+  v1 tables exactly; 06_plot_curves_6b.py -> eval/curves_6b_x_perfect_x_parent.png (v2: lr axis label fixed, lr-AdamW is the
+  effective lr). run_select_6b.sh started on uan02 (logs/run_select_6b.log), waiting for the 6b-2 chain.
+- 2026-11-30 (CET): run_select_6b.sh ALL DONE 01:33. Chosen epoch 20 for both runs (still improving). Even months, CRPS / 6a MAE:
+  x_perfect 0.61-0.74, x_parent 0.64-0.78; x_parent under-dispersive (spread-skill 0.61-0.87); x_parent pr wet freq 9.8 %
+  (target 9.1, 6a 18.1), p99.9 6.69 (8.45, 6a 4.12) mm/h. Bad intermediate checkpoints (x_parent epochs 6, 8, 12).
+- 2026-11-30: user go for 6b-3 hybrid. New: configs/diff6b_hybrid_x_parent.yaml, slurm/run_hybrid_6b.sh; train_6b.sbatch v2
+  (no resume of warm-started runs), 00_preflight.py v2 (P12, fine-tune lr), run_select_6b.sh v2 (settings via environment).
+- 2026-11-30: baseline analysis of 6b-1/6b-2 (plan approved): 14_evaluate_6b.py, 15_choose_blocks_6b.py (blocks D6b-12),
+  16_baseline_figures_6b.py, eval_6b.sbatch, run_baseline_blocks_6b.sh. Part A (even months) evaluated in job 24153220 (debug,
+  ~1 min per set), figures F01-F11. Part B driver waits on uan01 for the hybrid scoring.

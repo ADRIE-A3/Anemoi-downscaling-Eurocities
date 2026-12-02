@@ -1,0 +1,11 @@
+- run_tag=dryrun_cpu
+- hardware.accelerator=cpu
+- training.precision=32
+- model.num_channels=32
+- model.processor.num_layers=2
+- training.max_steps=2
+- dataloader.limit_batches.training=2
+- dataloader.limit_batches.validation=2
+- dataloader.num_workers.training=1
+- dataloader.num_workers.validation=1
+- training.lr.warmup=1

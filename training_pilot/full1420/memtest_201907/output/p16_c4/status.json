@@ -1,0 +1,1 @@
+{"variant": "p16_c4", "gpus": 1, "chunks": 4, "strategy": "edges", "alloc": "default", "dp": 1, "exit_code": 1, "oom_lines": 1, "wall_s": 148}

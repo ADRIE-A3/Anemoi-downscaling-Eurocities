@@ -1,0 +1,61 @@
+[
+ {
+  "variant": "g1_c1",
+  "gcds": 1,
+  "chunks": 1,
+  "exit_code": 1,
+  "oom": true,
+  "wall_s": 53,
+  "s_per_step": null,
+  "data_wait_s": null,
+  "peak_alloc_GB_max": null,
+  "peak_reserved_GB_max": null,
+  "n_ranks_reporting": 0,
+  "status": "OOM"
+ },
+ {
+  "variant": "g1_c8",
+  "gcds": 1,
+  "chunks": 8,
+  "exit_code": 1,
+  "oom": true,
+  "wall_s": 42,
+  "s_per_step": null,
+  "data_wait_s": null,
+  "peak_alloc_GB_max": null,
+  "peak_reserved_GB_max": null,
+  "n_ranks_reporting": 0,
+  "status": "OOM"
+ },
+ {
+  "variant": "g2_c1",
+  "gcds": 2,
+  "chunks": 1,
+  "exit_code": 137,
+  "oom": true,
+  "wall_s": 100,
+  "s_per_step": null,
+  "data_wait_s": null,
+  "peak_alloc_GB_max": null,
+  "peak_reserved_GB_max": null,
+  "n_ranks_reporting": 0,
+  "status": "OOM"
+ },
+ {
+  "variant": "g4_c1",
+  "gcds": 4,
+  "chunks": 1,
+  "exit_code": 0,
+  "oom": false,
+  "wall_s": 127,
+  "s_per_step": 2.9081956525333226,
+  "data_wait_s": 0.02248427690938115,
+  "peak_alloc_GB_max": 23.871660709381104,
+  "peak_reserved_GB_max": 43.041015625,
+  "n_ranks_reporting": 4,
+  "gcd_s_per_sample": 11.63278261013329,
+  "proj_gcd_h_4p4M": 14217.845412385133,
+  "proj_lumi_gpu_h_4p4M": 7108.922706192567,
+  "status": "OK"
+ }
+]

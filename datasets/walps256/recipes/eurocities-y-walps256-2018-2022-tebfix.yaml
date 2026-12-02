@@ -1,0 +1,15 @@
+# eurocities-y-walps256-2018-2022-tebfix.yaml — anemoi-datasets 0.5.50 recipe, sub-domain walps256, period 2018-2022-tebfix
+# y = EUROCITIES 2.5 km target
+# Cut from the full-domain production zarrs by scripts/11_make_subdomain_period.py (box: data/side/sub_walps256/indices.json).
+dates:
+  start: 2018-01-01T01:00:00
+  end: 2022-12-31T22:00:00
+  frequency: 1h
+build:
+  group_by: daily
+statistics:
+  start: 2018
+  end: 2021        # = production recipe recipes/prodfix/eurocities-y-2018-2022-tebfix.yaml
+input:
+  netcdf:
+    path: "/dodrio/scratch/projects/2022_200/project_output/RMIB-UGent/vsc45381_leon/GIS/analysis/ANEMOI_downscaling/dataset_generation/data/staging_sub/walps256-2018-2022-tebfix/y_{date:strftime(%Y%m)}.nc"

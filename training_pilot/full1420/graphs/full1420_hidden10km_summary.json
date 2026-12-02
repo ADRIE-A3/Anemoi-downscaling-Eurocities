@@ -1,0 +1,27 @@
+{
+ "nodes": {
+  "data": 2016400,
+  "hidden": 126025,
+  "lres": 82369
+ },
+ "build_s": 54.2,
+ "data->hidden": {
+  "edges": 4655116,
+  "src_outdeg_min": 1,
+  "tgt_indeg_min": 22,
+  "tgt_indeg_max": 37
+ },
+ "hidden->data": {
+  "edges": 6049200,
+  "src_outdeg_min": 30,
+  "tgt_indeg_min": 3,
+  "tgt_indeg_max": 3
+ },
+ "hidden->hidden": {
+  "edges": 1129969,
+  "src_outdeg_min": 4,
+  "tgt_indeg_min": 4,
+  "tgt_indeg_max": 9
+ },
+ "all_checks_pass": true
+}

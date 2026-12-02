@@ -1,0 +1,55 @@
+{
+ "x-parent": {
+  "shape": [
+   43822,
+   6,
+   1,
+   3249
+  ],
+  "T1_dates_vars": true,
+  "T2_latlon": true,
+  "T3_values": true,
+  "T3_n_hours": 85,
+  "T3_maxdiff": 0.0,
+  "T4_nonfinite": 0,
+  "T5_stats": true,
+  "stats_minmax_diff": 0.0,
+  "stats_mean_rel": 4.149908290242674e-13,
+  "stats_std_rel": 3.87144563894839e-13,
+  "T6_stats_period": true,
+  "stats_period": [
+   "2018-01-01T01:00:00",
+   "2021-12-31T23:00:00"
+  ],
+  "P1_pilot_overlap": {
+   "hours": 744,
+   "maxabs_per_variable": {
+    "huss": 0.0,
+    "pr": 0.0,
+    "psl": 0.0,
+    "tas": 0.0,
+    "uas": 0.0,
+    "vas": 0.0
+   }
+  },
+  "ok": true,
+  "seconds": 241.1
+ },
+ "matrix": {
+  "shape": [
+   65536,
+   3249
+  ],
+  "row_sums": [
+   0.9999999999999998,
+   1.0000000000000002
+  ],
+  "interp_latlon_maxdiff_deg": 1.5081269566508126e-11,
+  "T7": true
+ },
+ "ok": true,
+ "seconds": 243.2,
+ "groups": [
+  "x-parent"
+ ]
+}

@@ -1,0 +1,173 @@
+hydra:
+  run:
+    dir: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/full1420/memtest_201907/output/p16_pc16/hydra
+  sweep:
+    dir: multirun/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    subdir: ${hydra.job.num}
+  launcher:
+    _target_: hydra._internal.core_plugins.basic_launcher.BasicLauncher
+  sweeper:
+    _target_: hydra._internal.core_plugins.basic_sweeper.BasicSweeper
+    max_batch_size: null
+    params: null
+  help:
+    app_name: ${hydra.job.name}
+    header: '${hydra.help.app_name} is powered by Hydra.
+
+      '
+    footer: 'Powered by Hydra (https://hydra.cc)
+
+      Use --hydra-help to view Hydra specific help
+
+      '
+    template: '${hydra.help.header}
+
+      == Configuration groups ==
+
+      Compose your configuration from those groups (group=option)
+
+
+      $APP_CONFIG_GROUPS
+
+
+      == Config ==
+
+      Override anything in the config (foo.bar=value)
+
+
+      $CONFIG
+
+
+      ${hydra.help.footer}
+
+      '
+  hydra_help:
+    template: 'Hydra (${hydra.runtime.version})
+
+      See https://hydra.cc for more info.
+
+
+      == Flags ==
+
+      $FLAGS_HELP
+
+
+      == Configuration groups ==
+
+      Compose your configuration from those groups (For example, append hydra/job_logging=disabled
+      to command line)
+
+
+      $HYDRA_CONFIG_GROUPS
+
+
+      Use ''--cfg hydra'' to Show the Hydra config.
+
+      '
+    hydra_help: ???
+  hydra_logging:
+    version: 1
+    formatters:
+      simple:
+        format: '[%(asctime)s][HYDRA] %(message)s'
+    handlers:
+      console:
+        class: logging.StreamHandler
+        formatter: simple
+        stream: ext://sys.stdout
+    root:
+      level: INFO
+      handlers:
+      - console
+    loggers:
+      logging_example:
+        level: DEBUG
+    disable_existing_loggers: false
+  job_logging:
+    version: 1
+    formatters:
+      simple:
+        format: '[%(asctime)s][%(name)s][%(levelname)s] - %(message)s'
+    handlers:
+      console:
+        class: logging.StreamHandler
+        formatter: simple
+        stream: ext://sys.stdout
+      file:
+        class: logging.FileHandler
+        formatter: simple
+        filename: ${hydra.runtime.output_dir}/${hydra.job.name}.log
+    root:
+      level: INFO
+      handlers:
+      - console
+      - file
+    disable_existing_loggers: false
+  env: {}
+  mode: RUN
+  searchpath: []
+  callbacks: {}
+  output_subdir: .hydra
+  overrides:
+    hydra:
+    - hydra.run.dir=/scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/full1420/memtest_201907/output/p16_pc16/hydra
+    - hydra.mode=RUN
+    task:
+    - run_tag=p16_pc16
+    - hardware.num_gpus_per_model=1
+    - hardware.num_gpus_per_node=1
+    - model.encoder.num_chunks=4
+    - model.decoder.num_chunks=4
+    - model.encoder.shard_strategy=edges
+    - model.decoder.shard_strategy=edges
+    - model.processor.num_layers=16
+    - model.processor.num_heads=8
+    - model.encoder.num_heads=8
+    - model.decoder.num_heads=8
+    - model.processor.num_chunks=16
+  job:
+    name: train
+    chdir: null
+    override_dirname: hardware.num_gpus_per_model=1,hardware.num_gpus_per_node=1,model.decoder.num_chunks=4,model.decoder.num_heads=8,model.decoder.shard_strategy=edges,model.encoder.num_chunks=4,model.encoder.num_heads=8,model.encoder.shard_strategy=edges,model.processor.num_chunks=16,model.processor.num_heads=8,model.processor.num_layers=16,run_tag=p16_pc16
+    id: ???
+    num: ???
+    config_name: memtest_full
+    env_set: {}
+    env_copy: []
+    config:
+      override_dirname:
+        kv_sep: '='
+        item_sep: ','
+        exclude_keys: []
+  runtime:
+    version: 1.3.8
+    version_base: '1.3'
+    cwd: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/full1420/memtest_201907
+    config_sources:
+    - path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/full1420/memtest_201907
+      schema: file
+      provider: anemoi-cwd-searchpath-plugin
+    - path: hydra.conf
+      schema: pkg
+      provider: hydra
+    - path: anemoi.training.config
+      schema: pkg
+      provider: main
+    - path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/full1420/memtest_201907/configs
+      schema: file
+      provider: command-line
+    - path: ''
+      schema: structured
+      provider: schema
+    output_dir: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/full1420/memtest_201907/output/p16_pc16/hydra
+    choices:
+      hydra/env: default
+      hydra/callbacks: null
+      hydra/job_logging: default
+      hydra/hydra_logging: default
+      hydra/hydra_help: default
+      hydra/help: default
+      hydra/sweeper: basic
+      hydra/launcher: basic
+      hydra/output: default
+  verbose: false

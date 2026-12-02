@@ -1,0 +1,170 @@
+config det6a_x_parent: run_tag det6a_x_parent
+[PASS] P1 image: /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/walps256/walps256_zarr_2018-2022.sqsh size 66337046528 (expect 66337046528), .md5 marker 47ad3d257927e8b18f4c94e508a2d9c8
+[PASS] P2 mount: zarrs under /walps256_sqsh: eurocities-x-parent-walps256-2018-2022.zarr, eurocities-y-walps256-2018-2022.zarr, eurocities-f-walps256-2018-2022.zarr
+[PASS] P2 dates: 43822 hourly dates 2018-01-01T01:00:00..2022-12-31T22:00:00, identical in x/y/f
+[PASS] P2 variables: x,y = ['huss', 'pr', 'psl', 'tas', 'uas', 'vas']; f = 14 forcings == data.forcing
+[PASS] P2 stats period dataset_x: 2018-01-01T01:00:00 .. 2021-12-31T23:00:00
+[PASS] P2 stats period dataset_y: 2018-01-01T01:00:00 .. 2021-12-31T23:00:00
+[PASS] P2 stats period dataset_y_forcings: 2018-01-01T01:00:00 .. 2021-12-31T23:00:00
+[PASS] P3 split: train 2018-01-01T01:00:00..2021-12-31T23:00:00 (35063 h), validation 2022-01-01T00:00:00..2022-12-31T22:00:00 (8759 h), test 2022-12-31T22:00:00
+[PASS] P4 residual stats: residual_stats_x_parent_train2018-2021.npy: keys ok, period in summary ['2018-01-01T01:00:00', '2021-12-31T23:00:00']; stdev huss 0.00105, pr 0.000182, psl 148, tas 2.37, uas 1.64, vas 1.62
+[PASS] P5 graph: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/graphs//walps256_hidden10km.pt md5 7df9c7ee3b57deb5b3ff6bb1a4c3a098
+[PASS] P5 interp matrix: interp_x_to_y.npz shape (65536, 3249), nnz/row 4.0
+[PASS] P6 effective lr: 1 node x 8 GCDs x lr.rate 0.000125 / 1 = 0.001 (expect 0.001)
+[PASS] P6 schedule: warmup 1000, iterations 43800, max_steps (config default) 43800
+[PASS] P7 model: 512 ch, 16 layers (chunks 16), heads 8/8/8, mappers edges x4, approach deterministic, precision bf16-mixed
+---- diff det_201907/configs/det_x_perfect.yaml -> configs/det6a_x_perfect.yaml ----
+  --- det_x_perfect.yaml (step 4)
+  +++ det6a_x_perfect.yaml
+  @@ -2,3 +2,3 @@
+  -# det_x_perfect.yaml -- anemoi-core ds-collab training config, walps256 debug run (step 4)
+  -# Path : /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/configs/det_x_perfect.yaml
+  -# Start: slurm/train_det.sbatch  ->  anemoi-training train --config-dir=/scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/configs --config-name=det_x_perfect
+  +# det6a_x_perfect.yaml -- anemoi-core ds-collab training config, walps256, step 6a (deterministic, 2018-2022)
+  +# Path : /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/period_2018-2022/configs/det6a_x_perfect.yaml
+  +# Start: slurm/train_6a.sbatch det6a_x_perfect   (normally through slurm/submit_chain.sh, which chains + resumes)
+  @@ -6,6 +6,8 @@
+  -# One flat file (no Hydra `defaults` groups) so every setting is visible here. It is the
+  -# ds-collab example anemoi-config-examples/hindcast_o320.yaml with its groups
+  -# (data, dataloader, diagnostics, datamodule, hardware, graph, model, training) pasted in and
+  -# adapted. Lines marked  # CHANGED  differ from the example; reasons are in docs/DECISIONS.md.
+  -# "-> used by" notes name the code (anemoi-core 8e465e5f) that reads a key.
+  -# The x_parent variant (det_x_parent.yaml) loads this file and overrides 3 lines.
+  +# One flat file (no Hydra `defaults` groups) so every setting is visible here. Made from the step-4 config
+  +# training_pilot/walps256/det_201907/configs/det_x_perfect.yaml (md5 eec99dfe62d5756f1e19e9782a04b511).
+  +#   # CHANGED       = differs from the ds-collab example (reason in det_201907/docs/DECISIONS.md), unchanged since step 4
+  +#   # CHANGED (6a)  = differs from the step-4 config (reason in period_2018-2022/docs/DECISIONS.md, D6a-*)
+  +# `scripts/00_preflight.py` prints the full diff against the step-4 config before every first submission.
+  +# The x_parent variant (det6a_x_parent.yaml) loads this file and overrides 3 lines.
+  +# Values set by the launcher on the command line (not here): training.max_steps (per-job target),
+  +#   training.run_id (resume), ANEMOI_BASE_SEED (env, 42 + job index in the chain).
+  @@ -15 +17 @@
+  -run_tag: x_perfect         # CHANGED (new key): names the output folder; overridden in det_x_parent.yaml
+  +run_tag: det6a_x_perfect   # CHANGED (6a): names output/<run_tag>/ and the mlflow run; overridden in det6a_x_parent.yaml
+  @@ -62 +64,2 @@
+  -  # CHANGED: no fake_hindcasts (we have real hourly data); debug split inside July 2019
+  +  # CHANGED: no fake_hindcasts (we have real hourly data)
+  +  # CHANGED (6a): train on 2018-2021 (35,063 h), validate on ALL of 2022 hourly (8,759 h, every epoch) -- D8, D6a-2
+  @@ -64,2 +67,2 @@
+  -    start: "2019-07-01T01:00:00"
+  -    end: "2019-07-25T23:00:00"
+  +    start: "2018-01-01T01:00:00"
+  +    end: "2021-12-31T23:00:00"
+  @@ -75 +78 @@
+  -      # Dates stay aligned by `adjust: [dates]` (all 3 zarrs have the same 744 hourly dates).
+  +      # Dates stay aligned by `adjust: [dates]` (all 3 zarrs have the same 43,822 hourly dates).
+  @@ -78,2 +81,2 @@
+  -    start: "2019-07-26T00:00:00"
+  -    end: "2019-08-01T00:00:00"
+  +    start: "2022-01-01T00:00:00"          # CHANGED (6a)
+  +    end: "2022-12-31T22:00:00"            # CHANGED (6a): last date in the zarrs; 2022-12-31T23 does not exist (D8)
+  @@ -82,3 +85,3 @@
+  -  test:      # not used by trainer.fit; one date after validation so the date assertions hold
+  -    start: "2019-08-01T00:00:00"
+  -    end: "2019-08-01T00:00:00"
+  +  test:      # not used by trainer.fit; one date so the date assertions hold
+  +    start: "2022-12-31T22:00:00"          # CHANGED (6a)
+  +    end: "2022-12-31T22:00:00"            # CHANGED (6a)
+  @@ -98 +101 @@
+  -  num_gpus_per_node: 1        # CHANGED: fixed (example reads SLURM_GPUS_PER_NODE)
+  +  num_gpus_per_node: 8        # CHANGED (6a): 1 full LUMI-G node, 8 data-parallel copies (1 GCD each) -> effective batch 8 (D6a-1)
+  @@ -101,2 +104,2 @@
+  -    data: /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/walps256/data/zarr
+  -    output: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/${run_tag}/
+  +    data: /walps256_sqsh       # CHANGED (6a): squashfs mount (walps256_zarr_2018-2022.sqsh, D21), bound by slurm/train_6a.sbatch
+  +    output: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/period_2018-2022/output/${run_tag}/   # CHANGED (6a)
+  @@ -109 +112 @@
+  -      mlflow: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/mlflow/   # CHANGED: ONE shared mlflow store for all det_201907 runs -> compare runs in the dashboard (scripts/mlflow_dashboard.sh)
+  +      mlflow: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/period_2018-2022/mlflow/   # CHANGED (6a): ONE shared mlflow store for all step-6 runs (scripts/mlflow_dashboard.sh)
+  @@ -116 +119 @@
+  -    dataset_x: eurocities-x-perfect-walps256-201907.zarr          # CHANGED (12.5 km input)
+  +    dataset_x: eurocities-x-perfect-walps256-2018-2022.zarr       # CHANGED (6a) (12.5 km input)
+  @@ -118,2 +121,2 @@
+  -    dataset_y: eurocities-y-walps256-201907.zarr                  # CHANGED (2.5 km target)
+  -    dataset_y_forcings: eurocities-f-walps256-201907.zarr         # CHANGED (2.5 km forcings)
+  +    dataset_y: eurocities-y-walps256-2018-2022.zarr               # CHANGED (6a) (2.5 km target)
+  +    dataset_y_forcings: eurocities-f-walps256-2018-2022.zarr      # CHANGED (6a) (2.5 km forcings)
+  @@ -121 +124 @@
+  -    residual_statistics: residual_stats_x_perfect_train201907.npy  # CHANGED (scripts/01_residual_stats.py)
+  +    residual_statistics: residual_stats_x_perfect_train2018-2021.npy  # CHANGED (6a): period_2018-2022/scripts/01_residual_stats.py
+  @@ -124 +127 @@
+  -    graph: walps256_hidden10km.pt      # CHANGED (scripts/02_build_graph.py)
+  +    graph: walps256_hidden10km.pt      # CHANGED (det_201907/scripts/02_build_graph.py; reused unchanged, D22)
+  @@ -197,2 +200,2 @@
+  -    num_layers: 8              # CHANGED (example 16): smaller for a fast debug run
+  -    num_chunks: 2
+  +    num_layers: 16             # CHANGED (6a): paper size (Anemoi-D2: 16 layers, 8 heads, 512 ch = 62.2M params), D6a-1
+  +    num_chunks: 16             # CHANGED (6a): one activation checkpoint per processor layer (D24 / det_201907 DECISIONS 27b)
+  @@ -200 +203 @@
+  -    num_heads: 4
+  +    num_heads: 8               # CHANGED (6a): paper size
+  @@ -208 +211 @@
+  -    num_chunks: 1
+  +    num_chunks: 4              # CHANGED (6a): 4 destination-node chunks (D23); only has an effect with shard_strategy edges
+  @@ -210 +213 @@
+  -    num_heads: 4
+  +    num_heads: 8               # CHANGED (6a): paper size
+  @@ -214 +217 @@
+  -    shard_strategy: "heads"
+  +    shard_strategy: "edges"    # CHANGED (6a): production layout (D23), same as the full-domain runs
+  @@ -219 +222 @@
+  -    num_chunks: 1
+  +    num_chunks: 4              # CHANGED (6a): see encoder
+  @@ -221 +224 @@
+  -    num_heads: 4
+  +    num_heads: 8               # CHANGED (6a): paper size
+  @@ -226 +229 @@
+  -    shard_strategy: "heads"
+  +    shard_strategy: "edges"    # CHANGED (6a): see encoder
+  @@ -274 +277,3 @@
+  -  max_steps: 3000           # CHANGED (example 1e6): ~5 epochs of 599 training hours, batch 1
+  +  # CHANGED (6a): total length = 10 epochs x 4,380 steps (35,063 h split over 8 GCDs x 4 workers, D6a-3).
+  +  # The launcher overrides max_steps per job (a whole number of epochs per job); lr.iterations stays the total.
+  +  max_steps: 43800
+  @@ -276,3 +281,3 @@
+  -    warmup: 200             # CHANGED (example 1000)
+  -    rate: 5.0e-4            # CHANGED (example 1e-3)
+  -    iterations: ${training.max_steps}
+  +    warmup: 1000            # CHANGED (6a): example value; ~2% of the run
+  +    rate: 1.25e-4           # CHANGED (6a): per model copy; effective lr = 8 copies x 1.25e-4 = 1.0e-3 (D25, D6a-1)
+  +    iterations: 43800      # CHANGED (6a): fixed total for the cosine schedule, NOT ${training.max_steps} (which changes per job)
+  @@ -315 +320 @@
+  -    csv_path: ${hardware.paths.output}perf.csv
+  +    csv_path: ${hardware.paths.output}perf.csv     # appended across resumed jobs (rank 0)
+  @@ -322 +327 @@
+  -    every_n_epochs: {save_frequency: 1, num_models_saved: 2}       # CHANGED (example -1 = keep all)
+  +    every_n_epochs: {save_frequency: 1, num_models_saved: 10}      # CHANGED (6a): keep every epoch (10 x ~0.75 GB) for the O12 overfit check / best-epoch choice
+  @@ -333 +338 @@
+  -      experiment_name: 'walps256_det_201907'   # CHANGED
+  +      experiment_name: 'walps256_period_2018-2022'   # CHANGED (6a)
+  @@ -338 +343 @@
+  -      on_resume_create_child: True
+  +      on_resume_create_child: False  # CHANGED (6a): resumed jobs continue the SAME mlflow run (one curve per run, D6a-4)
+---- end diff ----
+[PASS] P8 config diff: 31 changed setting lines, 0 without a (6a) marker
+---- det6a_x_parent.yaml (applied on top of det6a_x_perfect) ----
+# det6a_x_parent.yaml -- same as det6a_x_perfect.yaml, coarse input = x_parent (the real EUR-12 ERA5-eval run)
+# Path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/period_2018-2022/configs/det6a_x_parent.yaml
+# Only these 3 lines differ (Hydra loads det6a_x_perfect first, then this file on top):
+defaults:
+  - det6a_x_perfect
+  - _self_
+
+run_tag: det6a_x_parent
+hardware:
+  files:
+    dataset_x: eurocities-x-parent-walps256-2018-2022.zarr
+    residual_statistics: residual_stats_x_parent_train2018-2021.npy
+---- end ----
+[PASS] P9 epoch size: 35063 training hours / 8 ranks / 4 workers -> 4380 steps per epoch (35040 samples; limit None); validation 1094 hours per rank (8752 of 8759)
+[PASS] P10 pyshims/det_callbacks.py: md5 7409a61470660c9d3ed9c8c5b39d58e9
+[PASS] P10 pyshims/icecream.py: md5 58202dae767c5931095ee6196a8caa31
+[PASS] P10 pyshims/apex/__init__.py: md5 18cdfcb3cd807e52a253c6ca36419b09
+[PASS] P10 patches/anemoi_datasets_xy.py: md5 5794fe3288e2546ddbd2328408d5fe9f
+[PASS] P11 output: 0 run dir(s) with last.ckpt: [] -> the job will START FRESH
+
+SUMMARY 21 PASS, 0 WARN, 0 FAIL
+STEPS_PER_EPOCH 4380
+TOTAL_STEPS 43800
+EFFECTIVE_LR 0.001
+RESULT PASS

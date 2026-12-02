@@ -1,0 +1,4 @@
+phase,step,epoch,compute_s,data_wait_s,iter_s,samples_per_s,mem_alloc_GB,max_mem_alloc_GB,max_mem_reserved_GB,loss,val_epoch_s,wall
+val,0,0,,,,,,,,,14.47,1795771957.9300723
+train,1,0,17.9508,nan,17.9508,0.056,5.177,52.645,62.561,0.8275347948074341,,1795771979.306956
+train,2,0,17.3871,0.0262,17.4133,0.057,5.177,54.485,62.562,0.4356290102005005,,1795771996.7201185

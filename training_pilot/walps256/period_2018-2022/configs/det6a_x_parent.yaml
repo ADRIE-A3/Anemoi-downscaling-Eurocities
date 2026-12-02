@@ -1,0 +1,12 @@
+# det6a_x_parent.yaml -- same as det6a_x_perfect.yaml, coarse input = x_parent (the real EUR-12 ERA5-eval run)
+# Path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/period_2018-2022/configs/det6a_x_parent.yaml
+# Only these 3 lines differ (Hydra loads det6a_x_perfect first, then this file on top):
+defaults:
+  - det6a_x_perfect
+  - _self_
+
+run_tag: det6a_x_parent
+hardware:
+  files:
+    dataset_x: eurocities-x-parent-walps256-2018-2022.zarr
+    residual_statistics: residual_stats_x_parent_train2018-2021.npy

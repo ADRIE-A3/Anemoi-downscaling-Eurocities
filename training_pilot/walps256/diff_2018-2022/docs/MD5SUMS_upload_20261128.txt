@@ -1,0 +1,12 @@
+a4f57e92fb10d960719cc4cf8ea3237f  README.md
+4530cc030abbde490e069899eec2c811  configs/diff6b_smoke.yaml
+220fd18e180fb582fa3ec6a3852e4ceb  configs/diff6b_x_perfect.yaml
+cf064334c5298aa261b293af78ae0c3e  docs/DECISIONS.md
+5bfe16d8857e5f27b7710bed25489bc9  docs/WHAT_TO_LOOK_AT.md
+5681c8223c9c8412fb79e595555ebde4  scripts/00_preflight.py
+22ef6ae2d67bf25583785b89cc66046c  scripts/11_sample_2022.py
+e58e32cafc571d155b4b215769ad0858  scripts/12_smoke_check_6b.py
+eaedeece5d85aa9b7dcf6f8ce1375094  slurm/run_smoke_6b.sh
+35dec9788fe1d58fd933d0e4f68bf5df  slurm/sample_6b.sbatch
+70b8ad61bdaa4eb88e9dd5cb5f993f2f  slurm/submit_chain.sh
+f1d84f6069f84a730f499b2e3e754287  slurm/train_6b.sbatch

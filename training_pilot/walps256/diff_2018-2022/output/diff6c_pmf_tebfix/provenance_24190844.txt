@@ -1,0 +1,38 @@
+date: 2026-12-01T18:32:25+02:00  job: 24190844  node: nid005021  cfg: diff6c_pmf_tebfix  run_tag: diff6c_pmf_tebfix
+resume_run_id: -  start_step: 0  target_step: 17520  steps_per_epoch: 4380  total: 17520  seed: 42
+overrides: training.max_steps=17520 hydra.run.dir=/scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_tebfix/hydra_24190844
+venv: /pfs/lustrep2/scratch/project_465003133/adriaens/ANEMOI_downscaling/containers/anemoi-venv-20261125.sqsh
+image  /pfs/lustrep3/scratch/project_462000394/containers/tested-containers/lumi-pytorch-rocm-6.2.4-python-3.12-pytorch-v2.7.1-dockerhash-0d479e852886.sif
+anemoi-core      8e465e5ff937a84d80fcb5ae47421866a44807ed  (ds-collab)  2026-09-29T13:57:07Z
+anemoi-inference 5b3f9cbbd602c7be424bfbccf0c14a15ea9a0ab8  (feat/downscaling-core-lam)  2026-11-18T13:54:54Z
+data: /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/walps256/walps256_zarr_2018-2022-tebfix.sqsh  md5-marker: f13dd513c15ed82708d2e7a6eea20de3  walps256_zarr_2018-2022-tebfix.sqsh  (staged copy /tmp/adriaens-walps256-24190844.sqsh)  extra: none
+259f5b367eaf267c763e0357dfb29a84  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/configs/diff6b_hybrid_x_parent.yaml
+4530cc030abbde490e069899eec2c811  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/configs/diff6b_smoke.yaml
+47211de64c97fa8ee31024f8093d5468  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/configs/diff6b_x_parent.yaml
+4f4624b432c3dd2f34636d9fccbc7cdb  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/configs/diff6b_x_perfect.yaml
+6f838b66a7d492d69005c1238270387e  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/configs/diff6c_imf_df_x_parent.yaml
+d2a6fc037ec7c7ee271a38d665252e42  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/configs/diff6c_pmf_cityfree.yaml
+dc94f7d1cf1c127d5634fcad0a1d5e68  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/configs/diff6c_pmf_tebfix.yaml
+7409a61470660c9d3ed9c8c5b39d58e9  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/pyshims/det_callbacks.py
+58202dae767c5931095ee6196a8caa31  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/pyshims/icecream.py
+18cdfcb3cd807e52a253c6ca36419b09  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/pyshims/apex/__init__.py
+5794fe3288e2546ddbd2328408d5fe9f  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/patches/anemoi_datasets_xy.py
+fa63f058d2ef0da49835fd8d58bb2560  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/scripts/00_preflight.py
+76a640a3b6ab7137e66b8c36a0844521  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/scripts/06_plot_curves_6b.py
+dfc68ab721ab8eda0a0663d847c2790e  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/scripts/11_sample_2022.py
+332b70abac11f4c82aef6cdc0583d2ea  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/scripts/12_smoke_check_6b.py
+eb3fcc0ed34024a2869e8c540683c471  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/scripts/13_select_epoch_6b.py
+3a63e59b529fc155dd0b208a7919e082  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/scripts/14_evaluate_6b.py
+a53537f47c0ae21f2896dce26d7a7073  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/scripts/15_choose_blocks_6b.py
+f74b894075b7d7f365d68a333839eeaa  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/scripts/16_baseline_figures_6b.py
+91fc2424ffdea0941b9bcc2d53775bb2  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/scripts/17_pr_rank_drizzle_6b.py
+3e27184762cb34530ab4901056213d42  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/scripts/18_bias_grid_diagnostics_6b.py
+d2239f39aec92f1840bf48b8a20bc394  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/scripts/19_xperf_on_parent_6b.py
+bc233f2b3d55da922461a30108f9073b  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/scripts/22_make_ydf_zarr.py
+a084ac0cfeab3817ce17a35da8ac46df  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/scripts/92_test_sample_cpu.py
+e4f550ecf4652cd7e1dc2b1a21afae22  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/scripts/ckpt_info.py
+5443940d3636c01ec5ac5e2b4a9b13d4  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/slurm/train_6b.sbatch
+96465ae55c91e2fbcb8e92093f43ce77  /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/walps256/data/side/sub_walps256/interp_x_to_y.npz
+7b0efef98f8cd03c75e6c0ece1150090  /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/walps256/data/side/sub_walps256/residual_stats_x_parent_train2018-2021.npy
+82e33f70c476f21d8d13a5be622e27df  /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/walps256/data/side/sub_walps256/residual_stats_x_perfect_train2018-2021.npy
+7df9c7ee3b57deb5b3ff6bb1a4c3a098  /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/graphs/walps256_hidden10km.pt

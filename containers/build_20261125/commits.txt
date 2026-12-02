@@ -1,0 +1,3 @@
+image  /pfs/lustrep3/scratch/project_462000394/containers/tested-containers/lumi-pytorch-rocm-6.2.4-python-3.12-pytorch-v2.7.1-dockerhash-0d479e852886.sif
+anemoi-core      8e465e5ff937a84d80fcb5ae47421866a44807ed  (ds-collab)  2026-09-29T13:57:07Z
+anemoi-inference 5b3f9cbbd602c7be424bfbccf0c14a15ea9a0ab8  (feat/downscaling-core-lam)  2026-11-18T13:54:54Z

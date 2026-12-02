@@ -1,0 +1,41 @@
+📦 Path          : eurocities-f-201907.zarr
+🔢 Format version: 0.22.0
+
+📅 Date      start: 2019-07-01 01:00
+📅 Date      end  : 2019-08-01 00:00
+⏰ Frequency  : 1h
+🚫 Missing    : 0
+🌎 Resolution : None
+🌎 Field shape: [1420, 1420]
+
+📅 Data start : None
+📅 Data end   : None
+
+📐 Shape      : 744 × 14 × 1 × 2,016,400 (78.2 GiB)
+💽 Size       : 29.9 GiB (29.9 GiB)
+📁 Files      : 1,579
+
+
+                                   Statistics                                   
+┏━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━┓
+┃ Index ┃ Variable    ┃       Min ┃      Max ┃     Mean ┃  Stdev ┃ Units       ┃
+┡━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━┩
+│     0 │ cos_julian… │        -1 │   -0.922 │   -0.975 │ 0.0236 │ dimensionl… │
+│     1 │ cos_latitu… │     0.427 │    0.854 │    0.659 │  0.117 │ dimensionl… │
+│     2 │ cos_local_… │        -1 │        1 │ -0.00713 │  0.706 │ dimensionl… │
+│     3 │ cos_longit… │     0.727 │        1 │    0.954 │ 0.0526 │ dimensionl… │
+│     4 │ insolation  │         0 │    0.989 │    0.356 │  0.343 │ dimensionl… │
+│     5 │ land_fract… │ -5.96e-06 │      100 │     52.8 │     49 │ %           │
+│     6 │ orog        │     -34.7 │ 3.96e+03 │      203 │    357 │ m           │
+│     7 │ orog_diff   │ -1.37e+03 │    2e+03 │     4.13 │     85 │ m           │
+│     8 │ sea_fracti… │         0 │      100 │     45.7 │   49.5 │ %           │
+│     9 │ sfturf      │         0 │       90 │    0.723 │   4.52 │ %           │
+│    10 │ sin_julian… │    -0.388 │   0.0272 │   -0.183 │   0.12 │ dimensionl… │
+│    11 │ sin_latitu… │     0.521 │    0.904 │    0.736 │  0.105 │ dimensionl… │
+│    12 │ sin_local_… │        -1 │        1 │  0.00261 │  0.709 │ dimensionl… │
+│    13 │ sin_longit… │    -0.399 │    0.686 │    0.167 │  0.243 │ dimensionl… │
+└───────┴─────────────┴───────────┴──────────┴──────────┴────────┴─────────────┘
+
+🔋 Dataset ready, last update 2 hours ago.
+📊 Statistics ready.
+

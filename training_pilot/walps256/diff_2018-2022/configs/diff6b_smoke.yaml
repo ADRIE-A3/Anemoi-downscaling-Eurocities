@@ -1,0 +1,27 @@
+# diff6b_smoke.yaml -- SMOKE TEST of the step-6b diffusion setup (run 6b-0), not a quality run
+# Path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/configs/diff6b_smoke.yaml
+# Run : SBATCH_EXTRA="--time=01:00:00" bash slurm/submit_chain.sh diff6b_smoke 4380     (ONE dev-g job, 1 epoch)
+#       then slurm/sample_6b.sbatch diff6b_smoke (2 test days x 5 members, 40 and 20 Heun steps) -> scripts/12_smoke_check_6b.py
+# Same as diff6b_x_perfect.yaml (model, data, 8 GCDs, effective lr 1e-3, low-noise diffusion), except:
+#   - length = 1 full epoch (4,380 steps) with its own short cosine schedule (warm-up 500), so the model is trained
+#     enough to give recognisable fields when sampled (a 150-step model would only show noise),
+#   - validation cut to 100 batches per GCD (800 hours of 2022) to save time; it only has to run,
+#   - only the last epoch checkpoint is kept; own run_tag -> own output folder, same mlflow store.
+# What it checks: docs/README.md "6b-0 smoke test".
+defaults:
+  - diff6b_x_perfect
+  - _self_
+
+run_tag: diff6b_smoke   # CHANGED (6b)
+dataloader:
+  limit_batches: {training: null, validation: 100, test: 20, predict: 20}   # CHANGED (6b)
+training:
+  max_steps: 4380   # CHANGED (6b)
+  lr:
+    warmup: 500       # CHANGED (6b)
+    iterations: 4380  # CHANGED (6b)
+diagnostics:
+  checkpoint:
+    every_n_minutes: {save_frequency: 30, num_models_saved: 1}   # CHANGED (6b)
+    every_n_epochs: {save_frequency: 1, num_models_saved: 1}     # CHANGED (6b)
+    every_n_train_steps: {save_frequency: null, num_models_saved: 0}

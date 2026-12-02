@@ -1,0 +1,20 @@
+{
+ "tag": "det6a_x_perfect",
+ "checkpoint": "/scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/period_2018-2022/output/det6a_x_perfect/checkpoint/126ae57d9bf441af8c87e3cc9e521bfc/inference-last.ckpt",
+ "checkpoint_md5": "8a0854c9dbb9bb81ef6518265c75642e",
+ "fp32": false,
+ "month": "2022-05",
+ "n_hours": 744,
+ "first": "2022-05-01T00:00:00",
+ "last": "2022-05-31T23:00:00",
+ "seconds": 95.88493013381958,
+ "s_per_hour": 0.12887759426588652,
+ "variables": [
+  "huss",
+  "pr",
+  "psl",
+  "tas",
+  "uas",
+  "vas"
+ ]
+}

@@ -1,0 +1,12 @@
+# det_x_parent.yaml -- same as det_x_perfect.yaml, coarse input = x_parent (EURO-CORDEX 12.5 km run)
+# Path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/configs/det_x_parent.yaml
+# Only these 3 lines differ (Hydra loads det_x_perfect first, then this file on top):
+defaults:
+  - det_x_perfect
+  - _self_
+
+run_tag: x_parent
+hardware:
+  files:
+    dataset_x: eurocities-x-parent-walps256-201907.zarr
+    residual_statistics: residual_stats_x_parent_train201907.npy

@@ -1,0 +1,123 @@
+{
+ "checks": {
+  "G1 gpu visible": {
+   "ok": true,
+   "info": {
+    "torch": "2.7.1+rocm6.2.4",
+    "hip": "6.2.41134-65d174c3e",
+    "n": 1,
+    "name": "AMD Instinct MI250X",
+    "arch": "gfx90a:sramecc+:xnack-",
+    "mem_GiB": 64.0
+   },
+   "s": 29.69
+  },
+  "G2 matmul": {
+   "ok": true,
+   "info": {
+    "rel_err_fp32": 2.2493193228001473e-06,
+    "rel_err_bf16": 0.003465237095952034,
+    "bf16_TFLOPs": 114.3
+   },
+   "s": 11.54
+  },
+  "G3 triton kernel": {
+   "ok": false,
+   "info": "CompilationError('def add_kernel(x_ptr, y_ptr, o_ptr, n, BLOCK: tl.constexpr):\\n    pid = tl.program_id(0); offs = pid * BLOCK + tl.arange(0, BLOCK); m = offs < n\\n    tl.store(o_ptr + offs, tl.load(x_ptr + offs, mask=m) + tl.load(y_ptr + offs, mask=m), mask=m)\\n', <ast.Name object at 0x14f5d1cd1b90>, \"NameError('tl is not defined')\")",
+   "s": 7.07
+  },
+  "G4 torch.compile": {
+   "ok": true,
+   "info": {
+    "max_abs_err": 9.5367431640625e-07
+   },
+   "s": 7.51
+  },
+  "G5 rccl single rank": {
+   "ok": true,
+   "info": {
+    "rccl_version": "(2, 20, 5)"
+   },
+   "s": 1.7
+  },
+  "G6 walps256 zarrs on gpu": {
+   "ok": true,
+   "info": {
+    "y": {
+     "shape": [
+      744,
+      6,
+      1,
+      65536
+     ],
+     "read_s": 0.052
+    },
+    "x-perfect": {
+     "shape": [
+      744,
+      6,
+      1,
+      3249
+     ],
+     "read_s": 0.009
+    },
+    "x-parent": {
+     "shape": [
+      744,
+      6,
+      1,
+      3249
+     ],
+     "read_s": 0.012
+    },
+    "f": {
+     "shape": [
+      744,
+      14,
+      1,
+      65536
+     ],
+     "read_s": 0.019
+    },
+    "rms_y_minus_Mx_perfect_date600": {
+     "huss": 0.00047836368321441114,
+     "pr": 1.9013144481050404e-07,
+     "psl": 63.66098403930664,
+     "tas": 1.541792869567871,
+     "uas": 0.4369421899318695,
+     "vas": 0.4729488790035248
+    },
+    "peak_gpu_MiB": 10.9
+   },
+   "s": 3.67
+  },
+  "G7 anemoi imports": {
+   "ok": true,
+   "info": {
+    "anemoi-graphs": "0.6.5.post92",
+    "anemoi-models": "0.9.4.post92",
+    "anemoi-training": "0.6.4.post92",
+    "anemoi-inference": "0.8.4.dev147+g5b3f9cbbd",
+    "anemoi-datasets": "0.5.50",
+    "anemoi-utils": "0.5.14",
+    "anemoi-transform": "0.5.1",
+    "torch-geometric": "2.8.1",
+    "pytorch-lightning": "2.5.3",
+    "zarr": "2.18.7",
+    "numpy": "1.26.4"
+   },
+   "s": 8.8
+  }
+ },
+ "env": {
+  "SLURM_JOB_ID": "24022719",
+  "SLURMD_NODENAME": "nid007966",
+  "ROCR_VISIBLE_DEVICES": "0",
+  "HIP_VISIBLE_DEVICES": null,
+  "PYTORCH_HIP_ALLOC_CONF": "expandable_segments:True",
+  "MIOPEN_USER_DB_PATH": "/tmp/adriaens-miopen-24022719",
+  "TRITON_CACHE_DIR": "/tmp/adriaens-triton-24022719",
+  "NCCL_SOCKET_IFNAME": "hsn0,hsn1,hsn2,hsn3"
+ },
+ "all_ok": false
+}

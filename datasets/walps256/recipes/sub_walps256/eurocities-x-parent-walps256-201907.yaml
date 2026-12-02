@@ -1,0 +1,15 @@
+# eurocities-x-parent-walps256-201907.yaml — anemoi-datasets 0.5.50 recipe, July 2019, sub-domain walps256
+# x_parent = EUR-12 parent
+# Cut from the full-domain pilot by scripts/09_make_subdomain.py (boxes: data/side/sub_walps256/indices.json).
+dates:
+  start: 2019-07-01T01:00:00
+  end: 2019-08-01T00:00:00
+  frequency: 1h
+build:
+  group_by: daily
+statistics:
+  start: "2019-07-01T01:00:00"
+  end: "2019-08-01T00:00:00"        # whole month, explicit (not anemoi's 80 % default)
+input:
+  netcdf:
+    path: /dodrio/scratch/projects/2022_200/project_output/RMIB-UGent/vsc45381_leon/GIS/analysis/ANEMOI_downscaling/dataset_generation/data/staging_sub/walps256/x_parent_201907.nc

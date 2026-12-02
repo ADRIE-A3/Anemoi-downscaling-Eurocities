@@ -1,0 +1,455 @@
+[2026-12-02 14:10:24,552][anemoi.training.diagnostics.mlflow.logger][INFO] - Terminal Log Path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/plots/004286a8a6a945fe99b396888af6a3ed/plots/terminal_log.txt
+[2026-12-02 14:10:24,552][anemoi.training.diagnostics.mlflow.logger][INFO] - SLURM job id: 24213350
+[2026-12-02 14:10:24,552][anemoi.training.train.train][INFO] - Mlflow Run id: 004286a8a6a945fe99b396888af6a3ed
+[2026-12-02 14:10:24,553][anemoi.training.train.train][INFO] - Run id: 004286a8a6a945fe99b396888af6a3ed
+[2026-12-02 14:10:24,553][anemoi.training.train.train][INFO] - Parent run server2server: None
+[2026-12-02 14:10:24,553][anemoi.training.train.train][INFO] - Fork run server2server: None
+[2026-12-02 14:10:24,553][anemoi.training.train.train][INFO] - Checkpoints path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed
+[2026-12-02 14:10:24,553][anemoi.training.train.train][INFO] - Plots path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/plots/004286a8a6a945fe99b396888af6a3ed
+[2026-12-02 14:10:24,553][anemoi.training.train.train][INFO] - Dry run: False
+[2026-12-02 14:10:24,553][anemoi.training.train.train][INFO] - Total GPU count / model group size: 8 - NB: the learning rate will be scaled by this factor!
+[2026-12-02 14:10:24,553][anemoi.training.train.train][INFO] - Effective learning rate: 2.500e-04
+[2026-12-02 14:10:24,574][anemoi.training.diagnostics.callbacks][INFO] - Using default progress bar: TQDMProgressBar.
+[2026-12-02 14:10:24,574][anemoi.models.migrations.migrator][WARNING] - Error loading 1755530253_initial.py: No module named 'anemoi.models.migrations.migrator.scripts'; 'anemoi.models.migrations.migrator' is not a package
+[2026-12-02 14:10:24,610][anemoi.training.distributed.strategy][INFO] - DDPGroupStrategy process-group timeout: 0:30:00
+[2026-12-02 14:10:24,610][anemoi.training.train.train][INFO] - MLFlow logger enabled
+[2026-12-02 14:10:24,654][pytorch_lightning.utilities.rank_zero][INFO] - Using bfloat16 Automatic Mixed Precision (AMP)
+[2026-12-02 14:10:24,670][pytorch_lightning.utilities.rank_zero][INFO] - GPU available: True (cuda), used: True
+[2026-12-02 14:10:24,671][pytorch_lightning.utilities.rank_zero][INFO] - TPU available: False, using: 0 TPU cores
+[2026-12-02 14:10:24,671][pytorch_lightning.utilities.rank_zero][INFO] - HPU available: False, using: 0 HPUs
+[2026-12-02 14:10:24,987][anemoi.training.train.train][INFO] - Loading graph data from /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/graphs/walps256_hidden10km.pt
+[2026-12-02 14:10:26,541][anemoi.training.train.train][INFO] - Number of data variables: 6
+[2026-12-02 14:10:26,544][anemoi.training.train.train][INFO] - Variables: ['huss', 'pr', 'psl', 'tas', 'uas', 'vas']
+[2026-12-02 14:10:26,911][lightning_fabric.utilities.seed][INFO] - [rank: 0] Seed set to 42000
+[2026-12-02 14:10:26,920][anemoi.training.train.train][INFO] - Initial seed: Rank 0, initial seed 42000, running with random seed: 42000
+/user-software/lib/python3.12/site-packages/anemoi/datasets/usage/forwards.py:626: UserWarning: The behaviour of Zip.collect_supporting_arrays() is not well defined
+  warnings.warn(f"The behaviour of {self.__class__.__name__}.collect_supporting_arrays() is not well defined")
+[2026-12-02 14:10:32,778][anemoi.training.data.datamodule.downscalingdatamodule][INFO] - Using residual statistics for 6 variables: ['huss', 'pr', 'psl', 'tas', 'uas', 'vas']
+[2026-12-02 14:10:32,778][anemoi.training.data.datamodule.downscalingdatamodule][INFO] - Variables to be used for residuals with residual statistics: ['huss', 'pr', 'psl', 'tas', 'uas', 'vas']
+/user-software/lib/python3.12/site-packages/anemoi/datasets/usage/forwards.py:626: UserWarning: The behaviour of Zip.collect_supporting_arrays() is not well defined
+  warnings.warn(f"The behaviour of {self.__class__.__name__}.collect_supporting_arrays() is not well defined")
+[2026-12-02 14:10:32,836][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: cos_julian_day is not normalized.
+[2026-12-02 14:10:32,836][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: cos_latitude is not normalized.
+[2026-12-02 14:10:32,837][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: cos_local_time is not normalized.
+[2026-12-02 14:10:32,837][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: cos_longitude is not normalized.
+[2026-12-02 14:10:32,837][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: insolation is not normalized.
+[2026-12-02 14:10:32,837][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: sin_julian_day is not normalized.
+[2026-12-02 14:10:32,837][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: sin_latitude is not normalized.
+[2026-12-02 14:10:32,837][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: sin_local_time is not normalized.
+[2026-12-02 14:10:32,837][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: sin_longitude is not normalized.
+[2026-12-02 14:10:32,941][anemoi.models.models.encoder_processor_decoder][INFO] - Truncation: A_down torch.Size([65536, 3249])
+[2026-12-02 14:10:32,948][anemoi.models.layers.utils][INFO] - Linear kernel: torch.nn.Linear.
+[2026-12-02 14:10:32,950][anemoi.models.layers.utils][INFO] - LayerNorm kernel: anemoi.models.layers.normalization.ConditionalLayerNorm.
+[2026-12-02 14:10:32,951][anemoi.models.layers.utils][INFO] - Activation kernel: torch.nn.GELU.
+[2026-12-02 14:10:32,951][anemoi.models.layers.utils][INFO] - QueryNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-12-02 14:10:32,952][anemoi.models.layers.utils][INFO] - KeyNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-12-02 14:10:33,018][anemoi.models.layers.utils][INFO] - Linear kernel: torch.nn.Linear.
+[2026-12-02 14:10:33,019][anemoi.models.layers.utils][INFO] - LayerNorm kernel: anemoi.models.layers.normalization.ConditionalLayerNorm.
+[2026-12-02 14:10:33,020][anemoi.models.layers.utils][INFO] - Activation kernel: torch.nn.GELU.
+[2026-12-02 14:10:33,021][anemoi.models.layers.utils][INFO] - QueryNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-12-02 14:10:33,022][anemoi.models.layers.utils][INFO] - KeyNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-12-02 14:10:33,405][anemoi.models.layers.utils][INFO] - Linear kernel: torch.nn.Linear.
+[2026-12-02 14:10:33,406][anemoi.models.layers.utils][INFO] - LayerNorm kernel: anemoi.models.layers.normalization.ConditionalLayerNorm.
+[2026-12-02 14:10:33,407][anemoi.models.layers.utils][INFO] - Activation kernel: torch.nn.GELU.
+[2026-12-02 14:10:33,408][anemoi.models.layers.utils][INFO] - QueryNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-12-02 14:10:33,409][anemoi.models.layers.utils][INFO] - KeyNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-12-02 14:10:33,602][anemoi.training.train.train][INFO] - Resuming training from last checkpoint: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6b_x_perfect/checkpoint/e37220f88c564eebaf2df4c332c400f9/anemoi-by_epoch-epoch_019-step_087600.ckpt
+[2026-12-02 14:10:33,602][anemoi.training.train.train][INFO] - Loading weights with Transfer Learning from /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6b_x_perfect/checkpoint/e37220f88c564eebaf2df4c332c400f9/anemoi-by_epoch-epoch_019-step_087600.ckpt
+[2026-12-02 14:10:34,868][anemoi.training.train.train][INFO] - The following submodules will NOT be trained: []
+[2026-12-02 14:10:34,884][lightning_fabric.utilities.distributed][INFO] - Initializing distributed: GLOBAL_RANK: 0, MEMBER: 1/8
+[2026-12-02 14:10:35,407][pytorch_lightning.utilities.rank_zero][INFO] - ----------------------------------------------------------------------------------------------------
+distributed_backend=nccl
+All distributed processes registered. Starting with 8 processes
+----------------------------------------------------------------------------------------------------
+[2026-12-02 14:10:38,288][pytorch_lightning.accelerators.cuda][INFO] - LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2,3,4,5,6,7]
+[2026-12-02 14:10:38,401][lightning_fabric.utilities.seed][INFO] - [rank: 0] Seed set to 42000
+/opt/miniconda3/envs/pytorch/lib/python3.12/site-packages/pytorch_lightning/utilities/model_summary/model_summary.py:231: Precision bf16-mixed is not supported by the model summary.  Estimated model size in MB will not be accurate. Using 32 bits instead.
+[2026-12-02 14:10:38,409][pytorch_lightning.callbacks.model_summary][INFO] - 
+  | Name    | Type                 | Params | Mode 
+---------------------------------------------------------
+0 | model   | AnemoiModelInterface | 62.2 M | train
+1 | loss    | WeightedMSELoss      | 0      | train
+2 | metrics | ModuleDict           | 0      | train
+---------------------------------------------------------
+62.2 M    Trainable params
+0         Non-trainable params
+62.2 M    Total params
+248.690   Total estimated model params size (MB)
+467       Modules in train mode
+0         Modules in eval mode
+[2026-12-02 14:10:38,471][anemoi.training.diagnostics.mlflow.logger][INFO] - Logging 496 parameters
+[2026-12-02 14:10:39,213][pytorch_lightning.trainer.connectors.signal_connector][INFO] - SLURM auto-requeueing enabled. Setting signal handlers.
+Sanity Checking: |          | 0/? [00:00<?, ?it/s]/opt/miniconda3/envs/pytorch/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:377: You have overridden `on_after_batch_transfer` in `LightningModule` but have passed in a `LightningDataModule`. It will use the implementation from `LightningModule` instance.
+Sanity Checking DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]/opt/miniconda3/envs/pytorch/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py:4631: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+Training: |          | 0/? [00:00<?, ?it/s]
+Epoch 0:   0%|          | 65/17520 [00:28<2:09:35,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.221]
+Epoch 0:   1%|          | 135/17520 [00:59<2:06:40,  2.29it/s, v_num=a3ed, train_weighted_mse_loss_step=0.354]
+Epoch 0:   1%|          | 202/17520 [01:28<2:06:43,  2.28it/s, v_num=a3ed, train_weighted_mse_loss_step=0.208]
+Epoch 0:   2%|▏         | 270/17520 [01:58<2:06:31,  2.27it/s, v_num=a3ed, train_weighted_mse_loss_step=0.222]
+Epoch 0:   2%|▏         | 339/17520 [02:28<2:05:44,  2.28it/s, v_num=a3ed, train_weighted_mse_loss_step=0.273]
+Epoch 0:   2%|▏         | 406/17520 [02:58<2:05:37,  2.27it/s, v_num=a3ed, train_weighted_mse_loss_step=0.268]
+Epoch 0:   3%|▎         | 476/17520 [03:29<2:04:45,  2.28it/s, v_num=a3ed, train_weighted_mse_loss_step=0.179]
+Epoch 0:   3%|▎         | 544/17520 [03:58<2:04:15,  2.28it/s, v_num=a3ed, train_weighted_mse_loss_step=0.250]
+Epoch 0:   3%|▎         | 613/17520 [04:28<2:03:38,  2.28it/s, v_num=a3ed, train_weighted_mse_loss_step=0.279]
+Epoch 0:   4%|▍         | 682/17520 [04:58<2:03:00,  2.28it/s, v_num=a3ed, train_weighted_mse_loss_step=0.215]
+Epoch 0:   4%|▍         | 750/17520 [05:29<2:02:38,  2.28it/s, v_num=a3ed, train_weighted_mse_loss_step=0.332]
+Epoch 0:   5%|▍         | 820/17520 [05:58<2:01:50,  2.28it/s, v_num=a3ed, train_weighted_mse_loss_step=0.251]
+Epoch 0:   5%|▌         | 888/17520 [06:28<2:01:22,  2.28it/s, v_num=a3ed, train_weighted_mse_loss_step=0.327]
+Epoch 0:   5%|▌         | 956/17520 [06:58<2:00:55,  2.28it/s, v_num=a3ed, train_weighted_mse_loss_step=0.301]
+Epoch 0:   6%|▌         | 1024/17520 [07:28<2:00:31,  2.28it/s, v_num=a3ed, train_weighted_mse_loss_step=0.286]
+Epoch 0:   6%|▌         | 1091/17520 [07:58<2:00:08,  2.28it/s, v_num=a3ed, train_weighted_mse_loss_step=0.349]
+Epoch 0:   7%|▋         | 1161/17520 [08:28<1:59:29,  2.28it/s, v_num=a3ed, train_weighted_mse_loss_step=0.253]
+Epoch 0:   7%|▋         | 1228/17520 [08:58<1:59:09,  2.28it/s, v_num=a3ed, train_weighted_mse_loss_step=0.303]
+Epoch 0:   7%|▋         | 1297/17520 [09:28<1:58:33,  2.28it/s, v_num=a3ed, train_weighted_mse_loss_step=0.342]
+Epoch 0:   8%|▊         | 1364/17520 [09:58<1:58:14,  2.28it/s, v_num=a3ed, train_weighted_mse_loss_step=0.305]
+Epoch 0:   8%|▊         | 1432/17520 [10:29<1:57:47,  2.28it/s, v_num=a3ed, train_weighted_mse_loss_step=0.249]
+Epoch 0:   9%|▊         | 1501/17520 [10:59<1:57:14,  2.28it/s, v_num=a3ed, train_weighted_mse_loss_step=0.260]
+Epoch 0:   9%|▉         | 1567/17520 [11:29<1:56:54,  2.27it/s, v_num=a3ed, train_weighted_mse_loss_step=0.162]
+Epoch 0:   9%|▉         | 1636/17520 [11:58<1:56:19,  2.28it/s, v_num=a3ed, train_weighted_mse_loss_step=0.209]
+Epoch 0:  10%|▉         | 1703/17520 [12:29<1:55:57,  2.27it/s, v_num=a3ed, train_weighted_mse_loss_step=0.336]
+Epoch 0:  10%|█         | 1772/17520 [12:59<1:55:23,  2.27it/s, v_num=a3ed, train_weighted_mse_loss_step=0.315]
+Epoch 0:  10%|█         | 1838/17520 [13:28<1:55:01,  2.27it/s, v_num=a3ed, train_weighted_mse_loss_step=0.163]
+Epoch 0:  11%|█         | 1906/17520 [13:59<1:54:33,  2.27it/s, v_num=a3ed, train_weighted_mse_loss_step=0.295]
+Epoch 0:  11%|█▏        | 1974/17520 [14:29<1:54:04,  2.27it/s, v_num=a3ed, train_weighted_mse_loss_step=0.268]
+Epoch 0:  12%|█▏        | 2040/17520 [14:59<1:53:42,  2.27it/s, v_num=a3ed, train_weighted_mse_loss_step=0.201]
+Epoch 0:  12%|█▏        | 2110/17520 [15:29<1:53:05,  2.27it/s, v_num=a3ed, train_weighted_mse_loss_step=0.284]
+Epoch 0:  12%|█▏        | 2176/17520 [15:58<1:52:42,  2.27it/s, v_num=a3ed, train_weighted_mse_loss_step=0.245]
+Epoch 0:  13%|█▎        | 2245/17520 [16:29<1:52:09,  2.27it/s, v_num=a3ed, train_weighted_mse_loss_step=0.222]
+Epoch 0:  13%|█▎        | 2312/17520 [16:59<1:51:44,  2.27it/s, v_num=a3ed, train_weighted_mse_loss_step=0.251]
+Epoch 0:  14%|█▎        | 2379/17520 [17:29<1:51:16,  2.27it/s, v_num=a3ed, train_weighted_mse_loss_step=0.373]
+Epoch 0:  14%|█▍        | 2446/17520 [17:59<1:50:49,  2.27it/s, v_num=a3ed, train_weighted_mse_loss_step=0.283]
+Epoch 0:  14%|█▍        | 2512/17520 [18:28<1:50:25,  2.27it/s, v_num=a3ed, train_weighted_mse_loss_step=0.250]
+Epoch 0:  15%|█▍        | 2582/17520 [18:59<1:49:50,  2.27it/s, v_num=a3ed, train_weighted_mse_loss_step=0.212]
+Epoch 0:  15%|█▌        | 2648/17520 [19:29<1:49:25,  2.27it/s, v_num=a3ed, train_weighted_mse_loss_step=0.322]
+Epoch 0:  16%|█▌        | 2718/17520 [19:59<1:48:51,  2.27it/s, v_num=a3ed, train_weighted_mse_loss_step=0.196]
+Epoch 0:  16%|█▌        | 2784/17520 [20:29<1:48:26,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.283]
+Epoch 0:  16%|█▋        | 2851/17520 [20:59<1:47:58,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.223]
+Epoch 0:  17%|█▋        | 2919/17520 [21:29<1:47:28,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.224]
+Epoch 0:  17%|█▋        | 2985/17520 [21:58<1:47:02,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.186]
+Epoch 0:  17%|█▋        | 3055/17520 [22:29<1:46:29,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.227]
+Epoch 0:  18%|█▊        | 3121/17520 [22:59<1:46:03,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.342]
+Epoch 0:  18%|█▊        | 3190/17520 [23:29<1:45:31,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.263]
+Epoch 0:  19%|█▊        | 3256/17520 [23:59<1:45:04,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.424]
+Epoch 0:  19%|█▉        | 3325/17520 [24:29<1:44:33,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.251]
+Epoch 0:  19%|█▉        | 3392/17520 [24:59<1:44:04,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.179]
+Epoch 0:  20%|█▉        | 3458/17520 [25:29<1:43:38,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.181]
+Epoch 0:  20%|██        | 3528/17520 [25:59<1:43:04,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.236]
+Epoch 0:  21%|██        | 3594/17520 [26:29<1:42:37,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.145]
+Epoch 0:  21%|██        | 3664/17520 [26:59<1:42:04,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.244]
+Epoch 0:  21%|██▏       | 3730/17520 [27:29<1:41:37,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.199]
+Epoch 0:  22%|██▏       | 3798/17520 [27:59<1:41:07,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.187]
+Epoch 0:  22%|██▏       | 3866/17520 [28:29<1:40:37,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.168]
+Epoch 0:  22%|██▏       | 3932/17520 [28:59<1:40:10,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.275]
+Epoch 0:  23%|██▎       | 4001/17520 [29:29<1:39:37,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.245]
+Epoch 0:  23%|██▎       | 4054/17520 [29:53<1:39:15,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.310][2026-12-02 14:40:52,838][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/inference-anemoi-by_time-epoch_000-step_004054.ckpt
+[2026-12-02 14:40:52,839][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-anemoi-by_time-epoch_000-step_004054/anemoi-metadata/anemoi.json
+[2026-12-02 14:40:52,841][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-anemoi-by_time-epoch_000-step_004054/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 14:40:52,854][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-anemoi-by_time-epoch_000-step_004054/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 14:40:55,209][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/anemoi-by_time-epoch_000-step_004054.ckpt
+[2026-12-02 14:40:55,209][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-12-02 14:40:55,210][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 14:40:55,211][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 14:40:55,791][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/inference-last.ckpt
+[2026-12-02 14:40:55,791][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-12-02 14:40:55,793][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 14:40:55,845][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 14:40:58,194][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/last.ckpt
+[2026-12-02 14:40:58,194][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-12-02 14:40:58,195][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 14:40:58,197][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+Epoch 0:  24%|██▎       | 4123/17520 [30:29<1:39:04,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.253]
+Epoch 0:  24%|██▍       | 4191/17520 [30:59<1:38:34,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.189]
+Epoch 0:  24%|██▍       | 4261/17520 [31:29<1:38:00,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.308]
+Epoch 0:  25%|██▍       | 4327/17520 [31:59<1:37:32,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.319]
+Epoch 0:  25%|██▌       | 4380/17520 [32:22<1:37:08,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.304]
+Epoch 0:  25%|██▌       | 4380/17520 [34:31<1:43:34,  2.11it/s, v_num=a3ed, train_weighted_mse_loss_step=0.304, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251][2026-12-02 14:45:31,068][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/inference-last.ckpt
+[2026-12-02 14:45:31,068][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-12-02 14:45:31,069][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 14:45:31,070][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 14:45:33,457][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/last.ckpt
+[2026-12-02 14:45:33,457][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-12-02 14:45:33,458][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 14:45:33,459][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 14:45:34,366][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/inference-anemoi-by_epoch-epoch_000-step_004380.ckpt
+[2026-12-02 14:45:34,366][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-anemoi-by_epoch-epoch_000-step_004380/anemoi-metadata/anemoi.json
+[2026-12-02 14:45:34,368][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-anemoi-by_epoch-epoch_000-step_004380/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 14:45:34,404][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-anemoi-by_epoch-epoch_000-step_004380/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 14:45:36,719][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/anemoi-by_epoch-epoch_000-step_004380.ckpt
+[2026-12-02 14:45:36,719][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-12-02 14:45:36,720][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 14:45:36,721][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 14:45:37,259][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/inference-last.ckpt
+[2026-12-02 14:45:37,259][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-12-02 14:45:37,260][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 14:45:37,261][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 14:45:39,935][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/last.ckpt
+[2026-12-02 14:45:39,935][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-12-02 14:45:39,936][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 14:45:39,937][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+Epoch 1:   0%|          | 42/13140 [00:18<1:37:29,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.290, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:   1%|          | 108/13140 [00:48<1:37:32,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.278, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:   1%|▏         | 178/13140 [01:18<1:35:37,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.271, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:   2%|▏         | 244/13140 [01:48<1:35:35,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.291, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:   2%|▏         | 312/13140 [02:18<1:35:02,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.269, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:   3%|▎         | 380/13140 [02:48<1:34:26,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.188, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:   3%|▎         | 446/13140 [03:18<1:34:12,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.247, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:   4%|▍         | 515/13140 [03:48<1:33:29,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.266, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:   4%|▍         | 581/13140 [04:18<1:33:11,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.332, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:   5%|▍         | 650/13140 [04:48<1:32:24,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.190, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:   5%|▌         | 717/13140 [05:18<1:32:02,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.326, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:   6%|▌         | 786/13140 [05:48<1:31:19,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.153, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:   6%|▋         | 853/13140 [06:18<1:30:54,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.208, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:   7%|▋         | 920/13140 [06:48<1:30:26,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.267, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:   8%|▊         | 989/13140 [07:18<1:29:50,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.282, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:   8%|▊         | 1056/13140 [07:48<1:29:24,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.237, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:   9%|▊         | 1126/13140 [08:18<1:28:41,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.209, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:   9%|▉         | 1193/13140 [08:48<1:28:14,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.194, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  10%|▉         | 1262/13140 [09:18<1:27:38,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.175, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  10%|█         | 1331/13140 [09:48<1:27:03,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.320, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  11%|█         | 1397/13140 [10:18<1:26:41,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.169, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  11%|█         | 1466/13140 [10:48<1:26:05,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.164, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  12%|█▏        | 1533/13140 [11:18<1:25:40,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.413, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  12%|█▏        | 1601/13140 [11:48<1:25:07,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.202, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  13%|█▎        | 1668/13140 [12:18<1:24:42,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.271, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  13%|█▎        | 1736/13140 [12:48<1:24:11,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.309, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  14%|█▎        | 1803/13140 [13:18<1:23:41,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.260, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  14%|█▍        | 1870/13140 [13:48<1:23:14,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.300, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  15%|█▍        | 1939/13140 [14:18<1:22:41,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.393, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  15%|█▌        | 2006/13140 [14:48<1:22:13,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.224, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  16%|█▌        | 2075/13140 [15:19<1:21:40,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.303, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  16%|█▋        | 2141/13140 [15:49<1:21:15,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.141, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  17%|█▋        | 2208/13140 [16:18<1:20:45,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.149, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  17%|█▋        | 2275/13140 [16:48<1:20:18,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.163, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  18%|█▊        | 2341/13140 [17:18<1:19:51,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.239, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  18%|█▊        | 2410/13140 [17:48<1:19:19,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.311, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  19%|█▉        | 2476/13140 [18:18<1:18:53,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.220, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  19%|█▉        | 2544/13140 [18:48<1:18:21,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.225, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  20%|█▉        | 2610/13140 [19:18<1:17:55,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.171, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  20%|██        | 2679/13140 [19:49<1:17:23,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.324, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  21%|██        | 2745/13140 [20:18<1:16:55,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.232, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  21%|██▏       | 2812/13140 [20:49<1:16:27,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.185, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  22%|██▏       | 2879/13140 [21:19<1:15:58,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.265, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  22%|██▏       | 2945/13140 [21:48<1:15:31,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.230, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  23%|██▎       | 3014/13140 [22:19<1:14:59,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.291, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  23%|██▎       | 3080/13140 [22:49<1:14:31,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.257, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  24%|██▍       | 3149/13140 [23:19<1:13:59,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.262, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  24%|██▍       | 3215/13140 [23:49<1:13:31,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.196, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  25%|██▍       | 3283/13140 [24:19<1:13:00,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.214, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  25%|██▌       | 3350/13140 [24:48<1:12:31,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.338, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  26%|██▌       | 3402/13140 [25:12<1:12:08,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.268, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257][2026-12-02 15:10:52,686][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/inference-anemoi-by_time-epoch_001-step_007782.ckpt
+[2026-12-02 15:10:52,686][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-anemoi-by_time-epoch_001-step_007782/anemoi-metadata/anemoi.json
+[2026-12-02 15:10:52,687][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-anemoi-by_time-epoch_001-step_007782/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:10:52,700][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-anemoi-by_time-epoch_001-step_007782/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:10:55,009][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/anemoi-by_time-epoch_001-step_007782.ckpt
+[2026-12-02 15:10:55,009][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-12-02 15:10:55,010][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:10:55,011][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:10:55,704][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/inference-last.ckpt
+[2026-12-02 15:10:55,704][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-12-02 15:10:55,705][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:10:55,761][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:10:58,243][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/last.ckpt
+[2026-12-02 15:10:58,243][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-12-02 15:10:58,244][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:10:58,245][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+Epoch 1:  26%|██▌       | 3404/13140 [25:19<1:12:24,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.271, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  26%|██▋       | 3471/13140 [25:49<1:11:55,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.116, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  27%|██▋       | 3539/13140 [26:19<1:11:23,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.249, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  27%|██▋       | 3605/13140 [26:48<1:10:55,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.294, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  28%|██▊       | 3673/13140 [27:19<1:10:25,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.385, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  28%|██▊       | 3740/13140 [27:48<1:09:54,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.217, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  29%|██▉       | 3811/13140 [28:22<1:09:26,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.246, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  30%|██▉       | 3880/13140 [28:52<1:08:54,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.208, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  30%|███       | 3946/13140 [29:22<1:08:25,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.226, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  31%|███       | 4015/13140 [29:52<1:07:52,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.228, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  31%|███       | 4083/13140 [30:22<1:07:22,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.239, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  32%|███▏      | 4150/13140 [30:52<1:06:52,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.255, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  32%|███▏      | 4219/13140 [31:22<1:06:20,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.255, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  33%|███▎      | 4286/13140 [31:52<1:05:50,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.196, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  33%|███▎      | 4355/13140 [32:22<1:05:18,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.210, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  33%|███▎      | 4380/13140 [32:33<1:05:07,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.221, val_weighted_mse_loss_step=0.219, val_weighted_mse_loss_epoch=0.251, train_weighted_mse_loss_epoch=0.257]
+Epoch 1:  33%|███▎      | 4380/13140 [34:41<1:09:22,  2.10it/s, v_num=a3ed, train_weighted_mse_loss_step=0.221, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.257][2026-12-02 15:20:21,733][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/inference-last.ckpt
+[2026-12-02 15:20:21,733][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-12-02 15:20:21,734][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:20:21,788][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:20:24,206][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/last.ckpt
+[2026-12-02 15:20:24,206][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-12-02 15:20:24,207][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:20:24,208][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:20:24,869][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/inference-anemoi-by_epoch-epoch_001-step_008760.ckpt
+[2026-12-02 15:20:24,869][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-anemoi-by_epoch-epoch_001-step_008760/anemoi-metadata/anemoi.json
+[2026-12-02 15:20:24,871][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-anemoi-by_epoch-epoch_001-step_008760/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:20:24,879][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-anemoi-by_epoch-epoch_001-step_008760/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:20:27,229][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/anemoi-by_epoch-epoch_001-step_008760.ckpt
+[2026-12-02 15:20:27,229][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-12-02 15:20:27,230][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:20:27,231][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:20:27,802][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/inference-last.ckpt
+[2026-12-02 15:20:27,802][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-12-02 15:20:27,803][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:20:27,804][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:20:30,222][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/last.ckpt
+[2026-12-02 15:20:30,222][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-12-02 15:20:30,223][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:20:30,224][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+Epoch 2:   0%|          | 5/8760 [00:02<1:01:19,  2.38it/s, v_num=a3ed, train_weighted_mse_loss_step=0.237, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:   1%|          | 71/8760 [00:32<1:05:21,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.249, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:   2%|▏         | 140/8760 [01:02<1:03:51,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.273, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:   2%|▏         | 205/8760 [01:32<1:04:06,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.150, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:   3%|▎         | 272/8760 [02:02<1:03:34,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.173, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:   4%|▍         | 337/8760 [02:31<1:03:17,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.245, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:   5%|▍         | 404/8760 [03:01<1:02:44,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.245, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:   5%|▌         | 471/8760 [03:32<1:02:15,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.309, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:   6%|▌         | 537/8760 [04:01<1:01:41,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.180, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:   7%|▋         | 606/8760 [04:32<1:01:02,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.343, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:   8%|▊         | 671/8760 [05:02<1:00:41,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.354, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:   8%|▊         | 740/8760 [05:32<1:00:00,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.227, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:   9%|▉         | 805/8760 [06:02<59:38,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.266, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  10%|▉         | 873/8760 [06:31<58:59,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.296, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  11%|█         | 939/8760 [07:02<58:36,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.218, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  11%|█▏        | 1006/8760 [07:32<58:04,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.400, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  12%|█▏        | 1073/8760 [08:02<57:35,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.258, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  13%|█▎        | 1139/8760 [08:31<57:05,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.299, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  14%|█▍        | 1206/8760 [09:02<56:35,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.258, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  15%|█▍        | 1272/8760 [09:31<56:06,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.243, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  15%|█▌        | 1339/8760 [10:01<55:34,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.358, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  16%|█▌        | 1403/8760 [12:53<1:07:37,  1.81it/s, v_num=a3ed, train_weighted_mse_loss_step=0.162, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  17%|█▋        | 1471/8760 [13:23<1:06:22,  1.83it/s, v_num=a3ed, train_weighted_mse_loss_step=0.143, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  18%|█▊        | 1536/8760 [13:53<1:05:21,  1.84it/s, v_num=a3ed, train_weighted_mse_loss_step=0.143, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  18%|█▊        | 1604/8760 [14:23<1:04:13,  1.86it/s, v_num=a3ed, train_weighted_mse_loss_step=0.204, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  19%|█▉        | 1669/8760 [14:53<1:03:17,  1.87it/s, v_num=a3ed, train_weighted_mse_loss_step=0.193, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  20%|█▉        | 1737/8760 [15:23<1:02:15,  1.88it/s, v_num=a3ed, train_weighted_mse_loss_step=0.384, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  21%|██        | 1802/8760 [15:53<1:01:22,  1.89it/s, v_num=a3ed, train_weighted_mse_loss_step=0.227, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  21%|██▏       | 1869/8760 [16:23<1:00:27,  1.90it/s, v_num=a3ed, train_weighted_mse_loss_step=0.253, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  22%|██▏       | 1935/8760 [16:53<59:35,  1.91it/s, v_num=a3ed, train_weighted_mse_loss_step=0.175, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  23%|██▎       | 2001/8760 [17:23<58:45,  1.92it/s, v_num=a3ed, train_weighted_mse_loss_step=0.197, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  24%|██▎       | 2069/8760 [17:53<57:52,  1.93it/s, v_num=a3ed, train_weighted_mse_loss_step=0.189, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  24%|██▍       | 2135/8760 [18:23<57:05,  1.93it/s, v_num=a3ed, train_weighted_mse_loss_step=0.309, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  25%|██▌       | 2203/8760 [18:54<56:15,  1.94it/s, v_num=a3ed, train_weighted_mse_loss_step=0.405, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  26%|██▌       | 2268/8760 [19:23<55:31,  1.95it/s, v_num=a3ed, train_weighted_mse_loss_step=0.276, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  27%|██▋       | 2336/8760 [19:53<54:43,  1.96it/s, v_num=a3ed, train_weighted_mse_loss_step=0.224, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  27%|██▋       | 2397/8760 [20:21<54:03,  1.96it/s, v_num=a3ed, train_weighted_mse_loss_step=0.240, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249][2026-12-02 15:40:52,726][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/inference-anemoi-by_time-epoch_002-step_011157.ckpt
+[2026-12-02 15:40:52,727][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-anemoi-by_time-epoch_002-step_011157/anemoi-metadata/anemoi.json
+[2026-12-02 15:40:52,728][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-anemoi-by_time-epoch_002-step_011157/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:40:52,737][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-anemoi-by_time-epoch_002-step_011157/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:40:55,065][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/anemoi-by_time-epoch_002-step_011157.ckpt
+[2026-12-02 15:40:55,065][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-12-02 15:40:55,066][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:40:55,068][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:40:55,716][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/inference-last.ckpt
+[2026-12-02 15:40:55,716][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-12-02 15:40:55,717][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:40:55,718][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:40:58,112][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/last.ckpt
+[2026-12-02 15:40:58,112][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-12-02 15:40:58,113][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:40:58,114][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+Epoch 2:  28%|██▊       | 2456/8760 [20:53<53:38,  1.96it/s, v_num=a3ed, train_weighted_mse_loss_step=0.235, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  29%|██▉       | 2522/8760 [21:23<52:55,  1.96it/s, v_num=a3ed, train_weighted_mse_loss_step=0.291, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  30%|██▉       | 2590/8760 [21:53<52:10,  1.97it/s, v_num=a3ed, train_weighted_mse_loss_step=0.175, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  30%|███       | 2655/8760 [22:23<51:29,  1.98it/s, v_num=a3ed, train_weighted_mse_loss_step=0.302, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  31%|███       | 2724/8760 [22:54<50:44,  1.98it/s, v_num=a3ed, train_weighted_mse_loss_step=0.191, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  32%|███▏      | 2790/8760 [23:23<50:04,  1.99it/s, v_num=a3ed, train_weighted_mse_loss_step=0.260, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  33%|███▎      | 2857/8760 [23:53<49:22,  1.99it/s, v_num=a3ed, train_weighted_mse_loss_step=0.200, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  33%|███▎      | 2926/8760 [24:24<48:39,  2.00it/s, v_num=a3ed, train_weighted_mse_loss_step=0.208, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  34%|███▍      | 2992/8760 [24:53<47:59,  2.00it/s, v_num=a3ed, train_weighted_mse_loss_step=0.196, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  35%|███▍      | 3061/8760 [25:23<47:17,  2.01it/s, v_num=a3ed, train_weighted_mse_loss_step=0.232, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  36%|███▌      | 3128/8760 [25:53<46:37,  2.01it/s, v_num=a3ed, train_weighted_mse_loss_step=0.270, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  36%|███▋      | 3197/8760 [26:24<45:56,  2.02it/s, v_num=a3ed, train_weighted_mse_loss_step=0.124, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  37%|███▋      | 3263/8760 [26:53<45:18,  2.02it/s, v_num=a3ed, train_weighted_mse_loss_step=0.173, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  38%|███▊      | 3331/8760 [27:24<44:39,  2.03it/s, v_num=a3ed, train_weighted_mse_loss_step=0.249, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  39%|███▉      | 3399/8760 [27:54<44:00,  2.03it/s, v_num=a3ed, train_weighted_mse_loss_step=0.198, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  40%|███▉      | 3465/8760 [28:23<43:23,  2.03it/s, v_num=a3ed, train_weighted_mse_loss_step=0.223, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  40%|████      | 3534/8760 [28:54<42:44,  2.04it/s, v_num=a3ed, train_weighted_mse_loss_step=0.158, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  41%|████      | 3600/8760 [29:24<42:08,  2.04it/s, v_num=a3ed, train_weighted_mse_loss_step=0.177, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  42%|████▏     | 3669/8760 [29:53<41:29,  2.05it/s, v_num=a3ed, train_weighted_mse_loss_step=0.174, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  43%|████▎     | 3735/8760 [30:24<40:54,  2.05it/s, v_num=a3ed, train_weighted_mse_loss_step=0.118, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  43%|████▎     | 3803/8760 [30:54<40:17,  2.05it/s, v_num=a3ed, train_weighted_mse_loss_step=0.182, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  44%|████▍     | 3870/8760 [31:24<39:40,  2.05it/s, v_num=a3ed, train_weighted_mse_loss_step=0.133, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  45%|████▍     | 3937/8760 [31:54<39:05,  2.06it/s, v_num=a3ed, train_weighted_mse_loss_step=0.200, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  46%|████▌     | 4006/8760 [32:24<38:27,  2.06it/s, v_num=a3ed, train_weighted_mse_loss_step=0.251, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  46%|████▋     | 4072/8760 [32:54<37:52,  2.06it/s, v_num=a3ed, train_weighted_mse_loss_step=0.260, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  47%|████▋     | 4141/8760 [33:24<37:15,  2.07it/s, v_num=a3ed, train_weighted_mse_loss_step=0.280, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  48%|████▊     | 4207/8760 [33:54<36:41,  2.07it/s, v_num=a3ed, train_weighted_mse_loss_step=0.334, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  49%|████▉     | 4274/8760 [34:24<36:06,  2.07it/s, v_num=a3ed, train_weighted_mse_loss_step=0.131, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  50%|████▉     | 4342/8760 [34:54<35:31,  2.07it/s, v_num=a3ed, train_weighted_mse_loss_step=0.270, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  50%|█████     | 4380/8760 [35:11<35:11,  2.07it/s, v_num=a3ed, train_weighted_mse_loss_step=0.208, val_weighted_mse_loss_step=0.346, val_weighted_mse_loss_epoch=0.242, train_weighted_mse_loss_epoch=0.249]
+Epoch 2:  50%|█████     | 4380/8760 [37:19<37:19,  1.96it/s, v_num=a3ed, train_weighted_mse_loss_step=0.208, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.249][2026-12-02 15:57:50,610][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/inference-last.ckpt
+[2026-12-02 15:57:50,618][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-12-02 15:57:50,619][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:57:50,620][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:57:52,821][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/last.ckpt
+[2026-12-02 15:57:52,821][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-12-02 15:57:52,822][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:57:52,823][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:57:53,454][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/inference-anemoi-by_epoch-epoch_002-step_013140.ckpt
+[2026-12-02 15:57:53,454][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-anemoi-by_epoch-epoch_002-step_013140/anemoi-metadata/anemoi.json
+[2026-12-02 15:57:53,455][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-anemoi-by_epoch-epoch_002-step_013140/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:57:53,513][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-anemoi-by_epoch-epoch_002-step_013140/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:57:55,818][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/anemoi-by_epoch-epoch_002-step_013140.ckpt
+[2026-12-02 15:57:55,819][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-12-02 15:57:55,820][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:57:55,821][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:57:56,359][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/inference-last.ckpt
+[2026-12-02 15:57:56,359][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-12-02 15:57:56,360][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:57:56,361][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:57:58,788][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/last.ckpt
+[2026-12-02 15:57:58,788][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-12-02 15:57:58,789][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 15:57:58,790][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+Epoch 3:   1%|▏         | 59/4380 [00:25<31:27,  2.29it/s, v_num=a3ed, train_weighted_mse_loss_step=0.174, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:   3%|▎         | 126/4380 [00:55<31:15,  2.27it/s, v_num=a3ed, train_weighted_mse_loss_step=0.147, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:   4%|▍         | 193/4380 [01:25<30:54,  2.26it/s, v_num=a3ed, train_weighted_mse_loss_step=0.309, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:   6%|▌         | 260/4380 [01:55<30:32,  2.25it/s, v_num=a3ed, train_weighted_mse_loss_step=0.160, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:   7%|▋         | 326/4380 [02:25<30:11,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.231, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:   9%|▉         | 394/4380 [02:55<29:38,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.285, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  11%|█         | 460/4380 [03:26<29:15,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.188, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  12%|█▏        | 528/4380 [03:55<28:40,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.206, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  14%|█▎        | 594/4380 [04:25<28:15,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.129, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  15%|█▌        | 662/4380 [04:56<27:42,  2.24it/s, v_num=a3ed, train_weighted_mse_loss_step=0.308, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  17%|█▋        | 727/4380 [05:25<27:16,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.218, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  18%|█▊        | 794/4380 [05:55<26:47,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.232, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  20%|█▉        | 861/4380 [06:26<26:18,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.343, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  21%|██        | 927/4380 [06:55<25:48,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.171, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  23%|██▎       | 995/4380 [07:26<25:17,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.195, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  24%|██▍       | 1061/4380 [07:55<24:48,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.250, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  26%|██▌       | 1129/4380 [08:25<24:16,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.226, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  27%|██▋       | 1195/4380 [08:55<23:48,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.332, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  29%|██▉       | 1263/4380 [09:26<23:17,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.207, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  30%|███       | 1329/4380 [09:56<22:48,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.220, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  32%|███▏      | 1395/4380 [10:25<22:19,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.262, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  33%|███▎      | 1462/4380 [10:55<21:49,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.306, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  35%|███▍      | 1528/4380 [11:25<21:20,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.162, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  36%|███▋      | 1596/4380 [11:56<20:49,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.280, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  38%|███▊      | 1662/4380 [12:26<20:20,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.182, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  39%|███▉      | 1724/4380 [12:53<19:51,  2.23it/s, v_num=a3ed, train_weighted_mse_loss_step=0.142, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236][2026-12-02 16:10:53,100][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/inference-anemoi-by_time-epoch_003-step_014864.ckpt
+[2026-12-02 16:10:53,106][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-anemoi-by_time-epoch_003-step_014864/anemoi-metadata/anemoi.json
+[2026-12-02 16:10:53,107][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-anemoi-by_time-epoch_003-step_014864/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 16:10:53,119][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-anemoi-by_time-epoch_003-step_014864/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 16:10:55,409][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/anemoi-by_time-epoch_003-step_014864.ckpt
+[2026-12-02 16:10:55,409][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-12-02 16:10:55,410][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 16:10:55,411][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 16:10:55,922][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/inference-last.ckpt
+[2026-12-02 16:10:55,922][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-12-02 16:10:55,923][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 16:10:55,924][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 16:10:58,102][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6c_pmf_urbaug/checkpoint/004286a8a6a945fe99b396888af6a3ed/last.ckpt
+[2026-12-02 16:10:58,102][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-12-02 16:10:58,103][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-12-02 16:10:58,104][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+Epoch 3:  41%|████      | 1783/4380 [13:25<19:33,  2.21it/s, v_num=a3ed, train_weighted_mse_loss_step=0.290, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  42%|████▏     | 1851/4380 [13:56<19:02,  2.21it/s, v_num=a3ed, train_weighted_mse_loss_step=0.257, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  44%|████▍     | 1917/4380 [14:26<18:32,  2.21it/s, v_num=a3ed, train_weighted_mse_loss_step=0.228, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  45%|████▌     | 1986/4380 [14:56<18:00,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.262, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  47%|████▋     | 2052/4380 [15:26<17:30,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.325, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  48%|████▊     | 2120/4380 [15:56<16:59,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.222, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  50%|████▉     | 2187/4380 [16:26<16:28,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.319, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  51%|█████▏    | 2255/4380 [16:56<15:57,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.218, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  53%|█████▎    | 2322/4380 [17:26<15:27,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.196, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  55%|█████▍    | 2389/4380 [17:56<14:56,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.308, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  56%|█████▌    | 2458/4380 [18:26<14:24,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.325, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  58%|█████▊    | 2526/4380 [18:56<13:54,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.263, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]
+Epoch 3:  59%|█████▉    | 2595/4380 [19:26<13:22,  2.22it/s, v_num=a3ed, train_weighted_mse_loss_step=0.314, val_weighted_mse_loss_step=0.217, val_weighted_mse_loss_epoch=0.233, train_weighted_mse_loss_epoch=0.236]

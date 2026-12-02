@@ -1,0 +1,349 @@
+# =====================================================================================
+# det6a_x_perfect.yaml -- anemoi-core ds-collab training config, walps256, step 6a (deterministic, 2018-2022)
+# Path : /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/period_2018-2022/configs/det6a_x_perfect.yaml
+# Start: slurm/train_6a.sbatch det6a_x_perfect   (normally through slurm/submit_chain.sh, which chains + resumes)
+#
+# One flat file (no Hydra `defaults` groups) so every setting is visible here. Made from the step-4 config
+# training_pilot/walps256/det_201907/configs/det_x_perfect.yaml (md5 eec99dfe62d5756f1e19e9782a04b511).
+#   # CHANGED       = differs from the ds-collab example (reason in det_201907/docs/DECISIONS.md), unchanged since step 4
+#   # CHANGED (6a)  = differs from the step-4 config (reason in period_2018-2022/docs/DECISIONS.md, D6a-*)
+# `scripts/00_preflight.py` prints the full diff against the step-4 config before every first submission.
+# The x_parent variant (det6a_x_parent.yaml) loads this file and overrides 3 lines.
+# Values set by the launcher on the command line (not here): training.max_steps (per-job target),
+#   training.run_id (resume), ANEMOI_BASE_SEED (env, 42 + job index in the chain).
+# =====================================================================================
+
+config_validation: False   # ds-collab schemas do not list the downscaling task -> no pydantic validation (as example)
+run_tag: det6a_x_perfect   # CHANGED (6a): names output/<run_tag>/ and the mlflow run; overridden in det6a_x_parent.yaml
+
+# ---------------------------------------------------------------- data
+# -> used by IndexCollection (anemoi/models/data_indices/collection.py), the model
+#    (downscaler_encoder_processor_decoder.py:110-198) and the normaliser (multi_dataset_normalizer.py)
+data:
+  format: zarr
+  frequency: 1h
+  timestep: ${data.frequency}
+  # hres forcings f (14 channels, zarr order). Only removed from the output index; all are model inputs.
+  forcing: ['cos_julian_day', 'cos_latitude', 'cos_local_time', 'cos_longitude', 'insolation', 'land_fraction_nolakes', 'orog', 'orog_diff', 'sea_fraction', 'sfturf', 'sin_julian_day', 'sin_latitude', 'sin_local_time', 'sin_longitude']   # CHANGED (our f variables)
+  diagnostic: null
+  # residual_fields: the model predicts y - M.x for these; the residual statistics file is used for them
+  residual_fields: [huss, pr, psl, tas, uas, vas]        # CHANGED (example: undeclared)
+  direct_prediction_fields: []                            # CHANGED
+  normalizer:            # one method per variable NAME, applied in all 3 datasets (input_lres, input_hres, output)
+    default: "mean-std"
+    std: [pr]            # CHANGED: precipitation std-only (no mean shift), decision from plan
+    min-max:
+    max:
+    none: [cos_julian_day, cos_latitude, cos_local_time, cos_longitude, insolation,
+           sin_julian_day, sin_latitude, sin_local_time, sin_longitude]   # CHANGED: already O(1)
+    # land_fraction_nolakes, orog, orog_diff, sea_fraction, sfturf -> default mean-std (CHANGED; example: max for z, slor)
+  imputer:
+    default: "none"
+  processors:
+    normalizer:
+      _target_: anemoi.models.preprocessing.multi_dataset_normalizer.TopNormalizer
+      _convert_: all
+      config: ${data.normalizer}
+  num_features: null
+
+# ---------------------------------------------------------------- dataloader
+# -> used by datamodule (anemoi/training/data/datamodule/{single,downscaling}datamodule.py) and train.py:555
+dataloader:
+  prefetch_factor: 2
+  pin_memory: True
+  read_group_size: 1
+  num_workers: {training: 4, validation: 2, test: 2, predict: 2}   # CHANGED (1 GCD job gets 7 CPU cores)
+  batch_size: {training: 1, validation: 1, test: 1, predict: 1}
+  limit_batches: {training: null, validation: null, test: 20, predict: 20}
+  hres_grid_indices: {_target_: anemoi.training.data.grid_indices.FullGrid, nodes_name: "${graph.data}"}
+  grid_indices:      {_target_: anemoi.training.data.grid_indices.FullGrid, nodes_name: "${graph.data}"}
+  lres_grid_indices: {_target_: anemoi.training.data.grid_indices.FullGrid, nodes_name: "${graph.lres}"}
+  # used only by anemoi-inference (runners/downscaling.py:264): hres input names in zarr order
+  select_in_hres: ['cos_julian_day', 'cos_latitude', 'cos_local_time', 'cos_longitude', 'insolation', 'land_fraction_nolakes', 'orog', 'orog_diff', 'sea_fraction', 'sfturf', 'sin_julian_day', 'sin_latitude', 'sin_local_time', 'sin_longitude']   # CHANGED (new key)
+  # The 3 zipped zarrs = (x_in_lres, x_in_hres, y) in DownscalingDataset.__iter__ (downscalingdataset.py:90)
+  # CHANGED: no fake_hindcasts (we have real hourly data)
+  # CHANGED (6a): train on 2018-2021 (35,063 h), validate on ALL of 2022 hourly (8,759 h, every epoch) -- D8, D6a-2
+  training:
+    start: "2018-01-01T01:00:00"
+    end: "2021-12-31T23:00:00"
+    frequency: ${data.frequency}
+    dataset:
+      zip:
+      - dataset: ${hardware.paths.data}/${hardware.files.dataset_x}
+      - dataset: ${hardware.paths.data}/${hardware.files.dataset_y_forcings}
+      - dataset: ${hardware.paths.data}/${hardware.files.dataset_y}
+      adjust: [dates]
+      # CHANGED: anemoi-datasets 0.5.50 Zip checks that all zipped datasets have the SAME variables
+      # (usage/gridded/xy.py:292). x, f, y have different variables by design -> switch the check off.
+      # Dates stay aligned by `adjust: [dates]` (all 3 zarrs have the same 43,822 hourly dates).
+      check_compatibility: false
+  validation:
+    start: "2022-01-01T00:00:00"          # CHANGED (6a)
+    end: "2022-12-31T22:00:00"            # CHANGED (6a): last date in the zarrs; 2022-12-31T23 does not exist (D8)
+    frequency: ${data.frequency}
+    dataset: ${dataloader.training.dataset}
+  test:      # not used by trainer.fit; one date so the date assertions hold
+    start: "2022-12-31T22:00:00"          # CHANGED (6a)
+    end: "2022-12-31T22:00:00"            # CHANGED (6a)
+    frequency: ${data.frequency}
+    dataset: ${dataloader.training.dataset}
+  predict: ${dataloader.test}
+
+datamodule:
+  _target_: anemoi.training.data.datamodule.DownscalingAnemoiDatasetsDataModule
+
+# ---------------------------------------------------------------- hardware (paths + files)
+# -> used by train.py (graph_data:153, truncation_data:186), downscalingdatamodule.py:37 (residual stats),
+#    checkpoint callbacks and loggers
+hardware:
+  accelerator: auto
+  num_gpus_per_model: 1
+  num_gpus_per_node: 8        # CHANGED (6a): 1 full LUMI-G node, 8 data-parallel copies (1 GCD each) -> effective batch 8 (D6a-1)
+  num_nodes: 1                # CHANGED
+  paths:
+    data: /walps256_sqsh       # CHANGED (6a): squashfs mount (walps256_zarr_2018-2022.sqsh, D21), bound by slurm/train_6a.sbatch
+    output: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/period_2018-2022/output/${run_tag}/   # CHANGED (6a)
+    grids: /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/walps256/data/side/sub_walps256/
+    truncation: /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/walps256/data/side/sub_walps256/
+    residual_statistics: /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/walps256/data/side/sub_walps256/
+    logs:
+      base: ${hardware.paths.output}logs/
+      wandb: ${hardware.paths.logs.base}
+      mlflow: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/period_2018-2022/mlflow/   # CHANGED (6a): ONE shared mlflow store for all step-6 runs (scripts/mlflow_dashboard.sh)
+      tensorboard: ${hardware.paths.logs.base}tensorboard/
+    checkpoints: ${hardware.paths.output}checkpoint/
+    plots: ${hardware.paths.output}plots/
+    profiler: ${hardware.paths.output}profiler/
+    graph: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/graphs/
+  files:
+    dataset_x: eurocities-x-perfect-walps256-2018-2022.zarr       # CHANGED (6a) (12.5 km input)
+    dataset_x_forcings: null
+    dataset_y: eurocities-y-walps256-2018-2022.zarr               # CHANGED (6a) (2.5 km target)
+    dataset_y_forcings: eurocities-f-walps256-2018-2022.zarr      # CHANGED (6a) (2.5 km forcings)
+    dataset_x_for_predict: ${hardware.files.dataset_x}
+    residual_statistics: residual_stats_x_perfect_train2018-2021.npy  # CHANGED (6a): period_2018-2022/scripts/01_residual_stats.py
+    truncation: interp_x_to_y.npz      # CHANGED: x->y bilinear matrix; loaded as truncation_data["down"] = model.A_down
+    truncation_inv: null               # CHANGED: y->x matrix not needed (only used by other model classes)
+    graph: walps256_hidden10km.pt      # CHANGED (det_201907/scripts/02_build_graph.py; reused unchanged, D22)
+    checkpoint:
+      every_n_epochs: anemoi-by_epoch-epoch_{epoch:03d}-step_{step:06d}
+      every_n_train_steps: anemoi-by_step-epoch_{epoch:03d}-step_{step:06d}
+      every_n_minutes: anemoi-by_time-epoch_{epoch:03d}-step_{step:06d}
+    warm_start: null
+
+# ---------------------------------------------------------------- graph
+# Only used if hardware.files.graph does not exist (train.py:158-183). Same as configs/graph_walps256.yaml.
+graph:
+  overwrite: False
+  data: "data"
+  hidden: "hidden"
+  lres: "lres"
+  nodes:
+    data:
+      node_builder: {_target_: anemoi.graphs.nodes.AnemoiDatasetNodes, dataset: "${hardware.paths.data}/${hardware.files.dataset_y}"}
+      attributes: {area_weight: {_target_: anemoi.graphs.nodes.attributes.UniformWeights, norm: unit-max}}
+    hidden:
+      node_builder: {_target_: anemoi.graphs.nodes.NPZFileNodes, npz_file: "/scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/graphs/hidden_fine4_64x64.npz"}
+      attributes: {area_weight: {_target_: anemoi.graphs.nodes.attributes.UniformWeights, norm: unit-max}}
+    lres:
+      node_builder: {_target_: anemoi.graphs.nodes.AnemoiDatasetNodes, dataset: "${hardware.paths.data}/${hardware.files.dataset_x}"}
+      attributes: {area_weight: {_target_: anemoi.graphs.nodes.attributes.UniformWeights, norm: unit-max}}
+  edges:
+  - {source_name: data, target_name: hidden, edge_builder: {_target_: anemoi.graphs.edges.CutOffEdges, cutoff_factor: 0.8}, attributes: "${graph.attributes.edges}"}
+  - {source_name: hidden, target_name: data, edge_builder: {_target_: anemoi.graphs.edges.KNNEdges, num_nearest_neighbours: 3}, attributes: "${graph.attributes.edges}"}
+  - {source_name: hidden, target_name: hidden, edge_builder: {_target_: anemoi.graphs.edges.CutOffEdges, cutoff_factor: 1.5}, attributes: "${graph.attributes.edges}"}
+  attributes:
+    nodes:
+      area_weight: {_target_: anemoi.graphs.nodes.attributes.UniformWeights, norm: unit-max}
+    edges:
+      edge_length: {_target_: anemoi.graphs.edges.attributes.EdgeLength, norm: unit-std}
+      edge_dirs: {_target_: anemoi.graphs.edges.attributes.EdgeDirection, norm: unit-std}
+
+# ---------------------------------------------------------------- model
+# -> anemoi/models/models/downscaler_encoder_processor_decoder.py (AnemoiDownscalingModelEncProcDec)
+model:
+  num_channels: 512
+  cpu_offload: False
+  keep_batch_sharded: False
+  model:
+    _target_: anemoi.models.models.AnemoiDownscalingModelEncProcDec
+    diffusion:
+      sigma_data: 1.0
+      noise_channels: 32
+      noise_cond_dim: 16
+      sigma_max: 100000.0
+      sigma_min: 0.02
+      rho: 7.0
+      log_normal_mean: -1.2
+      log_normal_std: 1.2
+      noise_embedder:
+        _target_: anemoi.models.layers.diffusion.SinusoidalEmbeddings
+        num_channels: ${model.model.diffusion.noise_channels}
+        max_period: 1000
+      # CHANGED: deterministic inference = ONE denoiser call at the training sigma (5e5, downscaler.py:245).
+      # With the Heun sampler and S_churn=0, one step from sigma=5e5 to 0 returns exactly the
+      # denoiser output D(x) (diffusion_samplers.py:465-491). Stored in the checkpoint -> used by
+      # anemoi-inference (model.sample(), downscaler_encoder_processor_decoder.py:835).
+      inference_defaults:
+        noise_scheduler: {schedule_type: "manual", sigmas: [500000.0], sigma_max: 500000.0, sigma_min: 500000.0, num_steps: 1}
+        diffusion_sampler: {sampler: "heun", S_churn: 0.0, S_min: 0.0, S_max: 1.0e+12, S_noise: 1.0}
+  layer_kernels:
+    LayerNorm: {_target_: anemoi.models.layers.normalization.ConditionalLayerNorm, normalized_shape: "${model.num_channels}", condition_shape: 16, w_one_bias_zero_init: True, autocast: false}
+    Linear: {_target_: torch.nn.Linear}
+    Activation: {_target_: torch.nn.GELU}
+    QueryNorm: {_target_: anemoi.models.layers.normalization.AutocastLayerNorm, bias: False}
+    KeyNorm: {_target_: anemoi.models.layers.normalization.AutocastLayerNorm, bias: False}
+  processor:
+    _target_: anemoi.models.layers.processor.GraphTransformerProcessor
+    trainable_size: ${model.trainable_parameters.hidden2hidden}
+    sub_graph_edge_attributes: ${model.attributes.edges}
+    num_layers: 16             # CHANGED (6a): paper size (Anemoi-D2: 16 layers, 8 heads, 512 ch = 62.2M params), D6a-1
+    num_chunks: 16             # CHANGED (6a): one activation checkpoint per processor layer (D24 / det_201907 DECISIONS 27b)
+    mlp_hidden_ratio: 4
+    num_heads: 8               # CHANGED (6a): paper size
+    qk_norm: False
+    cpu_offload: ${model.cpu_offload}
+    layer_kernels: ${model.layer_kernels}
+  encoder:
+    _target_: anemoi.models.layers.mapper.GraphTransformerForwardMapper
+    trainable_size: ${model.trainable_parameters.data2hidden}
+    sub_graph_edge_attributes: ${model.attributes.edges}
+    num_chunks: 4              # CHANGED (6a): 4 destination-node chunks (D23); only has an effect with shard_strategy edges
+    mlp_hidden_ratio: 4
+    num_heads: 8               # CHANGED (6a): paper size
+    qk_norm: True
+    cpu_offload: ${model.cpu_offload}
+    layer_kernels: ${model.layer_kernels}
+    shard_strategy: "edges"    # CHANGED (6a): production layout (D23), same as the full-domain runs
+  decoder:
+    _target_: anemoi.models.layers.mapper.GraphTransformerBackwardMapper
+    trainable_size: ${model.trainable_parameters.hidden2data}
+    sub_graph_edge_attributes: ${model.attributes.edges}
+    num_chunks: 4              # CHANGED (6a): see encoder
+    mlp_hidden_ratio: 4
+    num_heads: 8               # CHANGED (6a): paper size
+    initialise_data_extractor_zero: False
+    qk_norm: True
+    cpu_offload: ${model.cpu_offload}
+    layer_kernels: ${model.layer_kernels}
+    shard_strategy: "edges"    # CHANGED (6a): see encoder
+  output_mask: {_target_: anemoi.training.utils.masks.NoOutputMask}
+  trainable_parameters: {data: 0, hidden: 0, data2hidden: 0, hidden2data: 0, hidden2hidden: 0}
+  attributes:
+    edges: [edge_length, edge_dirs]
+    nodes: []
+  bounding: []   # no ReLU bound here: the model output is a RESIDUAL (can be negative); pr>=0 is checked/clipped in eval
+
+# ---------------------------------------------------------------- training
+# -> AnemoiTrainer (train.py), GraphDiffusionDownscaler (train/tasks/downscaler.py), BaseGraphModule (tasks/base.py)
+training:
+  run_id: null
+  fork_run_id: null
+  transfer_learning: False
+  load_weights_only: False
+  deterministic: False       # (this is torch reproducibility, NOT the training approach)
+  precision: bf16-mixed
+  multistep_input: 1
+  accum_grad_batches: 1
+  num_sanity_val_steps: 1
+  gradient_clip: {val: 1., algorithm: norm}
+  swa: {enabled: False, lr: 1.e-4}
+  optimizer:
+    zero: False
+    kwargs: {weight_decay: 0.1, betas: [0.9, 0.95], eps: 1e-7}
+  model_task: anemoi.training.train.tasks.GraphDiffusionDownscaler
+  # CHANGED (example: probabilistic_low_noise). sigma fixed at 5e5 -> c_in*y_noised is pure noise,
+  # c_skip~0, c_out~1, loss weight~1: plain MSE regression of the normalised residual (downscaler.py:245-253)
+  training_approach: deterministic
+  strategy:
+    _target_: anemoi.training.distributed.strategy.DDPGroupStrategy
+    num_gpus_per_model: ${hardware.num_gpus_per_model}
+    read_group_size: ${dataloader.read_group_size}
+  loss_gradient_scaling: False
+  training_loss:
+    _target_: anemoi.training.losses.WeightedMSELoss
+    scalers: ['general_variable', 'node_weights']   # CHANGED: no pressure levels, no NaNs
+    ignore_nans: False
+  validation_metrics:
+    mse:
+      _target_: anemoi.training.losses.MSELoss
+      scalers: ['node_weights']
+      ignore_nans: True
+  variable_groups:
+    default: sfc            # CHANGED: no pl group
+  metrics: [huss, pr, psl, tas, uas, vas]   # CHANGED: per-variable validation MSE (physical units of the residual)
+  rollout: {start: 1, epoch_increment: 0, max: 1}
+  max_epochs: null
+  # CHANGED (6a): total length = 10 epochs x 4,380 steps (35,063 h split over 8 GCDs x 4 workers, D6a-3).
+  # The launcher overrides max_steps per job (a whole number of epochs per job); lr.iterations stays the total.
+  max_steps: 43800
+  lr:
+    warmup: 1000            # CHANGED (6a): example value; ~2% of the run
+    rate: 1.25e-4           # CHANGED (6a): per model copy; effective lr = 8 copies x 1.25e-4 = 1.0e-3 (D25, D6a-1)
+    iterations: 43800      # CHANGED (6a): fixed total for the cosine schedule, NOT ${training.max_steps} (which changes per job)
+    min: 3e-7
+  submodules_to_freeze: []
+  scalers:
+    general_variable:
+      _target_: anemoi.training.losses.scalers.GeneralVariableLossScaler
+      weights: {default: 1}   # CHANGED: equal weight for the 6 variables (each is std-normalised)
+    nan_mask_weights:
+      _target_: anemoi.training.losses.scalers.NaNMaskScaler
+    node_weights:
+      _target_: anemoi.training.losses.scalers.GraphNodeAttributeScaler
+      nodes_name: ${graph.data}
+      nodes_attribute_name: area_weight
+      norm: unit-sum
+
+# ---------------------------------------------------------------- diagnostics
+# -> callbacks (diagnostics/callbacks/__init__.py), loggers (diagnostics/logger.py), train.py:541-568
+diagnostics:
+  plot:
+    asynchronous: True
+    datashader: True
+    frequency: {batch: 750, epoch: 10}
+    parameters: [tas]
+    sample_idx: 0
+    precip_and_related_fields: [pr]
+    colormaps: {}
+    callbacks: []
+  benchmark_profiler:
+    memory: {enabled: False, steps: 5, warmup: 2, extra_plots: False, trace_rank0_only: False}
+    time: {enabled: False, verbose: False}
+    speed: {enabled: False}
+    system: {enabled: False}
+    model_summary: {enabled: False}
+    snapshot: {enabled: False, steps: 4, warmup: 0}
+  callbacks:                # CHANGED: our speed/memory monitor (pyshims/det_callbacks.py)
+  - _target_: det_callbacks.PerfMonitor
+    every_n_steps: 10
+    csv_path: ${hardware.paths.output}perf.csv     # appended across resumed jobs (rank 0)
+  debug:
+    anomaly_detection: False
+  profiler: False
+  enable_checkpointing: True
+  checkpoint:
+    every_n_minutes: {save_frequency: 30, num_models_saved: 1}     # CHANGED: keep few files (scratch file quota)
+    every_n_epochs: {save_frequency: 1, num_models_saved: 10}      # CHANGED (6a): keep every epoch (10 x ~0.75 GB) for the O12 overfit check / best-epoch choice
+    every_n_train_steps: {save_frequency: null, num_models_saved: 0}
+  log:
+    wandb: {enabled: False, offline: False, log_model: False, project: 'Anemoi', entity: False, gradients: False, parameters: False}
+    tensorboard: {enabled: False}
+    mlflow:
+      enabled: True
+      offline: True                 # local mlflow file store = hardware.paths.logs.mlflow (shared det_201907/mlflow/)
+      authentication: False         # CHANGED (offline)
+      log_model: False
+      tracking_uri: null            # CHANGED (offline)
+      experiment_name: 'walps256_period_2018-2022'   # CHANGED (6a)
+      project_name: 'EUROCITIES'
+      system: False                 # CHANGED: mlflow GPU monitor uses NVIDIA/rocml libs; PerfMonitor covers it
+      terminal: True
+      run_name: ${run_tag}
+      on_resume_create_child: False  # CHANGED (6a): resumed jobs continue the SAME mlflow run (one curve per run, D6a-4)
+      expand_hyperparams: [config]
+      http_max_retries: 35
+      max_params_length: 2000
+    interval: 10                    # CHANGED (example 100): log every 10 steps
+  enable_progress_bar: True
+  print_memory_summary: True        # CHANGED: torch memory summary at the end (train.py:578)

@@ -1,0 +1,77 @@
+{
+ "tag": "diff6b_x_parent",
+ "epochs": [
+  2,
+  4,
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  18,
+  20
+ ],
+ "last_epoch": 20,
+ "best_epoch": 20,
+ "chosen_epoch": 20,
+ "chosen_label": "ep20",
+ "chosen_checkpoint": "/scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6b_x_parent/checkpoint/fd23399c0f324572a8981529ffd97cee/inference-anemoi-by_epoch-epoch_019-step_087600.ckpt",
+ "S": {
+  "2": 1.9369737567887897,
+  "4": 1.4197428879265843,
+  "6": 1.640714044235371,
+  "8": 1.7316227800445156,
+  "10": 1.2881824714532535,
+  "12": 1.9751598412920466,
+  "14": 1.110163237315468,
+  "16": 1.0846384226291863,
+  "18": 1.0156873676958789,
+  "20": 1.0
+ },
+ "rule": "mean_v CRPS_v(e)/CRPS_v(last); chosen = best if S(best) < 0.99 else last",
+ "per_variable": {
+  "huss": {
+   "best_epoch": 20,
+   "crps_over_mae6a_chosen": 0.7223709617803881,
+   "crps_over_mae6a_last": 0.7223709617803881,
+   "spread_skill_chosen": 0.7954981040019223,
+   "fine_std_ratio_chosen": 0.922851289488641
+  },
+  "pr": {
+   "best_epoch": 20,
+   "crps_over_mae6a_chosen": 0.656213278500259,
+   "crps_over_mae6a_last": 0.656213278500259,
+   "spread_skill_chosen": 0.659945466501771,
+   "fine_std_ratio_chosen": 0.8088545382021337
+  },
+  "psl": {
+   "best_epoch": 20,
+   "crps_over_mae6a_chosen": 0.7995855636741832,
+   "crps_over_mae6a_last": 0.7995855636741832,
+   "spread_skill_chosen": 0.5569449168788018,
+   "fine_std_ratio_chosen": 1.0301048779697606
+  },
+  "tas": {
+   "best_epoch": 20,
+   "crps_over_mae6a_chosen": 0.7100204084874668,
+   "crps_over_mae6a_last": 0.7100204084874668,
+   "spread_skill_chosen": 0.8024101068047184,
+   "fine_std_ratio_chosen": 0.9694985112149856
+  },
+  "uas": {
+   "best_epoch": 18,
+   "crps_over_mae6a_chosen": 0.6551717372071519,
+   "crps_over_mae6a_last": 0.6551717372071519,
+   "spread_skill_chosen": 0.824922631297525,
+   "fine_std_ratio_chosen": 0.911881122168134
+  },
+  "vas": {
+   "best_epoch": 20,
+   "crps_over_mae6a_chosen": 0.6605468395963273,
+   "crps_over_mae6a_last": 0.6605468395963273,
+   "spread_skill_chosen": 0.8378598332523658,
+   "fine_std_ratio_chosen": 0.9139888370445587
+  }
+ }
+}

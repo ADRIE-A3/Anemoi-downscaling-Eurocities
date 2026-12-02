@@ -1,0 +1,65 @@
+{
+ "tag": "diff6b_hybrid_x_parent",
+ "epochs": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "last_epoch": 4,
+ "best_epoch": 4,
+ "chosen_epoch": 4,
+ "chosen_label": "ep04",
+ "chosen_checkpoint": "/scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6b_hybrid_x_parent/checkpoint/e9eb19c4d6f549338bbb695b6a8abd06/inference-anemoi-by_epoch-epoch_003-step_017520.ckpt",
+ "S": {
+  "1": 1.3982537026317157,
+  "2": 1.1943142815055683,
+  "3": 1.0613283257644672,
+  "4": 1.0
+ },
+ "rule": "mean_v CRPS_v(e)/CRPS_v(last); chosen = best if S(best) < 0.99 else last",
+ "per_variable": {
+  "huss": {
+   "best_epoch": 4,
+   "crps_over_mae6a_chosen": 0.7781068857149284,
+   "crps_over_mae6a_last": 0.7781068857149284,
+   "spread_skill_chosen": 0.5910774923400197,
+   "fine_std_ratio_chosen": 0.7117731154698123
+  },
+  "pr": {
+   "best_epoch": 4,
+   "crps_over_mae6a_chosen": 0.6750621598008847,
+   "crps_over_mae6a_last": 0.6750621598008847,
+   "spread_skill_chosen": 0.4061035610114409,
+   "fine_std_ratio_chosen": 0.675182514149764
+  },
+  "psl": {
+   "best_epoch": 4,
+   "crps_over_mae6a_chosen": 0.9743427600308345,
+   "crps_over_mae6a_last": 0.9743427600308345,
+   "spread_skill_chosen": 0.3282731021334121,
+   "fine_std_ratio_chosen": 0.7549093848889851
+  },
+  "tas": {
+   "best_epoch": 4,
+   "crps_over_mae6a_chosen": 0.7445633827153358,
+   "crps_over_mae6a_last": 0.7445633827153358,
+   "spread_skill_chosen": 0.6801632787893999,
+   "fine_std_ratio_chosen": 0.9233589773194673
+  },
+  "uas": {
+   "best_epoch": 4,
+   "crps_over_mae6a_chosen": 0.6710740607419523,
+   "crps_over_mae6a_last": 0.6710740607419523,
+   "spread_skill_chosen": 0.6402854602395259,
+   "fine_std_ratio_chosen": 0.732119889686687
+  },
+  "vas": {
+   "best_epoch": 4,
+   "crps_over_mae6a_chosen": 0.6757782172262092,
+   "crps_over_mae6a_last": 0.6757782172262092,
+   "spread_skill_chosen": 0.6639945382919553,
+   "fine_std_ratio_chosen": 0.7565575032897002
+  }
+ }
+}

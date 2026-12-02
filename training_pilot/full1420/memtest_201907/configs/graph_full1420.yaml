@@ -1,0 +1,15 @@
+
+nodes:
+  data:
+    node_builder: {_target_: anemoi.graphs.nodes.AnemoiDatasetNodes, dataset: /full1420_sqsh/eurocities-y-201907.zarr}
+    attributes: {area_weight: {_target_: anemoi.graphs.nodes.attributes.UniformWeights, norm: unit-max}}
+  hidden:
+    node_builder: {_target_: anemoi.graphs.nodes.NPZFileNodes, npz_file: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/full1420/graphs/hidden_fine4_355x355.npz, lat_key: latitudes, lon_key: longitudes}
+    attributes: {area_weight: {_target_: anemoi.graphs.nodes.attributes.UniformWeights, norm: unit-max}}
+  lres:
+    node_builder: {_target_: anemoi.graphs.nodes.AnemoiDatasetNodes, dataset: /full1420_sqsh/eurocities-x-perfect-201907.zarr}
+    attributes: {area_weight: {_target_: anemoi.graphs.nodes.attributes.UniformWeights, norm: unit-max}}
+edges:
+- {source_name: data, target_name: hidden, edge_builder: {_target_: anemoi.graphs.edges.CutOffEdges, cutoff_factor: 0.8}, attributes: &ea {edge_length: {_target_: anemoi.graphs.edges.attributes.EdgeLength, norm: unit-std}, edge_dirs: {_target_: anemoi.graphs.edges.attributes.EdgeDirection, norm: unit-std}}}
+- {source_name: hidden, target_name: data, edge_builder: {_target_: anemoi.graphs.edges.KNNEdges, num_nearest_neighbours: 3}, attributes: *ea}
+- {source_name: hidden, target_name: hidden, edge_builder: {_target_: anemoi.graphs.edges.CutOffEdges, cutoff_factor: 1.5}, attributes: *ea}

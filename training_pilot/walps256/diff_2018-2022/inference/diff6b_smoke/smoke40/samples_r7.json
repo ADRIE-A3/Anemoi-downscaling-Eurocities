@@ -1,0 +1,44 @@
+{
+ "tag": "diff6b_smoke",
+ "label": "smoke40",
+ "checkpoint": "/scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/diff_2018-2022/output/diff6b_smoke/checkpoint/9f472f8374764384846871244aa39094/inference-last.ckpt",
+ "checkpoint_md5": "4d693e3f482273e9bbf84fc58ff4c9a5",
+ "fp32": false,
+ "members": 5,
+ "steps": 40,
+ "inference_defaults": "DotDict({'noise_scheduler': DotDict({'schedule_type': 'karras', 'sigma_max': 88.0, 'sigma_min': 0.03, 'rho': 7.0, 'num_steps': 40}), 'diffusion_sampler': DotDict({'sampler': 'heun', 'S_churn': 2.5, 'S_min': 0.75, 'S_max': 88.0, 'S_noise': 1.05})})",
+ "seed": 1,
+ "rank": 7,
+ "ntask": 8,
+ "n_hours": 6,
+ "zarr_index": [
+  40577,
+  40578,
+  40579,
+  40580,
+  40581,
+  40582
+ ],
+ "dates": [
+  "2022-08-18T18:00:00",
+  "2022-08-18T19:00:00",
+  "2022-08-18T20:00:00",
+  "2022-08-18T21:00:00",
+  "2022-08-18T22:00:00",
+  "2022-08-18T23:00:00"
+ ],
+ "variables": [
+  "huss",
+  "pr",
+  "psl",
+  "tas",
+  "uas",
+  "vas"
+ ],
+ "s_first_call": 18.27933406829834,
+ "s_per_call": 7.526132328756924,
+ "s_per_member_hour": 7.526132328756924,
+ "gpu_h_per_member_hour": 0.001045296156771795,
+ "peak_gpu_mem_gb": 0.962411008,
+ "wall_s": 236.8819682598114
+}

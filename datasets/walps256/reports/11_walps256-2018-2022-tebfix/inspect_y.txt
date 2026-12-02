@@ -1,0 +1,33 @@
+📦 Path          : data/zarr/eurocities-y-walps256-2018-2022-tebfix.zarr
+🔢 Format version: 0.22.0
+
+📅 Date      start: 2018-01-01 01:00
+📅 Date      end  : 2022-12-31 22:00
+⏰ Frequency  : 1h
+🚫 Missing    : 0
+🌎 Resolution : None
+🌎 Field shape: [256, 256]
+
+📅 Data start : None
+📅 Data end   : None
+
+📐 Shape      : 43,822 × 6 × 1 × 65,536 (64.2 GiB)
+💽 Size       : 46 GiB (46 GiB)
+📁 Files      : 43,854
+
+
+                                 Statistics                                  
+┏━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Index ┃ Variable ┃      Min ┃      Max ┃     Mean ┃    Stdev ┃ Units      ┃
+┡━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━┩
+│     0 │ huss     │ 9.86e-06 │   0.0276 │  0.00663 │  0.00328 │ 1          │
+│     1 │ pr       │        0 │   0.0369 │ 3.58e-05 │ 0.000188 │ kg m-2 s-1 │
+│     2 │ psl      │ 9.59e+04 │ 1.05e+05 │ 1.02e+05 │      802 │ Pa         │
+│     3 │ tas      │      236 │      322 │      284 │     9.48 │ K          │
+│     4 │ uas      │    -29.1 │     32.1 │    0.276 │     2.88 │ m s-1      │
+│     5 │ vas      │    -26.9 │     29.7 │   -0.187 │     2.63 │ m s-1      │
+└───────┴──────────┴──────────┴──────────┴──────────┴──────────┴────────────┘
+
+🔋 Dataset ready, last update 1 hour ago.
+📊 Statistics ready.
+

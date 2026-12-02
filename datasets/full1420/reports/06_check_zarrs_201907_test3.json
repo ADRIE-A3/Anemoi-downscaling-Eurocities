@@ -1,0 +1,169 @@
+{
+ "month": "201907",
+ "ntest": 3,
+ "all_ok": true,
+ "checks": [
+  {
+   "id": "C1",
+   "name": "dates",
+   "ok": true,
+   "detail": "744 dates 2019-07-01T01:00:00 .. 2019-08-01T00:00:00, steps(s)=[np.int64(3600)], identical in all 4=True"
+  },
+  {
+   "id": "C2",
+   "name": "variables/metadata",
+   "ok": true,
+   "detail": "y/x variables=['huss', 'pr', 'psl', 'tas', 'uas', 'vas']; f variables=['cos_julian_day', 'cos_latitude', 'cos_local_time', 'cos_longitude', 'insolation', 'land_fraction_nolakes', 'orog', 'orog_diff', 'sea_fraction', 'sfturf', 'sin_julian_day', 'sin_latitude', 'sin_local_time', 'sin_longitude']; missing_dates empty; field_shapes y [1420, 1420] x [287, 287]"
+  },
+  {
+   "id": "C3",
+   "name": "grid / point order",
+   "ok": true,
+   "detail": "max |diff| deg: y_vs_grid=0.00e+00, y_vs_staging=0.00e+00, f_vs_y=0.00e+00, xperf_vs_grid=0.00e+00, xpar_vs_xperf=0.00e+00"
+  },
+  {
+   "id": "C4",
+   "name": "interpolation matrix",
+   "ok": true,
+   "detail": "shape (2016400, 82369), nnz/row 4.00, row sums 1.000000..1.000000, max |interp(x lat/lon) - y lat/lon| = 2.47e-11 deg (bilinear of lat/lon on a Lambert grid: small but not 0)"
+  },
+  {
+   "id": "C5",
+   "name": "values (NaN, negative pr/huss)",
+   "ok": true,
+   "detail": "3 dates x 3 datasets checked; problems: none"
+  },
+  {
+   "id": "C6",
+   "name": "zarr statistics vs recomputed",
+   "ok": true,
+   "detail": "skipped in test mode (needs all dates)"
+  },
+  {
+   "id": "C7",
+   "name": "zarr == staging (bit for bit)",
+   "ok": true,
+   "detail": "sample dates ['2019-07-01T01:00:00', '2019-07-01T02:00:00']; mismatches: none"
+  },
+  {
+   "id": "C8",
+   "name": "f static + forcings",
+   "ok": true,
+   "detail": "land_fraction_nolakes: constant=True, ==staging=True; orog: constant=True, ==staging=True; orog_diff: constant=True, ==staging=True; sea_fraction: constant=True, ==staging=True; sfturf: constant=True, ==staging=True; land -5.96e-06..100.0000, sea 0.00e+00..100.0000, inland water (100-land-sea) -5.72e-06..100.0000; forcings out of range: none"
+  }
+ ],
+ "info": {
+  "grid_maxdiff_deg": {
+   "y_vs_grid": 0.0,
+   "y_vs_staging": 0.0,
+   "f_vs_y": 0.0,
+   "xperf_vs_grid": 0.0,
+   "xpar_vs_xperf": 0.0
+  },
+  "recomputed_stats": {
+   "y": {
+    "min": [
+     0.0017314932774752378,
+     0.0,
+     100180.3125,
+     267.1272888183594,
+     -18.028623580932617,
+     -17.347944259643555
+    ],
+    "max": [
+     0.017331033945083618,
+     0.0026132152415812016,
+     103617.03125,
+     305.79864501953125,
+     15.855764389038086,
+     12.475784301757812
+    ],
+    "mean": [
+     0.008521638970871012,
+     2.4937387793249465e-06,
+     101905.65214839617,
+     290.6519268058439,
+     1.7147112668791014,
+     -0.6058057055589702
+    ],
+    "stdev": [
+     0.0025467605844755334,
+     2.7344780852072148e-05,
+     578.7497766712656,
+     5.285784794914007,
+     4.094896741284039,
+     3.156503634686255
+    ]
+   },
+   "x-perfect": {
+    "min": [
+     0.002195620210841298,
+     0.0,
+     100188.8203125,
+     271.8760986328125,
+     -16.270851135253906,
+     -15.61406135559082
+    ],
+    "max": [
+     0.017146620899438858,
+     0.0016472957795485854,
+     103290.8828125,
+     305.62774658203125,
+     15.285608291625977,
+     11.108920097351074
+    ],
+    "mean": [
+     0.008515726331726682,
+     2.5328974011642068e-06,
+     101899.05236762314,
+     290.62501440040614,
+     1.7171525012417972,
+     -0.6149877553851902
+    ],
+    "stdev": [
+     0.0025333849661275383,
+     2.4258296621033546e-05,
+     584.7931347431618,
+     5.256396712299267,
+     4.070642028091515,
+     3.1489040100467713
+    ]
+   },
+   "x-parent": {
+    "min": [
+     0.002429251791909337,
+     0.0,
+     100205.5625,
+     270.83892822265625,
+     -13.961984634399414,
+     -15.861326217651367
+    ],
+    "max": [
+     0.018054606392979622,
+     0.0030427370220422745,
+     103242.3125,
+     304.541015625,
+     15.084455490112305,
+     10.034878730773926
+    ],
+    "mean": [
+     0.00896950036731375,
+     2.9192585835409105e-06,
+     101931.11458994105,
+     291.0485760123621,
+     1.4741128123228195,
+     -0.6546510376890593
+    ],
+    "stdev": [
+     0.0026800994299052065,
+     4.439666460358507e-05,
+     573.4748920591736,
+     5.4769821275115635,
+     4.064737697819509,
+     3.195265901858781
+    ]
+   }
+  }
+ },
+ "runtime_s": 19.1
+}

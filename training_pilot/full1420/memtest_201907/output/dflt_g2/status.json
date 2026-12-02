@@ -1,0 +1,1 @@
+{"variant": "dflt_g2", "gpus": 2, "chunks": 4, "strategy": "edges", "alloc": "default", "dp": 1, "exit_code": 1, "oom_lines": 2, "wall_s": 65}

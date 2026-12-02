@@ -1,0 +1,403 @@
+{
+ "name": "walps256",
+ "set": "prodfix",
+ "tag": "2018-2022-tebfix",
+ "groups": [
+  "y",
+  "x-perfect",
+  "x-parent"
+ ],
+ "boxes": {
+  "fine_rows": [
+   410,
+   666
+  ],
+  "fine_cols": [
+   530,
+   786
+  ],
+  "coarse_rows": [
+   81,
+   138
+  ],
+  "coarse_cols": [
+   105,
+   162
+  ]
+ },
+ "grid_check": {
+  "y": true,
+  "x-perfect": true,
+  "x-parent": true
+ },
+ "n_dates": 43822,
+ "first": "2018-01-01T01:00:00",
+ "last": "2022-12-31T22:00:00",
+ "statistics": {
+  "start": "2018",
+  "end": "2021"
+ },
+ "months": {
+  "201801": {
+   "y": 743,
+   "x_perfect": 743,
+   "x_parent": 743,
+   "seconds": 125.0
+  },
+  "201802": {
+   "y": 672,
+   "x_perfect": 672,
+   "x_parent": 672,
+   "seconds": 120.0
+  },
+  "201803": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 126.6
+  },
+  "201804": {
+   "y": 720,
+   "x_perfect": 720,
+   "x_parent": 720,
+   "seconds": 122.3
+  },
+  "201805": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 128.5
+  },
+  "201806": {
+   "y": 720,
+   "x_perfect": 720,
+   "x_parent": 720,
+   "seconds": 125.7
+  },
+  "201807": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 125.6
+  },
+  "201808": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 128.8
+  },
+  "201809": {
+   "y": 720,
+   "x_perfect": 720,
+   "x_parent": 720,
+   "seconds": 132.3
+  },
+  "201810": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 133.0
+  },
+  "201811": {
+   "y": 720,
+   "x_perfect": 720,
+   "x_parent": 720,
+   "seconds": 129.7
+  },
+  "201812": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 131.8
+  },
+  "201901": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 131.2
+  },
+  "201902": {
+   "y": 672,
+   "x_perfect": 672,
+   "x_parent": 672,
+   "seconds": 119.8
+  },
+  "201903": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 130.0
+  },
+  "201904": {
+   "y": 720,
+   "x_perfect": 720,
+   "x_parent": 720,
+   "seconds": 124.3
+  },
+  "201905": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 139.5
+  },
+  "201906": {
+   "y": 720,
+   "x_perfect": 720,
+   "x_parent": 720,
+   "seconds": 129.7
+  },
+  "201907": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 132.2
+  },
+  "201908": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 131.9
+  },
+  "201909": {
+   "y": 720,
+   "x_perfect": 720,
+   "x_parent": 720,
+   "seconds": 131.3
+  },
+  "201910": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 130.1
+  },
+  "201911": {
+   "y": 720,
+   "x_perfect": 720,
+   "x_parent": 720,
+   "seconds": 127.9
+  },
+  "201912": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 131.1
+  },
+  "202001": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 127.6
+  },
+  "202002": {
+   "y": 696,
+   "x_perfect": 696,
+   "x_parent": 696,
+   "seconds": 125.3
+  },
+  "202003": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 128.0
+  },
+  "202004": {
+   "y": 720,
+   "x_perfect": 720,
+   "x_parent": 720,
+   "seconds": 123.2
+  },
+  "202005": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 131.0
+  },
+  "202006": {
+   "y": 720,
+   "x_perfect": 720,
+   "x_parent": 720,
+   "seconds": 127.5
+  },
+  "202007": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 127.4
+  },
+  "202008": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 127.9
+  },
+  "202009": {
+   "y": 720,
+   "x_perfect": 720,
+   "x_parent": 720,
+   "seconds": 124.7
+  },
+  "202010": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 128.8
+  },
+  "202011": {
+   "y": 720,
+   "x_perfect": 720,
+   "x_parent": 720,
+   "seconds": 123.5
+  },
+  "202012": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 129.3
+  },
+  "202101": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 129.1
+  },
+  "202102": {
+   "y": 672,
+   "x_perfect": 672,
+   "x_parent": 672,
+   "seconds": 119.8
+  },
+  "202103": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 131.7
+  },
+  "202104": {
+   "y": 720,
+   "x_perfect": 720,
+   "x_parent": 720,
+   "seconds": 122.7
+  },
+  "202105": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 130.5
+  },
+  "202106": {
+   "y": 720,
+   "x_perfect": 720,
+   "x_parent": 720,
+   "seconds": 123.1
+  },
+  "202107": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 124.8
+  },
+  "202108": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 126.0
+  },
+  "202109": {
+   "y": 720,
+   "x_perfect": 720,
+   "x_parent": 720,
+   "seconds": 136.7
+  },
+  "202110": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 136.3
+  },
+  "202111": {
+   "y": 720,
+   "x_perfect": 720,
+   "x_parent": 720,
+   "seconds": 133.1
+  },
+  "202112": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 149.8
+  },
+  "202201": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 138.8
+  },
+  "202202": {
+   "y": 672,
+   "x_perfect": 672,
+   "x_parent": 672,
+   "seconds": 129.8
+  },
+  "202203": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 137.5
+  },
+  "202204": {
+   "y": 720,
+   "x_perfect": 720,
+   "x_parent": 720,
+   "seconds": 135.3
+  },
+  "202205": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 131.9
+  },
+  "202206": {
+   "y": 720,
+   "x_perfect": 720,
+   "x_parent": 720,
+   "seconds": 124.5
+  },
+  "202207": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 126.8
+  },
+  "202208": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 130.9
+  },
+  "202209": {
+   "y": 720,
+   "x_perfect": 720,
+   "x_parent": 720,
+   "seconds": 132.0
+  },
+  "202210": {
+   "y": 744,
+   "x_perfect": 744,
+   "x_parent": 744,
+   "seconds": 131.9
+  },
+  "202211": {
+   "y": 720,
+   "x_perfect": 720,
+   "x_parent": 720,
+   "seconds": 128.8
+  },
+  "202212": {
+   "y": 743,
+   "x_perfect": 743,
+   "x_parent": 743,
+   "seconds": 132.8
+  }
+ },
+ "seconds": 1965.7
+}

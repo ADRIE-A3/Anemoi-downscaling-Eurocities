@@ -1,0 +1,33 @@
+📦 Path          : eurocities-x-perfect-201907.zarr
+🔢 Format version: 0.22.0
+
+📅 Date      start: 2019-07-01 01:00
+📅 Date      end  : 2019-08-01 00:00
+⏰ Frequency  : 1h
+🚫 Missing    : 0
+🌎 Resolution : None
+🌎 Field shape: [287, 287]
+
+📅 Data start : None
+📅 Data end   : None
+
+📐 Shape      : 744 × 6 × 1 × 82,369 (1.4 GiB)
+💽 Size       : 993.4 MiB (993.4 MiB)
+📁 Files      : 775
+
+
+                                 Statistics                                 
+┏━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Index ┃ Variable ┃     Min ┃      Max ┃     Mean ┃    Stdev ┃ Units      ┃
+┡━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━┩
+│     0 │ huss     │ 0.00128 │   0.0211 │  0.00933 │  0.00328 │ 1          │
+│     1 │ pr       │       0 │   0.0103 │ 1.09e-05 │ 8.67e-05 │ kg m-2 s-1 │
+│     2 │ psl      │ 9.9e+04 │ 1.03e+05 │ 1.02e+05 │      595 │ Pa         │
+│     3 │ tas      │     267 │      323 │      293 │     6.78 │ K          │
+│     4 │ uas      │     -17 │     19.1 │    0.392 │     3.22 │ m s-1      │
+│     5 │ vas      │   -18.3 │     18.2 │   -0.781 │     3.47 │ m s-1      │
+└───────┴──────────┴─────────┴──────────┴──────────┴──────────┴────────────┘
+
+🔋 Dataset ready, last update 2 hours ago.
+📊 Statistics ready.
+

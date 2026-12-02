@@ -1,0 +1,13 @@
+# det_x_perfect_sqsh.yaml -- TEST b: identical to det_x_perfect.yaml, but the zarrs are read from ONE squashfs file
+# Path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/configs/det_x_perfect_sqsh.yaml
+# Submit: sbatch slurm/train_det.sbatch det_x_perfect_sqsh /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/walps256/walps256_zarr_201907.sqsh:/walps256_sqsh:image-src=/
+#   (2nd argument = extra container mount; the .sqsh holds the same 4 zarrs, bit-identical, made by scripts/10_pack_zarr_squashfs.sh)
+# Only these lines differ from det_x_perfect.yaml:
+defaults:
+  - det_x_perfect
+  - _self_
+
+run_tag: x_perfect_sqsh
+hardware:
+  paths:
+    data: /walps256_sqsh      # mount point of the squashfs inside the container (was /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/walps256/data/zarr)

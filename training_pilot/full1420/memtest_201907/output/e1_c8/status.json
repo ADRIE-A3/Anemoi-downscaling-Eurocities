@@ -1,0 +1,1 @@
+{"variant": "e1_c8", "gpus": 1, "chunks": 8, "strategy": "edges", "alloc": "default", "exit_code": 0, "oom_lines": 0, "wall_s": 161}

@@ -1,0 +1,288 @@
+[2026-11-26 10:31:48,625][anemoi.training.diagnostics.mlflow.logger][INFO] - Terminal Log Path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/plots/c2f9830932c2448193bcececf0250a05/plots/terminal_log.txt
+[2026-11-26 10:31:48,626][anemoi.training.diagnostics.mlflow.logger][INFO] - SLURM job id: 24041388
+[2026-11-26 10:31:48,626][anemoi.training.train.train][INFO] - Mlflow Run id: c2f9830932c2448193bcececf0250a05
+[2026-11-26 10:31:48,626][anemoi.training.train.train][INFO] - Run id: c2f9830932c2448193bcececf0250a05
+[2026-11-26 10:31:48,626][anemoi.training.train.train][INFO] - Parent run server2server: None
+[2026-11-26 10:31:48,626][anemoi.training.train.train][INFO] - Fork run server2server: None
+[2026-11-26 10:31:48,627][anemoi.training.train.train][INFO] - Checkpoints path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05
+[2026-11-26 10:31:48,627][anemoi.training.train.train][INFO] - Plots path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/plots/c2f9830932c2448193bcececf0250a05
+[2026-11-26 10:31:48,627][anemoi.training.train.train][INFO] - Dry run: False
+[2026-11-26 10:31:48,627][anemoi.training.train.train][INFO] - Total GPU count / model group size: 1 - NB: the learning rate will be scaled by this factor!
+[2026-11-26 10:31:48,627][anemoi.training.train.train][INFO] - Effective learning rate: 5.000e-04
+[2026-11-26 10:31:48,663][anemoi.training.diagnostics.callbacks][INFO] - Using default progress bar: TQDMProgressBar.
+[2026-11-26 10:31:48,664][anemoi.models.migrations.migrator][WARNING] - Error loading 1755530253_initial.py: No module named 'anemoi.models.migrations.migrator.scripts'; 'anemoi.models.migrations.migrator' is not a package
+[2026-11-26 10:31:48,702][anemoi.training.distributed.strategy][INFO] - DDPGroupStrategy process-group timeout: 0:30:00
+[2026-11-26 10:31:48,703][anemoi.training.train.train][INFO] - MLFlow logger enabled
+[2026-11-26 10:31:48,715][pytorch_lightning.utilities.rank_zero][INFO] - Using bfloat16 Automatic Mixed Precision (AMP)
+[2026-11-26 10:31:48,731][pytorch_lightning.utilities.rank_zero][INFO] - GPU available: True (cuda), used: True
+[2026-11-26 10:31:48,731][pytorch_lightning.utilities.rank_zero][INFO] - TPU available: False, using: 0 TPU cores
+[2026-11-26 10:31:48,732][pytorch_lightning.utilities.rank_zero][INFO] - HPU available: False, using: 0 HPUs
+[2026-11-26 10:31:49,373][anemoi.training.train.train][INFO] - Loading graph data from /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/graphs/walps256_hidden10km.pt
+[2026-11-26 10:31:50,546][anemoi.training.train.train][INFO] - Number of data variables: 6
+[2026-11-26 10:31:50,548][anemoi.training.train.train][INFO] - Variables: ['huss', 'pr', 'psl', 'tas', 'uas', 'vas']
+[2026-11-26 10:31:50,920][lightning_fabric.utilities.seed][INFO] - [rank: 0] Seed set to 42000
+[2026-11-26 10:31:50,929][anemoi.training.train.train][INFO] - Initial seed: Rank 0, initial seed 42000, running with random seed: 42000
+/user-software/lib/python3.12/site-packages/anemoi/datasets/usage/forwards.py:626: UserWarning: The behaviour of Zip.collect_supporting_arrays() is not well defined
+  warnings.warn(f"The behaviour of {self.__class__.__name__}.collect_supporting_arrays() is not well defined")
+[2026-11-26 10:31:55,241][anemoi.training.data.datamodule.downscalingdatamodule][INFO] - Using residual statistics for 6 variables: ['huss', 'pr', 'psl', 'tas', 'uas', 'vas']
+[2026-11-26 10:31:55,241][anemoi.training.data.datamodule.downscalingdatamodule][INFO] - Variables to be used for residuals with residual statistics: ['huss', 'pr', 'psl', 'tas', 'uas', 'vas']
+/user-software/lib/python3.12/site-packages/anemoi/datasets/usage/forwards.py:626: UserWarning: The behaviour of Zip.collect_supporting_arrays() is not well defined
+  warnings.warn(f"The behaviour of {self.__class__.__name__}.collect_supporting_arrays() is not well defined")
+[2026-11-26 10:31:55,302][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: cos_julian_day is not normalized.
+[2026-11-26 10:31:55,302][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: cos_latitude is not normalized.
+[2026-11-26 10:31:55,302][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: cos_local_time is not normalized.
+[2026-11-26 10:31:55,302][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: cos_longitude is not normalized.
+[2026-11-26 10:31:55,302][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: insolation is not normalized.
+[2026-11-26 10:31:55,302][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: sin_julian_day is not normalized.
+[2026-11-26 10:31:55,302][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: sin_latitude is not normalized.
+[2026-11-26 10:31:55,302][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: sin_local_time is not normalized.
+[2026-11-26 10:31:55,302][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: sin_longitude is not normalized.
+[2026-11-26 10:31:55,410][anemoi.models.models.encoder_processor_decoder][INFO] - Truncation: A_down torch.Size([65536, 3249])
+[2026-11-26 10:31:55,417][anemoi.models.layers.utils][INFO] - Linear kernel: torch.nn.Linear.
+[2026-11-26 10:31:55,419][anemoi.models.layers.utils][INFO] - LayerNorm kernel: anemoi.models.layers.normalization.ConditionalLayerNorm.
+[2026-11-26 10:31:55,419][anemoi.models.layers.utils][INFO] - Activation kernel: torch.nn.GELU.
+[2026-11-26 10:31:55,420][anemoi.models.layers.utils][INFO] - QueryNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-11-26 10:31:55,421][anemoi.models.layers.utils][INFO] - KeyNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-11-26 10:31:55,479][anemoi.models.layers.utils][INFO] - Linear kernel: torch.nn.Linear.
+[2026-11-26 10:31:55,480][anemoi.models.layers.utils][INFO] - LayerNorm kernel: anemoi.models.layers.normalization.ConditionalLayerNorm.
+[2026-11-26 10:31:55,481][anemoi.models.layers.utils][INFO] - Activation kernel: torch.nn.GELU.
+[2026-11-26 10:31:55,482][anemoi.models.layers.utils][INFO] - QueryNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-11-26 10:31:55,483][anemoi.models.layers.utils][INFO] - KeyNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-11-26 10:31:55,684][anemoi.models.layers.utils][INFO] - Linear kernel: torch.nn.Linear.
+[2026-11-26 10:31:55,685][anemoi.models.layers.utils][INFO] - LayerNorm kernel: anemoi.models.layers.normalization.ConditionalLayerNorm.
+[2026-11-26 10:31:55,686][anemoi.models.layers.utils][INFO] - Activation kernel: torch.nn.GELU.
+[2026-11-26 10:31:55,687][anemoi.models.layers.utils][INFO] - QueryNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-11-26 10:31:55,688][anemoi.models.layers.utils][INFO] - KeyNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-11-26 10:31:55,877][anemoi.training.train.train][INFO] - The following submodules will NOT be trained: []
+[2026-11-26 10:31:55,902][lightning_fabric.utilities.distributed][INFO] - Initializing distributed: GLOBAL_RANK: 0, MEMBER: 1/1
+[2026-11-26 10:31:55,912][pytorch_lightning.utilities.rank_zero][INFO] - ----------------------------------------------------------------------------------------------------
+distributed_backend=nccl
+All distributed processes registered. Starting with 1 processes
+----------------------------------------------------------------------------------------------------
+[2026-11-26 10:31:56,674][pytorch_lightning.accelerators.cuda][INFO] - LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+[2026-11-26 10:31:56,718][lightning_fabric.utilities.seed][INFO] - [rank: 0] Seed set to 42000
+/opt/miniconda3/envs/pytorch/lib/python3.12/site-packages/pytorch_lightning/utilities/model_summary/model_summary.py:231: Precision bf16-mixed is not supported by the model summary.  Estimated model size in MB will not be accurate. Using 32 bits instead.
+[2026-11-26 10:31:56,722][pytorch_lightning.callbacks.model_summary][INFO] - 
+  | Name    | Type                 | Params | Mode 
+---------------------------------------------------------
+0 | model   | AnemoiModelInterface | 34.6 M | train
+1 | loss    | WeightedMSELoss      | 0      | train
+2 | metrics | ModuleDict           | 0      | train
+---------------------------------------------------------
+34.6 M    Trainable params
+0         Non-trainable params
+34.6 M    Total params
+138.296   Total estimated model params size (MB)
+271       Modules in train mode
+0         Modules in eval mode
+[2026-11-26 10:31:56,784][anemoi.training.diagnostics.mlflow.logger][INFO] - Logging 495 parameters
+[2026-11-26 10:31:57,474][pytorch_lightning.trainer.connectors.signal_connector][INFO] - SLURM auto-requeueing enabled. Setting signal handlers.
+Sanity Checking: |          | 0/? [00:00<?, ?it/s]/opt/miniconda3/envs/pytorch/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:377: You have overridden `on_after_batch_transfer` in `LightningModule` but have passed in a `LightningDataModule`. It will use the implementation from `LightningModule` instance.
+Sanity Checking DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]/opt/miniconda3/envs/pytorch/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py:4631: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+Epoch 0:   1%|          | 24/3000 [00:06<14:22,  3.45it/s, v_num=0a05, train_weighted_mse_loss_step=0.628]
+Epoch 0:   5%|▌         | 150/3000 [00:37<11:44,  4.04it/s, v_num=0a05, train_weighted_mse_loss_step=1.530]
+Epoch 0:   9%|▉         | 275/3000 [01:06<11:03,  4.11it/s, v_num=0a05, train_weighted_mse_loss_step=0.770]
+Epoch 0:  13%|█▎        | 402/3000 [01:37<10:27,  4.14it/s, v_num=0a05, train_weighted_mse_loss_step=0.503]
+Epoch 0:  18%|█▊        | 527/3000 [02:07<09:56,  4.15it/s, v_num=0a05, train_weighted_mse_loss_step=0.606]
+Epoch 0:  20%|█▉        | 596/3000 [02:23<09:39,  4.15it/s, v_num=0a05, train_weighted_mse_loss_step=0.375]
+Epoch 0:  20%|█▉        | 596/3000 [02:34<10:22,  3.86it/s, v_num=0a05, train_weighted_mse_loss_step=0.375, val_weighted_mse_loss_step=0.256, val_weighted_mse_loss_epoch=0.741]
+[2026-11-26 10:34:49,391][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/inference-last.ckpt
+[2026-11-26 10:34:49,391][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-11-26 10:34:49,392][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:34:49,393][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:34:50,799][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/last.ckpt
+[2026-11-26 10:34:50,799][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-11-26 10:34:50,800][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:34:50,801][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:34:51,323][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/inference-anemoi-by_epoch-epoch_000-step_000596.ckpt
+[2026-11-26 10:34:51,323][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-anemoi-by_epoch-epoch_000-step_000596/anemoi-metadata/anemoi.json
+[2026-11-26 10:34:51,324][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-anemoi-by_epoch-epoch_000-step_000596/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:34:51,325][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-anemoi-by_epoch-epoch_000-step_000596/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:34:52,738][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/anemoi-by_epoch-epoch_000-step_000596.ckpt
+[2026-11-26 10:34:52,738][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-11-26 10:34:52,739][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:34:52,740][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:34:53,073][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/inference-last.ckpt
+[2026-11-26 10:34:53,073][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-11-26 10:34:53,074][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:34:53,075][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:34:54,462][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/last.ckpt
+[2026-11-26 10:34:54,463][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-11-26 10:34:54,464][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:34:54,465][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+Epoch 1:   4%|▍         | 101/2404 [00:24<09:07,  4.20it/s, v_num=0a05, train_weighted_mse_loss_step=0.618, val_weighted_mse_loss_step=0.256, val_weighted_mse_loss_epoch=0.741, train_weighted_mse_loss_epoch=0.721]
+Epoch 1:   9%|▉         | 227/2404 [00:54<08:39,  4.19it/s, v_num=0a05, train_weighted_mse_loss_step=0.267, val_weighted_mse_loss_step=0.256, val_weighted_mse_loss_epoch=0.741, train_weighted_mse_loss_epoch=0.721]
+Epoch 1:  15%|█▍        | 352/2404 [01:24<08:10,  4.18it/s, v_num=0a05, train_weighted_mse_loss_step=1.290, val_weighted_mse_loss_step=0.256, val_weighted_mse_loss_epoch=0.741, train_weighted_mse_loss_epoch=0.721]
+Epoch 1:  20%|█▉        | 477/2404 [01:54<07:40,  4.18it/s, v_num=0a05, train_weighted_mse_loss_step=0.627, val_weighted_mse_loss_step=0.256, val_weighted_mse_loss_epoch=0.741, train_weighted_mse_loss_epoch=0.721]
+Epoch 1:  25%|██▍       | 596/2404 [02:22<07:12,  4.18it/s, v_num=0a05, train_weighted_mse_loss_step=0.715, val_weighted_mse_loss_step=0.256, val_weighted_mse_loss_epoch=0.741, train_weighted_mse_loss_epoch=0.721]
+Epoch 1:  25%|██▍       | 596/2404 [02:33<07:44,  3.89it/s, v_num=0a05, train_weighted_mse_loss_step=0.715, val_weighted_mse_loss_step=0.209, val_weighted_mse_loss_epoch=0.626, train_weighted_mse_loss_epoch=0.721][2026-11-26 10:37:28,058][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/inference-last.ckpt
+[2026-11-26 10:37:28,058][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-11-26 10:37:28,059][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:37:28,060][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:37:29,537][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/last.ckpt
+[2026-11-26 10:37:29,537][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-11-26 10:37:29,538][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:37:29,539][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:37:29,831][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/inference-anemoi-by_epoch-epoch_001-step_001192.ckpt
+[2026-11-26 10:37:29,831][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-anemoi-by_epoch-epoch_001-step_001192/anemoi-metadata/anemoi.json
+[2026-11-26 10:37:29,832][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-anemoi-by_epoch-epoch_001-step_001192/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:37:29,833][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-anemoi-by_epoch-epoch_001-step_001192/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:37:31,261][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/anemoi-by_epoch-epoch_001-step_001192.ckpt
+[2026-11-26 10:37:31,261][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-11-26 10:37:31,263][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:37:31,264][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:37:31,604][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/inference-last.ckpt
+[2026-11-26 10:37:31,604][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-11-26 10:37:31,605][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:37:31,606][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:37:33,108][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/last.ckpt
+[2026-11-26 10:37:33,108][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-11-26 10:37:33,109][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:37:33,110][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+Epoch 2:   4%|▎         | 65/1808 [00:15<06:53,  4.22it/s, v_num=0a05, train_weighted_mse_loss_step=0.870, val_weighted_mse_loss_step=0.209, val_weighted_mse_loss_epoch=0.626, train_weighted_mse_loss_epoch=0.594]
+Epoch 2:  11%|█         | 191/1808 [00:45<06:25,  4.20it/s, v_num=0a05, train_weighted_mse_loss_step=0.927, val_weighted_mse_loss_step=0.209, val_weighted_mse_loss_epoch=0.626, train_weighted_mse_loss_epoch=0.594]
+Epoch 2:  18%|█▊        | 317/1808 [01:15<05:55,  4.20it/s, v_num=0a05, train_weighted_mse_loss_step=0.767, val_weighted_mse_loss_step=0.209, val_weighted_mse_loss_epoch=0.626, train_weighted_mse_loss_epoch=0.594]
+Epoch 2:  25%|██▍       | 443/1808 [01:45<05:25,  4.20it/s, v_num=0a05, train_weighted_mse_loss_step=1.460, val_weighted_mse_loss_step=0.209, val_weighted_mse_loss_epoch=0.626, train_weighted_mse_loss_epoch=0.594]
+Epoch 2:  31%|███▏      | 569/1808 [02:15<04:55,  4.20it/s, v_num=0a05, train_weighted_mse_loss_step=0.208, val_weighted_mse_loss_step=0.209, val_weighted_mse_loss_epoch=0.626, train_weighted_mse_loss_epoch=0.594]
+Epoch 2:  33%|███▎      | 596/1808 [02:21<04:48,  4.20it/s, v_num=0a05, train_weighted_mse_loss_step=0.181, val_weighted_mse_loss_step=0.209, val_weighted_mse_loss_epoch=0.626, train_weighted_mse_loss_epoch=0.594]
+Epoch 2:  33%|███▎      | 596/1808 [02:32<05:09,  3.91it/s, v_num=0a05, train_weighted_mse_loss_step=0.181, val_weighted_mse_loss_step=0.185, val_weighted_mse_loss_epoch=0.585, train_weighted_mse_loss_epoch=0.594][2026-11-26 10:40:05,725][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/inference-last.ckpt
+[2026-11-26 10:40:05,725][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-11-26 10:40:05,726][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:40:05,727][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:40:07,121][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/last.ckpt
+[2026-11-26 10:40:07,121][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-11-26 10:40:07,122][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:40:07,123][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:40:07,405][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/inference-anemoi-by_epoch-epoch_002-step_001788.ckpt
+[2026-11-26 10:40:07,405][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-anemoi-by_epoch-epoch_002-step_001788/anemoi-metadata/anemoi.json
+[2026-11-26 10:40:07,407][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-anemoi-by_epoch-epoch_002-step_001788/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:40:07,407][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-anemoi-by_epoch-epoch_002-step_001788/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:40:08,762][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/anemoi-by_epoch-epoch_002-step_001788.ckpt
+[2026-11-26 10:40:08,762][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-11-26 10:40:08,763][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:40:08,764][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:40:09,177][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/inference-last.ckpt
+[2026-11-26 10:40:09,178][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-11-26 10:40:09,179][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:40:09,180][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:40:10,725][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/last.ckpt
+[2026-11-26 10:40:10,725][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-11-26 10:40:10,726][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:40:10,727][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+Epoch 3:   3%|▎         | 33/1212 [00:07<04:40,  4.21it/s, v_num=0a05, train_weighted_mse_loss_step=0.715, val_weighted_mse_loss_step=0.185, val_weighted_mse_loss_epoch=0.585, train_weighted_mse_loss_epoch=0.522]
+Epoch 3:  13%|█▎        | 160/1212 [00:37<04:09,  4.22it/s, v_num=0a05, train_weighted_mse_loss_step=0.682, val_weighted_mse_loss_step=0.185, val_weighted_mse_loss_epoch=0.585, train_weighted_mse_loss_epoch=0.522]
+Epoch 3:  24%|██▎       | 286/1212 [01:07<03:39,  4.21it/s, v_num=0a05, train_weighted_mse_loss_step=0.346, val_weighted_mse_loss_step=0.185, val_weighted_mse_loss_epoch=0.585, train_weighted_mse_loss_epoch=0.522]
+Epoch 3:  34%|███▍      | 412/1212 [01:37<03:10,  4.21it/s, v_num=0a05, train_weighted_mse_loss_step=0.567, val_weighted_mse_loss_step=0.185, val_weighted_mse_loss_epoch=0.585, train_weighted_mse_loss_epoch=0.522]
+Epoch 3:  44%|████▍     | 538/1212 [02:07<02:40,  4.21it/s, v_num=0a05, train_weighted_mse_loss_step=0.190, val_weighted_mse_loss_step=0.185, val_weighted_mse_loss_epoch=0.585, train_weighted_mse_loss_epoch=0.522]
+Epoch 3:  49%|████▉     | 596/1212 [02:21<02:26,  4.21it/s, v_num=0a05, train_weighted_mse_loss_step=1.330, val_weighted_mse_loss_step=0.185, val_weighted_mse_loss_epoch=0.585, train_weighted_mse_loss_epoch=0.522]
+Epoch 3:  49%|████▉     | 596/1212 [02:32<02:37,  3.92it/s, v_num=0a05, train_weighted_mse_loss_step=1.330, val_weighted_mse_loss_step=0.174, val_weighted_mse_loss_epoch=0.546, train_weighted_mse_loss_epoch=0.522][2026-11-26 10:42:43,142][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/inference-last.ckpt
+[2026-11-26 10:42:43,143][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-11-26 10:42:43,144][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:42:43,145][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:42:44,554][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/last.ckpt
+[2026-11-26 10:42:44,554][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-11-26 10:42:44,555][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:42:44,556][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:42:44,838][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/inference-anemoi-by_epoch-epoch_003-step_002384.ckpt
+[2026-11-26 10:42:44,838][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-anemoi-by_epoch-epoch_003-step_002384/anemoi-metadata/anemoi.json
+[2026-11-26 10:42:44,840][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-anemoi-by_epoch-epoch_003-step_002384/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:42:44,841][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-anemoi-by_epoch-epoch_003-step_002384/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:42:46,201][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/anemoi-by_epoch-epoch_003-step_002384.ckpt
+[2026-11-26 10:42:46,201][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-11-26 10:42:46,202][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:42:46,203][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:42:46,618][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/inference-last.ckpt
+[2026-11-26 10:42:46,618][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-11-26 10:42:46,619][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:42:46,620][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:42:48,039][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/last.ckpt
+[2026-11-26 10:42:48,039][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-11-26 10:42:48,040][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:42:48,041][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+Epoch 4:   0%|          | 3/616 [00:00<02:29,  4.10it/s, v_num=0a05, train_weighted_mse_loss_step=0.378, val_weighted_mse_loss_step=0.174, val_weighted_mse_loss_epoch=0.546, train_weighted_mse_loss_epoch=0.466]
+Epoch 4:  21%|██        | 128/616 [00:30<01:56,  4.19it/s, v_num=0a05, train_weighted_mse_loss_step=0.242, val_weighted_mse_loss_step=0.174, val_weighted_mse_loss_epoch=0.546, train_weighted_mse_loss_epoch=0.466]
+Epoch 4:  41%|████      | 254/616 [01:00<01:26,  4.19it/s, v_num=0a05, train_weighted_mse_loss_step=0.505, val_weighted_mse_loss_step=0.174, val_weighted_mse_loss_epoch=0.546, train_weighted_mse_loss_epoch=0.466]
+Epoch 4:  62%|██████▏   | 381/616 [01:30<00:55,  4.21it/s, v_num=0a05, train_weighted_mse_loss_step=0.400, val_weighted_mse_loss_step=0.174, val_weighted_mse_loss_epoch=0.546, train_weighted_mse_loss_epoch=0.466]
+Epoch 4:  82%|████████▏ | 507/616 [02:00<00:25,  4.20it/s, v_num=0a05, train_weighted_mse_loss_step=0.526, val_weighted_mse_loss_step=0.174, val_weighted_mse_loss_epoch=0.546, train_weighted_mse_loss_epoch=0.466]
+Epoch 4:  97%|█████████▋| 596/616 [02:21<00:04,  4.20it/s, v_num=0a05, train_weighted_mse_loss_step=0.177, val_weighted_mse_loss_step=0.174, val_weighted_mse_loss_epoch=0.546, train_weighted_mse_loss_epoch=0.466]
+Validation DataLoader 0: |          | 126/? [00:08<00:00, 14.09it/s]
+Validation DataLoader 0: |          | 127/? [00:09<00:00, 14.09it/s]
+Validation DataLoader 0: |          | 128/? [00:09<00:00, 14.09it/s]
+Validation DataLoader 0: |          | 129/? [00:09<00:00, 14.09it/s]
+Validation DataLoader 0: |          | 130/? [00:09<00:00, 14.09it/s]
+Validation DataLoader 0: |          | 131/? [00:09<00:00, 14.09it/s]
+Validation DataLoader 0: |          | 132/? [00:09<00:00, 14.09it/s]
+Validation DataLoader 0: |          | 133/? [00:09<00:00, 14.09it/s]
+Validation DataLoader 0: |          | 134/? [00:09<00:00, 14.09it/s]
+Validation DataLoader 0: |          | 135/? [00:09<00:00, 14.09it/s]
+Validation DataLoader 0: |          | 136/? [00:09<00:00, 14.09it/s]
+Validation DataLoader 0: |          | 137/? [00:09<00:00, 14.09it/s]
+Validation DataLoader 0: |          | 138/? [00:09<00:00, 14.09it/s]
+Validation DataLoader 0: |          | 139/? [00:09<00:00, 14.09it/s]
+Validation DataLoader 0: |          | 140/? [00:09<00:00, 14.10it/s]
+Validation DataLoader 0: |          | 141/? [00:10<00:00, 14.10it/s]
+Validation DataLoader 0: |          | 142/? [00:10<00:00, 14.10it/s]
+Validation DataLoader 0: |          | 143/? [00:10<00:00, 14.10it/s]
+Validation DataLoader 0: |          | 144/? [00:10<00:00, 14.10it/s]
+Epoch 4:  97%|█████████▋| 596/616 [02:32<00:05,  3.91it/s, v_num=0a05, train_weighted_mse_loss_step=0.177, val_weighted_mse_loss_step=0.171, val_weighted_mse_loss_epoch=0.530, train_weighted_mse_loss_epoch=0.466][2026-11-26 10:45:20,663][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/inference-last.ckpt
+[2026-11-26 10:45:20,663][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-11-26 10:45:20,664][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:20,665][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:22,060][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/last.ckpt
+[2026-11-26 10:45:22,060][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-11-26 10:45:22,061][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:22,062][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:22,348][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/inference-anemoi-by_epoch-epoch_004-step_002980.ckpt
+[2026-11-26 10:45:22,348][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-anemoi-by_epoch-epoch_004-step_002980/anemoi-metadata/anemoi.json
+[2026-11-26 10:45:22,350][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-anemoi-by_epoch-epoch_004-step_002980/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:22,351][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-anemoi-by_epoch-epoch_004-step_002980/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:23,690][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/anemoi-by_epoch-epoch_004-step_002980.ckpt
+[2026-11-26 10:45:23,690][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-11-26 10:45:23,692][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:23,693][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:24,102][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/inference-last.ckpt
+[2026-11-26 10:45:24,102][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-11-26 10:45:24,103][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:24,104][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:25,492][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/last.ckpt
+[2026-11-26 10:45:25,492][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-11-26 10:45:25,493][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:25,494][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+Epoch 5: 100%|██████████| 20/20 [00:04<00:00,  4.20it/s, v_num=0a05, train_weighted_mse_loss_step=0.190, val_weighted_mse_loss_step=0.171, val_weighted_mse_loss_epoch=0.530, train_weighted_mse_loss_epoch=0.370][2026-11-26 10:45:30,281][pytorch_lightning.utilities.rank_zero][INFO] - `Trainer.fit` stopped: `max_steps=3000` reached.
+Epoch 5: 100%|██████████| 20/20 [00:04<00:00,  4.20it/s, v_num=0a05, train_weighted_mse_loss_step=0.190, val_weighted_mse_loss_step=0.171, val_weighted_mse_loss_epoch=0.530, train_weighted_mse_loss_epoch=0.370]
+[2026-11-26 10:45:30,587][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/inference-anemoi-by_time-epoch_005-step_003000.ckpt
+[2026-11-26 10:45:30,588][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-anemoi-by_time-epoch_005-step_003000/anemoi-metadata/anemoi.json
+[2026-11-26 10:45:30,590][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-anemoi-by_time-epoch_005-step_003000/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:30,591][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-anemoi-by_time-epoch_005-step_003000/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:31,957][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/anemoi-by_time-epoch_005-step_003000.ckpt
+[2026-11-26 10:45:31,957][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-11-26 10:45:31,959][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:31,960][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:32,273][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/inference-last.ckpt
+[2026-11-26 10:45:32,273][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-11-26 10:45:32,274][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:32,275][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:33,670][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/last.ckpt
+[2026-11-26 10:45:33,670][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-11-26 10:45:33,671][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:33,672][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:33,971][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/inference-anemoi-by_epoch-epoch_005-step_003000.ckpt
+[2026-11-26 10:45:33,971][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-anemoi-by_epoch-epoch_005-step_003000/anemoi-metadata/anemoi.json
+[2026-11-26 10:45:33,972][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-anemoi-by_epoch-epoch_005-step_003000/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:33,973][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-anemoi-by_epoch-epoch_005-step_003000/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:35,328][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/anemoi-by_epoch-epoch_005-step_003000.ckpt
+[2026-11-26 10:45:35,328][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-11-26 10:45:35,329][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:35,330][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:35,724][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/inference-last.ckpt
+[2026-11-26 10:45:35,724][anemoi.utils.checkpoints][INFO] - Saving metadata to inference-last/anemoi-metadata/anemoi.json
+[2026-11-26 10:45:35,725][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to inference-last/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:35,726][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to inference-last/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:37,121][anemoi.utils.checkpoints][INFO] - Adding extra information to checkpoint /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/output/x_perfect_sqsh/checkpoint/c2f9830932c2448193bcececf0250a05/last.ckpt
+[2026-11-26 10:45:37,121][anemoi.utils.checkpoints][INFO] - Saving metadata to archive/anemoi-metadata/anemoi.json
+[2026-11-26 10:45:37,122][anemoi.utils.checkpoints][INFO] - Saving supporting array `latitudes` to archive/anemoi-metadata/latitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:37,123][anemoi.utils.checkpoints][INFO] - Saving supporting array `longitudes` to archive/anemoi-metadata/longitudes.numpy (shape=(65536,), dtype=float64)
+[2026-11-26 10:45:37,643][anemoi.training.diagnostics.mlflow.logger][INFO] - Stopping terminal log monitoring and saving buffered terminal outputs. Final status: SUCCESS
+
+

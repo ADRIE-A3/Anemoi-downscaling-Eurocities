@@ -1,0 +1,1 @@
+{"variant": "h2_x", "gpus": 2, "chunks": 1, "strategy": "heads", "alloc": "x", "exit_code": 137, "oom_lines": 1, "wall_s": 90}

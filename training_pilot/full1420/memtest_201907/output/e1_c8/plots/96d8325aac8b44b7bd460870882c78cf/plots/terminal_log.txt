@@ -1,0 +1,92 @@
+[2026-11-26 16:06:41,105][anemoi.training.diagnostics.mlflow.logger][INFO] - Terminal Log Path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/full1420/memtest_201907/output/e1_c8/plots/96d8325aac8b44b7bd460870882c78cf/plots/terminal_log.txt
+[2026-11-26 16:06:41,106][anemoi.training.diagnostics.mlflow.logger][INFO] - SLURM job id: 24049709
+[2026-11-26 16:06:41,106][anemoi.training.train.train][INFO] - Mlflow Run id: 96d8325aac8b44b7bd460870882c78cf
+[2026-11-26 16:06:41,106][anemoi.training.train.train][INFO] - Run id: 96d8325aac8b44b7bd460870882c78cf
+[2026-11-26 16:06:41,106][anemoi.training.train.train][INFO] - Parent run server2server: None
+[2026-11-26 16:06:41,106][anemoi.training.train.train][INFO] - Fork run server2server: None
+[2026-11-26 16:06:41,106][anemoi.training.train.train][INFO] - Checkpoints path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/full1420/memtest_201907/output/e1_c8/checkpoint/96d8325aac8b44b7bd460870882c78cf
+[2026-11-26 16:06:41,107][anemoi.training.train.train][INFO] - Plots path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/full1420/memtest_201907/output/e1_c8/plots/96d8325aac8b44b7bd460870882c78cf
+[2026-11-26 16:06:41,107][anemoi.training.train.train][INFO] - Dry run: False
+[2026-11-26 16:06:41,107][anemoi.training.train.train][INFO] - Total GPU count / model group size: 1 - NB: the learning rate will be scaled by this factor!
+[2026-11-26 16:06:41,107][anemoi.training.train.train][INFO] - Effective learning rate: 5.000e-04
+[2026-11-26 16:06:41,137][anemoi.training.diagnostics.callbacks][INFO] - Using default progress bar: TQDMProgressBar.
+[2026-11-26 16:06:41,138][anemoi.models.migrations.migrator][WARNING] - Error loading 1755530253_initial.py: No module named 'anemoi.models.migrations.migrator.scripts'; 'anemoi.models.migrations.migrator' is not a package
+[2026-11-26 16:06:41,171][anemoi.training.distributed.strategy][INFO] - DDPGroupStrategy process-group timeout: 0:30:00
+[2026-11-26 16:06:41,171][anemoi.training.train.train][INFO] - MLFlow logger enabled
+[2026-11-26 16:06:41,183][pytorch_lightning.utilities.rank_zero][INFO] - Using bfloat16 Automatic Mixed Precision (AMP)
+[2026-11-26 16:06:41,197][pytorch_lightning.utilities.rank_zero][INFO] - GPU available: True (cuda), used: True
+[2026-11-26 16:06:41,197][pytorch_lightning.utilities.rank_zero][INFO] - TPU available: False, using: 0 TPU cores
+[2026-11-26 16:06:41,197][pytorch_lightning.utilities.rank_zero][INFO] - HPU available: False, using: 0 HPUs
+[2026-11-26 16:06:41,198][pytorch_lightning.utilities.rank_zero][INFO] - `Trainer(limit_val_batches=1)` was configured so 1 batch will be used.
+[2026-11-26 16:06:41,747][anemoi.training.train.train][INFO] - Loading graph data from /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/full1420/graphs/full1420_hidden10km.pt
+[2026-11-26 16:06:43,201][anemoi.training.train.train][INFO] - Number of data variables: 6
+[2026-11-26 16:06:43,204][anemoi.training.train.train][INFO] - Variables: ['huss', 'pr', 'psl', 'tas', 'uas', 'vas']
+[2026-11-26 16:06:43,865][lightning_fabric.utilities.seed][INFO] - [rank: 0] Seed set to 42000
+[2026-11-26 16:06:43,873][anemoi.training.train.train][INFO] - Initial seed: Rank 0, initial seed 42000, running with random seed: 42000
+/user-software/lib/python3.12/site-packages/anemoi/datasets/usage/forwards.py:626: UserWarning: The behaviour of Zip.collect_supporting_arrays() is not well defined
+  warnings.warn(f"The behaviour of {self.__class__.__name__}.collect_supporting_arrays() is not well defined")
+[2026-11-26 16:06:48,725][anemoi.training.data.datamodule.downscalingdatamodule][INFO] - Using residual statistics for 6 variables: ['huss', 'pr', 'psl', 'tas', 'uas', 'vas']
+[2026-11-26 16:06:48,726][anemoi.training.data.datamodule.downscalingdatamodule][INFO] - Variables to be used for residuals with residual statistics: ['huss', 'pr', 'psl', 'tas', 'uas', 'vas']
+/user-software/lib/python3.12/site-packages/anemoi/datasets/usage/forwards.py:626: UserWarning: The behaviour of Zip.collect_supporting_arrays() is not well defined
+  warnings.warn(f"The behaviour of {self.__class__.__name__}.collect_supporting_arrays() is not well defined")
+[2026-11-26 16:06:48,868][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: cos_julian_day is not normalized.
+[2026-11-26 16:06:48,868][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: cos_latitude is not normalized.
+[2026-11-26 16:06:48,868][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: cos_local_time is not normalized.
+[2026-11-26 16:06:48,868][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: cos_longitude is not normalized.
+[2026-11-26 16:06:48,868][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: insolation is not normalized.
+[2026-11-26 16:06:48,868][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: sin_julian_day is not normalized.
+[2026-11-26 16:06:48,868][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: sin_latitude is not normalized.
+[2026-11-26 16:06:48,868][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: sin_local_time is not normalized.
+[2026-11-26 16:06:48,868][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: sin_longitude is not normalized.
+[2026-11-26 16:06:49,631][anemoi.models.models.encoder_processor_decoder][INFO] - Truncation: A_down torch.Size([2016400, 82369])
+[2026-11-26 16:06:49,638][anemoi.models.layers.utils][INFO] - Linear kernel: torch.nn.Linear.
+[2026-11-26 16:06:49,639][anemoi.models.layers.utils][INFO] - LayerNorm kernel: anemoi.models.layers.normalization.ConditionalLayerNorm.
+[2026-11-26 16:06:49,640][anemoi.models.layers.utils][INFO] - Activation kernel: torch.nn.GELU.
+[2026-11-26 16:06:49,641][anemoi.models.layers.utils][INFO] - QueryNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-11-26 16:06:49,642][anemoi.models.layers.utils][INFO] - KeyNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-11-26 16:06:49,704][anemoi.models.layers.utils][INFO] - Linear kernel: torch.nn.Linear.
+[2026-11-26 16:06:49,705][anemoi.models.layers.utils][INFO] - LayerNorm kernel: anemoi.models.layers.normalization.ConditionalLayerNorm.
+[2026-11-26 16:06:49,706][anemoi.models.layers.utils][INFO] - Activation kernel: torch.nn.GELU.
+[2026-11-26 16:06:49,706][anemoi.models.layers.utils][INFO] - QueryNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-11-26 16:06:49,707][anemoi.models.layers.utils][INFO] - KeyNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-11-26 16:06:49,866][anemoi.models.layers.utils][INFO] - Linear kernel: torch.nn.Linear.
+[2026-11-26 16:06:49,867][anemoi.models.layers.utils][INFO] - LayerNorm kernel: anemoi.models.layers.normalization.ConditionalLayerNorm.
+[2026-11-26 16:06:49,868][anemoi.models.layers.utils][INFO] - Activation kernel: torch.nn.GELU.
+[2026-11-26 16:06:49,869][anemoi.models.layers.utils][INFO] - QueryNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-11-26 16:06:49,870][anemoi.models.layers.utils][INFO] - KeyNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-11-26 16:06:50,144][anemoi.training.train.train][INFO] - The following submodules will NOT be trained: []
+[2026-11-26 16:06:50,578][lightning_fabric.utilities.distributed][INFO] - Initializing distributed: GLOBAL_RANK: 0, MEMBER: 1/1
+[2026-11-26 16:06:50,587][pytorch_lightning.utilities.rank_zero][INFO] - ----------------------------------------------------------------------------------------------------
+distributed_backend=nccl
+All distributed processes registered. Starting with 1 processes
+----------------------------------------------------------------------------------------------------
+[2026-11-26 16:06:51,624][pytorch_lightning.accelerators.cuda][INFO] - LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+[2026-11-26 16:06:51,696][lightning_fabric.utilities.seed][INFO] - [rank: 0] Seed set to 42000
+/opt/miniconda3/envs/pytorch/lib/python3.12/site-packages/pytorch_lightning/utilities/model_summary/model_summary.py:231: Precision bf16-mixed is not supported by the model summary.  Estimated model size in MB will not be accurate. Using 32 bits instead.
+[2026-11-26 16:06:51,700][pytorch_lightning.callbacks.model_summary][INFO] - 
+  | Name    | Type                 | Params | Mode 
+---------------------------------------------------------
+0 | model   | AnemoiModelInterface | 34.6 M | train
+1 | loss    | WeightedMSELoss      | 0      | train
+2 | metrics | ModuleDict           | 0      | train
+---------------------------------------------------------
+34.6 M    Trainable params
+0         Non-trainable params
+34.6 M    Total params
+138.296   Total estimated model params size (MB)
+271       Modules in train mode
+0         Modules in eval mode
+[2026-11-26 16:06:51,924][anemoi.training.diagnostics.mlflow.logger][INFO] - Logging 495 parameters
+[2026-11-26 16:06:52,790][pytorch_lightning.trainer.connectors.signal_connector][INFO] - SLURM auto-requeueing enabled. Setting signal handlers.
+Sanity Checking: |          | 0/? [00:00<?, ?it/s]/opt/miniconda3/envs/pytorch/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:433: The 'val_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=13` in the `DataLoader` to improve performance.
+/opt/miniconda3/envs/pytorch/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:377: You have overridden `on_after_batch_transfer` in `LightningModule` but have passed in a `LightningDataModule`. It will use the implementation from `LightningModule` instance.
+Sanity Checking DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]/opt/miniconda3/envs/pytorch/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py:4631: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+
+Epoch 0:  25%|██▌       | 3/12 [00:18<00:54,  0.17it/s, v_num=78cf, train_weighted_mse_loss_step=4.640]
+Epoch 0:  67%|██████▋   | 8/12 [00:48<00:24,  0.17it/s, v_num=78cf, train_weighted_mse_loss_step=0.389]
+Epoch 0: 100%|██████████| 12/12 [01:12<00:00,  0.16it/s, v_num=78cf, train_weighted_mse_loss_step=0.311, train_weighted_mse_loss_epoch=1.040][2026-11-26 16:08:29,904][pytorch_lightning.utilities.rank_zero][INFO] - `Trainer.fit` stopped: `max_steps=12` reached.
+Epoch 0: 100%|██████████| 12/12 [01:12<00:00,  0.16it/s, v_num=78cf, train_weighted_mse_loss_step=0.311, train_weighted_mse_loss_epoch=1.040]
+[2026-11-26 16:08:30,639][anemoi.training.diagnostics.mlflow.logger][INFO] - Stopping terminal log monitoring and saving buffered terminal outputs. Final status: SUCCESS
+
+

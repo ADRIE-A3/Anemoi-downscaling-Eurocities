@@ -1,0 +1,475 @@
+config_validation: false
+run_tag: w1024_g2
+data:
+  format: zarr
+  frequency: 1h
+  timestep: ${data.frequency}
+  forcing:
+  - cos_julian_day
+  - cos_latitude
+  - cos_local_time
+  - cos_longitude
+  - insolation
+  - land_fraction_nolakes
+  - orog
+  - orog_diff
+  - sea_fraction
+  - sfturf
+  - sin_julian_day
+  - sin_latitude
+  - sin_local_time
+  - sin_longitude
+  diagnostic: null
+  residual_fields:
+  - huss
+  - pr
+  - psl
+  - tas
+  - uas
+  - vas
+  direct_prediction_fields: []
+  normalizer:
+    default: mean-std
+    std:
+    - pr
+    min-max: null
+    max: null
+    none:
+    - cos_julian_day
+    - cos_latitude
+    - cos_local_time
+    - cos_longitude
+    - insolation
+    - sin_julian_day
+    - sin_latitude
+    - sin_local_time
+    - sin_longitude
+  imputer:
+    default: none
+  processors:
+    normalizer:
+      _target_: anemoi.models.preprocessing.multi_dataset_normalizer.TopNormalizer
+      _convert_: all
+      config: ${data.normalizer}
+  num_features: null
+dataloader:
+  prefetch_factor: 2
+  pin_memory: true
+  read_group_size: 1
+  num_workers:
+    training: 4
+    validation: 1
+    test: 1
+    predict: 1
+  batch_size:
+    training: 1
+    validation: 1
+    test: 1
+    predict: 1
+  limit_batches:
+    training: null
+    validation: 1
+    test: 1
+    predict: 1
+  hres_grid_indices:
+    _target_: anemoi.training.data.grid_indices.FullGrid
+    nodes_name: ${graph.data}
+  grid_indices:
+    _target_: anemoi.training.data.grid_indices.FullGrid
+    nodes_name: ${graph.data}
+  lres_grid_indices:
+    _target_: anemoi.training.data.grid_indices.FullGrid
+    nodes_name: ${graph.lres}
+  select_in_hres:
+  - cos_julian_day
+  - cos_latitude
+  - cos_local_time
+  - cos_longitude
+  - insolation
+  - land_fraction_nolakes
+  - orog
+  - orog_diff
+  - sea_fraction
+  - sfturf
+  - sin_julian_day
+  - sin_latitude
+  - sin_local_time
+  - sin_longitude
+  training:
+    start: '2019-07-01T01:00:00'
+    end: '2019-07-25T23:00:00'
+    frequency: ${data.frequency}
+    dataset:
+      zip:
+      - dataset: ${hardware.paths.data}/${hardware.files.dataset_x}
+      - dataset: ${hardware.paths.data}/${hardware.files.dataset_y_forcings}
+      - dataset: ${hardware.paths.data}/${hardware.files.dataset_y}
+      adjust:
+      - dates
+      check_compatibility: false
+  validation:
+    start: '2019-07-26T00:00:00'
+    end: '2019-08-01T00:00:00'
+    frequency: ${data.frequency}
+    dataset: ${dataloader.training.dataset}
+  test:
+    start: '2019-08-01T00:00:00'
+    end: '2019-08-01T00:00:00'
+    frequency: ${data.frequency}
+    dataset: ${dataloader.training.dataset}
+  predict: ${dataloader.test}
+datamodule:
+  _target_: anemoi.training.data.datamodule.DownscalingAnemoiDatasetsDataModule
+hardware:
+  accelerator: auto
+  num_gpus_per_model: 2
+  num_gpus_per_node: 2
+  num_nodes: 1
+  paths:
+    data: /full1420_sqsh
+    output: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/full1420/memtest_201907/output/${run_tag}/
+    grids: /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/walps256/data/side/sub_walps256/
+    truncation: /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/full1420/data/side/
+    residual_statistics: /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/walps256/data/side/sub_walps256/
+    logs:
+      base: ${hardware.paths.output}logs/
+      wandb: ${hardware.paths.logs.base}
+      mlflow: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/mlflow/
+      tensorboard: ${hardware.paths.logs.base}tensorboard/
+    checkpoints: ${hardware.paths.output}checkpoint/
+    plots: ${hardware.paths.output}plots/
+    profiler: ${hardware.paths.output}profiler/
+    graph: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/full1420/graphs/
+  files:
+    dataset_x: eurocities-x-perfect-201907.zarr
+    dataset_x_forcings: null
+    dataset_y: eurocities-y-201907.zarr
+    dataset_y_forcings: eurocities-f-201907.zarr
+    dataset_x_for_predict: ${hardware.files.dataset_x}
+    residual_statistics: residual_stats_x_perfect_train201907.npy
+    truncation: interp_x_to_y.npz
+    truncation_inv: null
+    graph: full1420_hidden10km.pt
+    checkpoint:
+      every_n_epochs: anemoi-by_epoch-epoch_{epoch:03d}-step_{step:06d}
+      every_n_train_steps: anemoi-by_step-epoch_{epoch:03d}-step_{step:06d}
+      every_n_minutes: anemoi-by_time-epoch_{epoch:03d}-step_{step:06d}
+    warm_start: null
+graph:
+  overwrite: false
+  data: data
+  hidden: hidden
+  lres: lres
+  nodes:
+    data:
+      node_builder:
+        _target_: anemoi.graphs.nodes.AnemoiDatasetNodes
+        dataset: ${hardware.paths.data}/${hardware.files.dataset_y}
+      attributes:
+        area_weight:
+          _target_: anemoi.graphs.nodes.attributes.UniformWeights
+          norm: unit-max
+    hidden:
+      node_builder:
+        _target_: anemoi.graphs.nodes.NPZFileNodes
+        npz_file: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/full1420/graphs/hidden_fine4_355x355.npz
+      attributes:
+        area_weight:
+          _target_: anemoi.graphs.nodes.attributes.UniformWeights
+          norm: unit-max
+    lres:
+      node_builder:
+        _target_: anemoi.graphs.nodes.AnemoiDatasetNodes
+        dataset: ${hardware.paths.data}/${hardware.files.dataset_x}
+      attributes:
+        area_weight:
+          _target_: anemoi.graphs.nodes.attributes.UniformWeights
+          norm: unit-max
+  edges:
+  - source_name: data
+    target_name: hidden
+    edge_builder:
+      _target_: anemoi.graphs.edges.CutOffEdges
+      cutoff_factor: 0.8
+    attributes: ${graph.attributes.edges}
+  - source_name: hidden
+    target_name: data
+    edge_builder:
+      _target_: anemoi.graphs.edges.KNNEdges
+      num_nearest_neighbours: 3
+    attributes: ${graph.attributes.edges}
+  - source_name: hidden
+    target_name: hidden
+    edge_builder:
+      _target_: anemoi.graphs.edges.CutOffEdges
+      cutoff_factor: 1.5
+    attributes: ${graph.attributes.edges}
+  attributes:
+    nodes:
+      area_weight:
+        _target_: anemoi.graphs.nodes.attributes.UniformWeights
+        norm: unit-max
+    edges:
+      edge_length:
+        _target_: anemoi.graphs.edges.attributes.EdgeLength
+        norm: unit-std
+      edge_dirs:
+        _target_: anemoi.graphs.edges.attributes.EdgeDirection
+        norm: unit-std
+model:
+  num_channels: 1024
+  cpu_offload: false
+  keep_batch_sharded: false
+  model:
+    _target_: anemoi.models.models.AnemoiDownscalingModelEncProcDec
+    diffusion:
+      sigma_data: 1.0
+      noise_channels: 32
+      noise_cond_dim: 16
+      sigma_max: 100000.0
+      sigma_min: 0.02
+      rho: 7.0
+      log_normal_mean: -1.2
+      log_normal_std: 1.2
+      noise_embedder:
+        _target_: anemoi.models.layers.diffusion.SinusoidalEmbeddings
+        num_channels: ${model.model.diffusion.noise_channels}
+        max_period: 1000
+      inference_defaults:
+        noise_scheduler:
+          schedule_type: manual
+          sigmas:
+          - 500000.0
+          sigma_max: 500000.0
+          sigma_min: 500000.0
+          num_steps: 1
+        diffusion_sampler:
+          sampler: heun
+          S_churn: 0.0
+          S_min: 0.0
+          S_max: 1000000000000.0
+          S_noise: 1.0
+  layer_kernels:
+    LayerNorm:
+      _target_: anemoi.models.layers.normalization.ConditionalLayerNorm
+      normalized_shape: ${model.num_channels}
+      condition_shape: 16
+      w_one_bias_zero_init: true
+      autocast: false
+    Linear:
+      _target_: torch.nn.Linear
+    Activation:
+      _target_: torch.nn.GELU
+    QueryNorm:
+      _target_: anemoi.models.layers.normalization.AutocastLayerNorm
+      bias: false
+    KeyNorm:
+      _target_: anemoi.models.layers.normalization.AutocastLayerNorm
+      bias: false
+  processor:
+    _target_: anemoi.models.layers.processor.GraphTransformerProcessor
+    trainable_size: ${model.trainable_parameters.hidden2hidden}
+    sub_graph_edge_attributes: ${model.attributes.edges}
+    num_layers: 8
+    num_chunks: 2
+    mlp_hidden_ratio: 4
+    num_heads: 4
+    qk_norm: false
+    cpu_offload: ${model.cpu_offload}
+    layer_kernels: ${model.layer_kernels}
+  encoder:
+    _target_: anemoi.models.layers.mapper.GraphTransformerForwardMapper
+    trainable_size: ${model.trainable_parameters.data2hidden}
+    sub_graph_edge_attributes: ${model.attributes.edges}
+    num_chunks: 4
+    mlp_hidden_ratio: 4
+    num_heads: 4
+    qk_norm: true
+    cpu_offload: ${model.cpu_offload}
+    layer_kernels: ${model.layer_kernels}
+    shard_strategy: edges
+  decoder:
+    _target_: anemoi.models.layers.mapper.GraphTransformerBackwardMapper
+    trainable_size: ${model.trainable_parameters.hidden2data}
+    sub_graph_edge_attributes: ${model.attributes.edges}
+    num_chunks: 4
+    mlp_hidden_ratio: 4
+    num_heads: 4
+    initialise_data_extractor_zero: false
+    qk_norm: true
+    cpu_offload: ${model.cpu_offload}
+    layer_kernels: ${model.layer_kernels}
+    shard_strategy: edges
+  output_mask:
+    _target_: anemoi.training.utils.masks.NoOutputMask
+  trainable_parameters:
+    data: 0
+    hidden: 0
+    data2hidden: 0
+    hidden2data: 0
+    hidden2hidden: 0
+  attributes:
+    edges:
+    - edge_length
+    - edge_dirs
+    nodes: []
+  bounding: []
+training:
+  run_id: null
+  fork_run_id: null
+  transfer_learning: false
+  load_weights_only: false
+  deterministic: false
+  precision: bf16-mixed
+  multistep_input: 1
+  accum_grad_batches: 1
+  num_sanity_val_steps: 1
+  gradient_clip:
+    val: 1.0
+    algorithm: norm
+  swa:
+    enabled: false
+    lr: 0.0001
+  optimizer:
+    zero: false
+    kwargs:
+      weight_decay: 0.1
+      betas:
+      - 0.9
+      - 0.95
+      eps: 1.0e-07
+  model_task: anemoi.training.train.tasks.GraphDiffusionDownscaler
+  training_approach: deterministic
+  strategy:
+    _target_: anemoi.training.distributed.strategy.DDPGroupStrategy
+    num_gpus_per_model: ${hardware.num_gpus_per_model}
+    read_group_size: ${dataloader.read_group_size}
+  loss_gradient_scaling: false
+  training_loss:
+    _target_: anemoi.training.losses.WeightedMSELoss
+    scalers:
+    - general_variable
+    - node_weights
+    ignore_nans: false
+  validation_metrics:
+    mse:
+      _target_: anemoi.training.losses.MSELoss
+      scalers:
+      - node_weights
+      ignore_nans: true
+  variable_groups:
+    default: sfc
+  metrics:
+  - huss
+  - pr
+  - psl
+  - tas
+  - uas
+  - vas
+  rollout:
+    start: 1
+    epoch_increment: 0
+    max: 1
+  max_epochs: null
+  max_steps: 12
+  lr:
+    warmup: 2
+    rate: 0.0005
+    iterations: ${training.max_steps}
+    min: 3.0e-07
+  submodules_to_freeze: []
+  scalers:
+    general_variable:
+      _target_: anemoi.training.losses.scalers.GeneralVariableLossScaler
+      weights:
+        default: 1
+    nan_mask_weights:
+      _target_: anemoi.training.losses.scalers.NaNMaskScaler
+    node_weights:
+      _target_: anemoi.training.losses.scalers.GraphNodeAttributeScaler
+      nodes_name: ${graph.data}
+      nodes_attribute_name: area_weight
+      norm: unit-sum
+diagnostics:
+  plot:
+    asynchronous: true
+    datashader: true
+    frequency:
+      batch: 750
+      epoch: 10
+    parameters:
+    - tas
+    sample_idx: 0
+    precip_and_related_fields:
+    - pr
+    colormaps: {}
+    callbacks: []
+  benchmark_profiler:
+    memory:
+      enabled: false
+      steps: 5
+      warmup: 2
+      extra_plots: false
+      trace_rank0_only: false
+    time:
+      enabled: false
+      verbose: false
+    speed:
+      enabled: false
+    system:
+      enabled: false
+    model_summary:
+      enabled: false
+    snapshot:
+      enabled: false
+      steps: 4
+      warmup: 0
+  callbacks:
+  - _target_: det_callbacks.PerfMonitor
+    every_n_steps: 1
+    warmup_steps: 2
+    csv_path: ${hardware.paths.output}perf.csv
+  debug:
+    anomaly_detection: false
+  profiler: false
+  enable_checkpointing: false
+  checkpoint:
+    every_n_minutes:
+      save_frequency: 30
+      num_models_saved: 1
+    every_n_epochs:
+      save_frequency: 1
+      num_models_saved: 2
+    every_n_train_steps:
+      save_frequency: null
+      num_models_saved: 0
+  log:
+    wandb:
+      enabled: false
+      offline: false
+      log_model: false
+      project: Anemoi
+      entity: false
+      gradients: false
+      parameters: false
+    tensorboard:
+      enabled: false
+    mlflow:
+      enabled: true
+      offline: true
+      authentication: false
+      log_model: false
+      tracking_uri: null
+      experiment_name: full1420_memtest_201907
+      project_name: EUROCITIES
+      system: false
+      terminal: true
+      run_name: ${run_tag}
+      on_resume_create_child: true
+      expand_hyperparams:
+      - config
+      http_max_retries: 35
+      max_params_length: 2000
+    interval: 1
+  enable_progress_bar: true
+  print_memory_summary: true

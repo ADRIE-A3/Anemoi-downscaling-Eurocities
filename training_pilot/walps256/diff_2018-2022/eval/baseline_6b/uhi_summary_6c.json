@@ -1,0 +1,398 @@
+{
+ "diff6b_xperf_on_x_parent/jja20_tf": {
+  "milan": {
+   "night_uhi_03utc": {
+    "target": 2.4201202392578125,
+    "bil": 1.5869009494781494,
+    "det": 2.731168508529663,
+    "mem": 2.604931592941284
+   },
+   "tropical_nights": {
+    "city_target": 14.0,
+    "city_mem": 14.0,
+    "rural_target": 13.944444444444445,
+    "rural_mem": 13.999382716049382,
+    "tmin_city_bias": 0.7532958984375,
+    "tmin_rural_bias": 0.941986083984375
+   }
+  },
+  "turin": {
+   "night_uhi_03utc": {
+    "target": 2.8752026557922363,
+    "bil": 0.7458103895187378,
+    "det": 2.719268798828125,
+    "mem": 2.045192241668701
+   },
+   "tropical_nights": {
+    "city_target": 14.0,
+    "city_mem": 14.0,
+    "rural_target": 12.496402877697841,
+    "rural_mem": 13.98369304556355,
+    "tmin_city_bias": 0.7940673828125,
+    "tmin_rural_bias": 1.557952880859375
+   }
+  },
+  "lyon": {
+   "night_uhi_03utc": {
+    "target": 2.7780086994171143,
+    "bil": 1.1951904296875,
+    "det": 2.951141357421875,
+    "mem": 2.181915283203125
+   },
+   "tropical_nights": {
+    "city_target": 12.615384615384615,
+    "city_mem": 13.523076923076923,
+    "rural_target": 7.452145214521452,
+    "rural_mem": 11.366336633663366,
+    "tmin_city_bias": 1.54791259765625,
+    "tmin_rural_bias": 2.0655517578125
+   }
+  },
+  "marseille": {
+   "night_uhi_03utc": {
+    "target": 2.0979220867156982,
+    "bil": 0.3858119547367096,
+    "det": 1.8243539333343506,
+    "mem": 1.2939074039459229
+   },
+   "tropical_nights": {
+    "city_target": 14.0,
+    "city_mem": 14.0,
+    "rural_target": 12.618556701030927,
+    "rural_mem": 13.997938144329897,
+    "tmin_city_bias": 1.097015380859375,
+    "tmin_rural_bias": 1.76708984375
+   }
+  }
+ },
+ "diff6b_x_parent/jja20_tf": {
+  "milan": {
+   "night_uhi_03utc": {
+    "target": 2.4201202392578125,
+    "bil": 1.5869009494781494,
+    "det": 2.731168508529663,
+    "mem": 2.639195442199707
+   },
+   "tropical_nights": {
+    "city_target": 14.0,
+    "city_mem": 13.922448979591836,
+    "rural_target": 13.944444444444445,
+    "rural_mem": 11.661111111111111,
+    "tmin_city_bias": -2.095947265625,
+    "tmin_rural_bias": -2.351165771484375
+   }
+  },
+  "turin": {
+   "night_uhi_03utc": {
+    "target": 2.8752026557922363,
+    "bil": 0.7458103895187378,
+    "det": 2.719268798828125,
+    "mem": 3.3126068115234375
+   },
+   "tropical_nights": {
+    "city_target": 14.0,
+    "city_mem": 13.86923076923077,
+    "rural_target": 12.496402877697841,
+    "rural_mem": 7.3074340527577935,
+    "tmin_city_bias": -1.22564697265625,
+    "tmin_rural_bias": -1.774932861328125
+   }
+  },
+  "lyon": {
+   "night_uhi_03utc": {
+    "target": 2.7780086994171143,
+    "bil": 1.1951904296875,
+    "det": 2.951141357421875,
+    "mem": 3.2752912044525146
+   },
+   "tropical_nights": {
+    "city_target": 12.615384615384615,
+    "city_mem": 11.63076923076923,
+    "rural_target": 7.452145214521452,
+    "rural_mem": 5.081188118811881,
+    "tmin_city_bias": -0.56170654296875,
+    "tmin_rural_bias": -1.202850341796875
+   }
+  },
+  "marseille": {
+   "night_uhi_03utc": {
+    "target": 2.0979220867156982,
+    "bil": 0.3858119547367096,
+    "det": 1.8243539333343506,
+    "mem": 2.084638833999634
+   },
+   "tropical_nights": {
+    "city_target": 14.0,
+    "city_mem": 13.984615384615385,
+    "rural_target": 12.618556701030927,
+    "rural_mem": 9.17319587628866,
+    "tmin_city_bias": -1.229461669921875,
+    "tmin_rural_bias": -1.352691650390625
+   }
+  }
+ },
+ "diff6c_pmf_tebfix_on_x_parent/jja20_tf": {
+  "milan": {
+   "night_uhi_03utc": {
+    "target": 2.4201202392578125,
+    "bil": 1.5869009494781494,
+    "det": 2.731168508529663,
+    "mem": 2.6148719787597656
+   },
+   "tropical_nights": {
+    "city_target": 14.0,
+    "city_mem": 14.0,
+    "rural_target": 13.944444444444445,
+    "rural_mem": 13.999382716049382,
+    "tmin_city_bias": 0.76141357421875,
+    "tmin_rural_bias": 0.939666748046875
+   }
+  },
+  "turin": {
+   "night_uhi_03utc": {
+    "target": 2.8752026557922363,
+    "bil": 0.7458103895187378,
+    "det": 2.719268798828125,
+    "mem": 2.045811176300049
+   },
+   "tropical_nights": {
+    "city_target": 14.0,
+    "city_mem": 14.0,
+    "rural_target": 12.496402877697841,
+    "rural_mem": 13.985131894484413,
+    "tmin_city_bias": 0.792633056640625,
+    "tmin_rural_bias": 1.55401611328125
+   }
+  },
+  "lyon": {
+   "night_uhi_03utc": {
+    "target": 2.7780086994171143,
+    "bil": 1.1951904296875,
+    "det": 2.951141357421875,
+    "mem": 2.1874947547912598
+   },
+   "tropical_nights": {
+    "city_target": 12.615384615384615,
+    "city_mem": 13.53076923076923,
+    "rural_target": 7.452145214521452,
+    "rural_mem": 11.354455445544554,
+    "tmin_city_bias": 1.553955078125,
+    "tmin_rural_bias": 2.0665283203125
+   }
+  },
+  "marseille": {
+   "night_uhi_03utc": {
+    "target": 2.0979220867156982,
+    "bil": 0.3858119547367096,
+    "det": 1.8243539333343506,
+    "mem": 1.2945451736450195
+   },
+   "tropical_nights": {
+    "city_target": 14.0,
+    "city_mem": 14.0,
+    "rural_target": 12.618556701030927,
+    "rural_mem": 13.997938144329897,
+    "tmin_city_bias": 1.09002685546875,
+    "tmin_rural_bias": 1.75982666015625
+   }
+  }
+ },
+ "diff6c_pmf_cityfree_on_x_parent/jja20_tf": {
+  "milan": {
+   "night_uhi_03utc": {
+    "target": 2.4201202392578125,
+    "bil": 1.5869009494781494,
+    "det": 2.731168508529663,
+    "mem": 3.690704345703125
+   },
+   "tropical_nights": {
+    "city_target": 14.0,
+    "city_mem": 14.0,
+    "rural_target": 13.944444444444445,
+    "rural_mem": 13.999382716049382,
+    "tmin_city_bias": 1.78424072265625,
+    "tmin_rural_bias": 1.0677490234375
+   }
+  },
+  "turin": {
+   "night_uhi_03utc": {
+    "target": 2.8752026557922363,
+    "bil": 0.7458103895187378,
+    "det": 2.719268798828125,
+    "mem": 3.3937034606933594
+   },
+   "tropical_nights": {
+    "city_target": 14.0,
+    "city_mem": 14.0,
+    "rural_target": 12.496402877697841,
+    "rural_mem": 13.988489208633094,
+    "tmin_city_bias": 1.94232177734375,
+    "tmin_rural_bias": 1.59637451171875
+   }
+  },
+  "lyon": {
+   "night_uhi_03utc": {
+    "target": 2.7780086994171143,
+    "bil": 1.1951904296875,
+    "det": 2.951141357421875,
+    "mem": 3.5940520763397217
+   },
+   "tropical_nights": {
+    "city_target": 12.615384615384615,
+    "city_mem": 13.865384615384615,
+    "rural_target": 7.452145214521452,
+    "rural_mem": 11.48118811881188,
+    "tmin_city_bias": 2.7667236328125,
+    "tmin_rural_bias": 2.163360595703125
+   }
+  },
+  "marseille": {
+   "night_uhi_03utc": {
+    "target": 2.0979220867156982,
+    "bil": 0.3858119547367096,
+    "det": 1.8243539333343506,
+    "mem": 2.3660030364990234
+   },
+   "tropical_nights": {
+    "city_target": 14.0,
+    "city_mem": 14.0,
+    "rural_target": 12.618556701030927,
+    "rural_mem": 13.997938144329897,
+    "tmin_city_bias": 2.222412109375,
+    "tmin_rural_bias": 1.97210693359375
+   }
+  }
+ },
+ "diff6c_pmf_tebfix/jja20_tf": {
+  "milan": {
+   "night_uhi_03utc": {
+    "target": 2.4201202392578125,
+    "bil": 1.484743356704712,
+    "det": 2.4338009357452393,
+    "mem": 2.4699618816375732
+   },
+   "tropical_nights": {
+    "city_target": 14.0,
+    "city_mem": 14.0,
+    "rural_target": 13.944444444444445,
+    "rural_mem": 13.906172839506173,
+    "tmin_city_bias": -0.000762939453125,
+    "tmin_rural_bias": -0.0350341796875
+   }
+  },
+  "turin": {
+   "night_uhi_03utc": {
+    "target": 2.8752026557922363,
+    "bil": 1.241607666015625,
+    "det": 2.9246020317077637,
+    "mem": 2.8862967491149902
+   },
+   "tropical_nights": {
+    "city_target": 14.0,
+    "city_mem": 13.976923076923077,
+    "rural_target": 12.496402877697841,
+    "rural_mem": 12.506954436450838,
+    "tmin_city_bias": -0.027862548828125,
+    "tmin_rural_bias": -0.0216064453125
+   }
+  },
+  "lyon": {
+   "night_uhi_03utc": {
+    "target": 2.7780086994171143,
+    "bil": 1.584136962890625,
+    "det": 2.787752389907837,
+    "mem": 2.80340838432312
+   },
+   "tropical_nights": {
+    "city_target": 12.615384615384615,
+    "city_mem": 12.607692307692307,
+    "rural_target": 7.452145214521452,
+    "rural_mem": 7.44026402640264,
+    "tmin_city_bias": -0.017242431640625,
+    "tmin_rural_bias": -0.030914306640625
+   }
+  },
+  "marseille": {
+   "night_uhi_03utc": {
+    "target": 2.0979220867156982,
+    "bil": 0.9312177300453186,
+    "det": 2.0495517253875732,
+    "mem": 2.067612886428833
+   },
+   "tropical_nights": {
+    "city_target": 14.0,
+    "city_mem": 14.0,
+    "rural_target": 12.618556701030927,
+    "rural_mem": 12.50721649484536,
+    "tmin_city_bias": -0.0911865234375,
+    "tmin_rural_bias": -0.0595703125
+   }
+  }
+ },
+ "diff6c_pmf_cityfree/jja20_tf": {
+  "milan": {
+   "night_uhi_03utc": {
+    "target": 2.4201202392578125,
+    "bil": 0.5396553874015808,
+    "det": 2.4338009357452393,
+    "mem": 2.639059066772461
+   },
+   "tropical_nights": {
+    "city_target": 14.0,
+    "city_mem": 14.0,
+    "rural_target": 13.944444444444445,
+    "rural_mem": 13.910493827160494,
+    "tmin_city_bias": 0.1661376953125,
+    "tmin_rural_bias": -0.020965576171875
+   }
+  },
+  "turin": {
+   "night_uhi_03utc": {
+    "target": 2.8752026557922363,
+    "bil": 0.5266767144203186,
+    "det": 2.9246020317077637,
+    "mem": 3.0151355266571045
+   },
+   "tropical_nights": {
+    "city_target": 14.0,
+    "city_mem": 13.992307692307692,
+    "rural_target": 12.496402877697841,
+    "rural_mem": 12.503597122302159,
+    "tmin_city_bias": 0.05084228515625,
+    "tmin_rural_bias": -0.019256591796875
+   }
+  },
+  "lyon": {
+   "night_uhi_03utc": {
+    "target": 2.7780086994171143,
+    "bil": 0.69427490234375,
+    "det": 2.787752389907837,
+    "mem": 2.9130191802978516
+   },
+   "tropical_nights": {
+    "city_target": 12.615384615384615,
+    "city_mem": 12.707692307692307,
+    "rural_target": 7.452145214521452,
+    "rural_mem": 7.448844884488449,
+    "tmin_city_bias": 0.15203857421875,
+    "tmin_rural_bias": -0.0238037109375
+   }
+  },
+  "marseille": {
+   "night_uhi_03utc": {
+    "target": 2.0979220867156982,
+    "bil": 0.1161608025431633,
+    "det": 2.0495517253875732,
+    "mem": 2.1254029273986816
+   },
+   "tropical_nights": {
+    "city_target": 14.0,
+    "city_mem": 14.0,
+    "rural_target": 12.618556701030927,
+    "rural_mem": 12.51958762886598,
+    "tmin_city_bias": -0.0391845703125,
+    "tmin_rural_bias": -0.04486083984375
+   }
+  }
+ }
+}

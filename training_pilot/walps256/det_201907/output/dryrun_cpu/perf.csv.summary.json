@@ -1,0 +1,12 @@
+{
+ "n_steps_measured": 0,
+ "median_iter_s": null,
+ "p90_iter_s": null,
+ "median_data_wait_s": null,
+ "median_samples_per_s": null,
+ "peak_max_mem_alloc_GB": null,
+ "peak_max_mem_reserved_GB": null,
+ "gpu_total_GB": null,
+ "batch_size": 1,
+ "warmup_steps_excluded": 20
+}

@@ -1,0 +1,21 @@
+# eurocities-f-201907.yaml — anemoi-datasets 0.5.50 recipe, July 2019 pilot (EUROCITIES emulator)
+# f = 14 forcings on 1420x1420: 5 static (one time step, repeated: D27) + 9 time/position channels
+# Written by dataset_generation; tested format: scripts/05a_test_recipes.sh (job 14531028, all checks OK).
+# Build: scripts/05_build_zarrs.sbatch -> data/zarr/eurocities-f-201907.zarr
+dates:
+  start: 2019-07-01T01:00:00
+  end: 2019-08-01T00:00:00
+  frequency: 1h
+build:
+  group_by: daily        # load 24 dates at a time (a monthly group of y would need ~70 GB)
+input:
+  join:
+    - repeated_dates:
+        mode: constant
+        date: 2019-07-01T01:00:00
+        source:
+          netcdf:
+            path: /dodrio/scratch/projects/2022_200/project_output/RMIB-UGent/vsc45381_leon/GIS/analysis/ANEMOI_downscaling/dataset_generation/data/staging/f/f_static_1420.nc
+    - forcings:
+        template: ${input.join.0.repeated-dates}
+        param: [cos_latitude, sin_latitude, cos_longitude, sin_longitude, cos_julian_day, sin_julian_day, cos_local_time, sin_local_time, insolation]

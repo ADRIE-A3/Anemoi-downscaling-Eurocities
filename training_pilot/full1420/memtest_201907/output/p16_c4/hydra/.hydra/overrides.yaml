@@ -1,0 +1,11 @@
+- run_tag=p16_c4
+- hardware.num_gpus_per_model=1
+- hardware.num_gpus_per_node=1
+- model.encoder.num_chunks=4
+- model.decoder.num_chunks=4
+- model.encoder.shard_strategy=edges
+- model.decoder.shard_strategy=edges
+- model.processor.num_layers=16
+- model.processor.num_heads=8
+- model.encoder.num_heads=8
+- model.decoder.num_heads=8

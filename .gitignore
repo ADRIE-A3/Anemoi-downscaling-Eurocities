@@ -1,0 +1,33 @@
+# .gitignore — backup repo for the LUMI project folder
+#   /scratch/project_465003133/adriaens/ANEMOI_downscaling
+# WHITELIST: ignore everything, then re-allow code, configs, docs, reports and small figures.
+# Data (zarr, sqsh, npy, npz, nc), checkpoints (ckpt, pt), MLflow runs and Slurm logs are never committed;
+# they stay on LUMI scratch (and the source data on Hortense). Decision 2026-12-02 with the user: logs out.
+*
+!*/
+!.gitignore
+!*.py
+!*.sh
+!*.sbatch
+!*.slurm
+!*.yaml
+!*.yml
+!*.toml
+!*.cfg
+!*.def
+!*.ipynb
+!*.md
+!*.txt
+!*.json
+!*.csv
+!*.tsv
+!*.png
+!*.jpg
+# directories never entered (run trees, logs, data stores)
+**/mlflow/
+**/mlruns/
+**/logs/
+**/*.zarr/
+**/checkpoint/
+**/checkpoints/
+**/__pycache__/

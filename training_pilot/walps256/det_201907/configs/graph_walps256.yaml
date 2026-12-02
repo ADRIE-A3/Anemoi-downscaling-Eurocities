@@ -1,0 +1,70 @@
+# graph_walps256.yaml -- anemoi-graphs recipe for the walps256 debug run
+# Path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/det_201907/configs/graph_walps256.yaml
+# Built by scripts/02_build_graph.py -> /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/graphs/walps256_hidden10km.pt
+# The SAME node/edge definitions are copied into the training config section `graph:`
+# (only used there if the .pt file is missing; hardware.files.graph points to the .pt).
+#
+# Node sets (names are referenced by the training config: graph.data / graph.hidden / graph.lres)
+#   data   : 65,536 fine 2.5 km points (from the y zarr)   -> encoder input + decoder output
+#   hidden : 4,096 points = every 4th fine point, offset 2 (64x64, ~10 km), inside the y domain
+#   lres   : 3,249 coarse 12.5 km points (from the x zarr) -> only used to size lres_grid_indices
+# Edges
+#   data -> hidden   CutOffEdges, radius = 0.8 x (max nearest-neighbour distance of hidden ~10 km)
+#   hidden -> data   KNNEdges k=3 (as in ds-collab example)
+#   hidden -> hidden CutOffEdges, radius = 1.5 x 10 km (8 neighbours on a regular grid)
+# Attributes
+#   area_weight : UniformWeights (NOT SphericalAreaWeights: on a limited-area domain the open
+#                 spherical Voronoi cells at the boundary would get huge weights in the loss)
+#   edge_length, edge_dirs : as in the example config
+nodes:
+  data:
+    node_builder:
+      _target_: anemoi.graphs.nodes.AnemoiDatasetNodes
+      dataset: /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/walps256/data/zarr/eurocities-y-walps256-201907.zarr
+    attributes:
+      area_weight:
+        _target_: anemoi.graphs.nodes.attributes.UniformWeights
+        norm: unit-max
+  hidden:
+    node_builder:
+      _target_: anemoi.graphs.nodes.NPZFileNodes
+      npz_file: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/graphs/hidden_fine4_64x64.npz
+      lat_key: latitudes
+      lon_key: longitudes
+    attributes:
+      area_weight:
+        _target_: anemoi.graphs.nodes.attributes.UniformWeights
+        norm: unit-max
+  lres:
+    node_builder:
+      _target_: anemoi.graphs.nodes.AnemoiDatasetNodes
+      dataset: /scratch/project_465003133/adriaens/ANEMOI_downscaling/datasets/walps256/data/zarr/eurocities-x-perfect-walps256-201907.zarr
+    attributes:
+      area_weight:
+        _target_: anemoi.graphs.nodes.attributes.UniformWeights
+        norm: unit-max
+edges:
+- source_name: data
+  target_name: hidden
+  edge_builder:
+    _target_: anemoi.graphs.edges.CutOffEdges
+    cutoff_factor: 0.8
+  attributes: &edge_attrs
+    edge_length:
+      _target_: anemoi.graphs.edges.attributes.EdgeLength
+      norm: unit-std
+    edge_dirs:
+      _target_: anemoi.graphs.edges.attributes.EdgeDirection
+      norm: unit-std
+- source_name: hidden
+  target_name: data
+  edge_builder:
+    _target_: anemoi.graphs.edges.KNNEdges
+    num_nearest_neighbours: 3
+  attributes: *edge_attrs
+- source_name: hidden
+  target_name: hidden
+  edge_builder:
+    _target_: anemoi.graphs.edges.CutOffEdges
+    cutoff_factor: 1.5
+  attributes: *edge_attrs

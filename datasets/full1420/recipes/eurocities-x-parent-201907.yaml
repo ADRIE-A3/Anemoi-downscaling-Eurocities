@@ -1,0 +1,13 @@
+# eurocities-x-parent-201907.yaml — anemoi-datasets 0.5.50 recipe, July 2019 pilot (EUROCITIES emulator)
+# x_parent = EUR-12 ERA5-driven ALARO cut to cells 98-384 (pr relabelled to interval end, D12)
+# Written by dataset_generation; tested format: scripts/05a_test_recipes.sh (job 14531028, all checks OK).
+# Build: scripts/05_build_zarrs.sbatch -> data/zarr/eurocities-x-parent-201907.zarr
+dates:
+  start: 2019-07-01T01:00:00
+  end: 2019-08-01T00:00:00
+  frequency: 1h
+build:
+  group_by: daily        # load 24 dates at a time (a monthly group of y would need ~70 GB)
+input:
+  netcdf:
+    path: /dodrio/scratch/projects/2022_200/project_output/RMIB-UGent/vsc45381_leon/GIS/analysis/ANEMOI_downscaling/dataset_generation/data/staging/x_parent/x_parent_201907.nc

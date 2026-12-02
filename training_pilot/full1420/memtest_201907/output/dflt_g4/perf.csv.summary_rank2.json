@@ -1,0 +1,13 @@
+{
+ "n_steps_measured": 10,
+ "median_iter_s": 7.174431629497121,
+ "p90_iter_s": 7.179864247002115,
+ "median_data_wait_s": 0.023302631994738476,
+ "median_samples_per_s": 0.13938386364831706,
+ "peak_max_mem_alloc_GB": 33.0242862701416,
+ "peak_max_mem_reserved_GB": 54.859375,
+ "gpu_total_GB": 63.984375,
+ "batch_size": 1,
+ "warmup_steps_excluded": 2,
+ "rank": 2
+}
