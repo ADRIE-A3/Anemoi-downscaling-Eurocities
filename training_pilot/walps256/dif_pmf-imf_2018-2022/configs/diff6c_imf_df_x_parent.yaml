@@ -1,0 +1,38 @@
+# diff6c_imf_df_x_parent.yaml -- step 6c fix 2: imf diffusion (6b-2, dif_imf) fine-tuned on the DRIFT-FREE target y_df
+# Path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/dif_pmf-imf_2018-2022/configs/diff6c_imf_df_x_parent.yaml
+# Start: submit_chain.sh with DATA_SQSH = the TEB-fixed image and EXTRA_SQSH = walps256_y_df_2018-2022-tebfix.sqsh:/dfy_sqsh
+# Hydra loads diff6b_x_perfect, then diff6b_x_parent (x_parent input + x_parent residual statistics), then this file.
+# The run_tag contains 'x_parent' on purpose: 11_sample_2022.py / 14_evaluate_6b.py pick the EUR-12 input and the 6a x_parent twin.
+# WHAT CHANGES vs diff6b_x_parent (all marked (6b)/(6c)):
+#  - target y = y_df = y - LP_100km(y - M.x_parent) (scripts/22_make_ydf_zarr.py; pr unchanged), from the TEB-fixed EUROCITIES:
+#    the model is no longer asked to produce EUROCITIES weather above 100 km that EUR-12 does not have (drift), so it needs no
+#    member spread there; everything below 100 km (incl. the city's 12.5 km cell warming) is still learned.
+#  - input x and forcings f from the TEB-fixed image (x_parent is EUR-12 itself, unchanged by the TEB fix).
+#  - weights from 6b-2 epoch 20 (warm_start, load_weights_only + transfer_learning); normaliser/residual statistics = 6b-2's
+#    (persistent buffers overwritten by the loaded weights, D6b-11). Note: the residual y_df - M.x has less variance than
+#    y - M.x (no drift), so in normalised units the target is narrower than in 6b-2 training.
+#  - 4 epochs (17,520 steps), peak effective lr 2.5e-4, warm-up 500, cosine to 3e-7 (as 6b-3 and the 6c pmf runs).
+defaults:
+  - diff6b_x_parent
+  - _self_
+
+run_tag: diff6c_imf_df_x_parent   # CHANGED (6b) (6c)
+hardware:
+  paths:
+    warm_start: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/dif_pmf-imf_2018-2022/output/diff6b_x_parent/checkpoint/fd23399c0f324572a8981529ffd97cee   # CHANGED (6b) (6c)
+  files:
+    dataset_x: eurocities-x-parent-walps256-2018-2022-tebfix.zarr   # CHANGED (6b) (6c)
+    dataset_y: ../dfy_sqsh/eurocities-y-df-walps256-2018-2022-tebfix.zarr   # CHANGED (6b) (6c): drift-free target
+    dataset_y_forcings: eurocities-f-walps256-2018-2022-tebfix.zarr   # CHANGED (6b) (6c)
+    warm_start: anemoi-by_epoch-epoch_019-step_087600.ckpt   # CHANGED (6b) (6c): 6b-2, epoch 20
+training:
+  load_weights_only: True    # CHANGED (6b) (6c)
+  transfer_learning: True    # CHANGED (6b) (6c)
+  max_steps: 17520           # CHANGED (6b) (6c): 4 epochs
+  lr:
+    warmup: 500              # CHANGED (6b) (6c)
+    rate: 3.125e-5           # CHANGED (6b) (6c): effective 8 x 3.125e-5 = 2.5e-4
+    iterations: 17520        # CHANGED (6b) (6c)
+diagnostics:
+  checkpoint:
+    every_n_epochs: {save_frequency: 1, num_models_saved: 4}   # CHANGED (6b) (6c)
