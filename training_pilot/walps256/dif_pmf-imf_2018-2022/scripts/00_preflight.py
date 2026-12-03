@@ -7,6 +7,7 @@ v2 2026-11-30: P12 + fine-tune lr in P6 for warm-started runs (D6b-11).
 v3 2026-12-01: P1 checks the image(s) named by env DATA_SQSH / EXTRA_SQSH (6c runs on the TEB-fixed and city-free data).
 v4 2026-12-02: P8 maps the folder moves of the 2026-12-02 reorganisation (graphs -> common/graphs, data/side/sub_walps256 -> side)
       in the 6a template before the diff, so a relocated path is not counted as a changed setting.
+v5 2026-12-03: P2 accepts data.direct_prediction_fields (x/y variables = residual_fields + direct fields; sqrt-rain runs); backup .00_preflight_v4_backup.py
 Made from the 6a version (period_2018-2022/scripts/00_preflight.py); changes for 6b: RD, P7 (diffusion approach and sampler
 settings instead of deterministic), P8 (diff against the 6a config det6a_x_perfect.yaml, marker "(6b)").
 Run  : automatically as step 2 of slurm/train_6b.sbatch (with --quick), or yourself on a login node:
@@ -118,6 +119,10 @@ ok = (len(d0) == DATES[2] and str(d0[0]) == DATES[0] and str(d0[-1]) == DATES[1]
       and all((v == d0).all() for v in dt.values()))
 rep("P2 dates", ok, f"{len(d0)} hourly dates {d0[0]}..{d0[-1]}, identical in x/y/f")
 rf = C["data"]["residual_fields"]
+# v5 (2026-12-03, sqrt rain): x/y variables must equal residual_fields + direct_prediction_fields (disjoint), in zarr order.
+# For configs without direct fields this is the v4 check unchanged.
+dpf = list(C["data"].get("direct_prediction_fields") or [])
+rf = [v for v in list(ds["dataset_y"].variables) if v in set(rf) | set(dpf)] if not (set(rf) & set(dpf)) else rf + ["<overlap>"]
 rep("P2 variables", list(ds["dataset_x"].variables) == rf and list(ds["dataset_y"].variables) == rf
     and list(ds["dataset_y_forcings"].variables) == C["data"]["forcing"],
     f"x,y = {list(ds['dataset_y'].variables)}; f = {len(ds['dataset_y_forcings'].variables)} forcings == data.forcing")

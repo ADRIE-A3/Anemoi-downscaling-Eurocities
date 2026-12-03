@@ -1,0 +1,28 @@
+# dif_pmf_urbaug_sqrtpr.yaml -- DRY TRAINING with SQUARE-ROOT RAIN: identical to dif_pmf_urbaug_scratch.yaml except the rain treatment
+#   (user request 2026-12-03: "add two runs with sqrt rain (one pmf and one imf) identical to the dry runs but with the sqrt rain transform")
+# Path : /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/dif_pmf-imf_2018-2022/configs/dif_pmf_urbaug_sqrtpr.yaml
+# Start: slurm/run_dry_and_sqrt.sh (chain on dev-g; only if the sqrt smoke run passed scripts/37_check_sqrt_smoke.py)
+# Eval : eval/dif_pmf_urbaug_sqrtpr (own input), eval/dif_pmf_urbaug_sqrtpr_on_parent (EUR-12 input)
+# pmf from scratch, x = urban-augmented coarsened EUROCITIES, y = TEB-fixed EUROCITIES, 20 epochs.
+# Rain changes (design 2026-11-28, pyshims/pr_transform.py):
+#  - pr is predicted DIRECTLY (direct_prediction_fields: [pr]) instead of as a residual y - M.x;
+#  - the normaliser class TopNormalizerSqrtPr transforms pr to s = sqrt(max(pr,0)/c) before normalising (and back with c*max(s,0)^2),
+#    for the coarse input (input_lres) and the output; pr is in normalizer.none (s is used as is), no longer in normalizer.std;
+#  - c = 3.156604096713489e-05 kg m-2 s-1 (scripts/35_pr_sqrt_scale.py, datasets/walps256/side/pr_sqrt_scale_train2018-2021.json: var(sqrt(pr)) of the TEB-fixed target 2018-2021, so std(s) = 1).
+#  Everything else (data, schedule, residual statistics of the other 5 variables, checkpoints kept) as dif_pmf_urbaug_scratch.yaml.
+defaults:
+  - dif_pmf_urbaug_scratch
+  - _self_
+
+run_tag: dif_pmf_urbaug_sqrtpr   # CHANGED (6b) (sqrtpr)
+data:
+  residual_fields: [huss, psl, tas, uas, vas]   # CHANGED (6b) (sqrtpr): pr removed
+  direct_prediction_fields: [pr]                # CHANGED (6b) (sqrtpr)
+  normalizer:
+    std: []                                     # CHANGED (6b) (sqrtpr): was [pr]
+    none: [cos_julian_day, cos_latitude, cos_local_time, cos_longitude, insolation, sin_julian_day, sin_latitude, sin_local_time, sin_longitude, pr]   # CHANGED (6b) (sqrtpr): + pr
+  processors:
+    normalizer:
+      _target_: pr_transform.TopNormalizerSqrtPr   # CHANGED (6b) (sqrtpr)
+      sqrt_variables: [pr]                         # CHANGED (6b) (sqrtpr)
+      sqrt_scale: 3.156604096713489e-05                           # CHANGED (6b) (sqrtpr)

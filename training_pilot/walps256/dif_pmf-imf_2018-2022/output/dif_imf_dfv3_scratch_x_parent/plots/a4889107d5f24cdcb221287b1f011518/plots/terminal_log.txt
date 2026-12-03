@@ -1,0 +1,139 @@
+[2026-12-03 12:07:10,711][anemoi.training.diagnostics.mlflow.logger][INFO] - Terminal Log Path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/dif_pmf-imf_2018-2022/output/dif_imf_dfv3_scratch_x_parent/plots/a4889107d5f24cdcb221287b1f011518/plots/terminal_log.txt
+[2026-12-03 12:07:10,711][anemoi.training.diagnostics.mlflow.logger][INFO] - SLURM job id: 24233627
+[2026-12-03 12:07:10,711][anemoi.training.train.train][INFO] - Mlflow Run id: a4889107d5f24cdcb221287b1f011518
+[2026-12-03 12:07:10,711][anemoi.training.train.train][INFO] - Run id: a4889107d5f24cdcb221287b1f011518
+[2026-12-03 12:07:10,711][anemoi.training.train.train][INFO] - Parent run server2server: None
+[2026-12-03 12:07:10,712][anemoi.training.train.train][INFO] - Fork run server2server: None
+[2026-12-03 12:07:10,712][anemoi.training.train.train][INFO] - Checkpoints path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/dif_pmf-imf_2018-2022/output/dif_imf_dfv3_scratch_x_parent/checkpoint/a4889107d5f24cdcb221287b1f011518
+[2026-12-03 12:07:10,712][anemoi.training.train.train][INFO] - Plots path: /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/dif_pmf-imf_2018-2022/output/dif_imf_dfv3_scratch_x_parent/plots/a4889107d5f24cdcb221287b1f011518
+[2026-12-03 12:07:10,712][anemoi.training.train.train][INFO] - Dry run: False
+[2026-12-03 12:07:10,712][anemoi.training.train.train][INFO] - Total GPU count / model group size: 8 - NB: the learning rate will be scaled by this factor!
+[2026-12-03 12:07:10,712][anemoi.training.train.train][INFO] - Effective learning rate: 1.000e-03
+[2026-12-03 12:07:10,734][anemoi.training.diagnostics.callbacks][INFO] - Using default progress bar: TQDMProgressBar.
+[2026-12-03 12:07:10,734][anemoi.models.migrations.migrator][WARNING] - Error loading 1755530253_initial.py: No module named 'anemoi.models.migrations.migrator.scripts'; 'anemoi.models.migrations.migrator' is not a package
+[2026-12-03 12:07:10,771][anemoi.training.distributed.strategy][INFO] - DDPGroupStrategy process-group timeout: 0:30:00
+[2026-12-03 12:07:10,772][anemoi.training.train.train][INFO] - MLFlow logger enabled
+[2026-12-03 12:07:10,813][pytorch_lightning.utilities.rank_zero][INFO] - Using bfloat16 Automatic Mixed Precision (AMP)
+[2026-12-03 12:07:10,830][pytorch_lightning.utilities.rank_zero][INFO] - GPU available: True (cuda), used: True
+[2026-12-03 12:07:10,830][pytorch_lightning.utilities.rank_zero][INFO] - TPU available: False, using: 0 TPU cores
+[2026-12-03 12:07:10,830][pytorch_lightning.utilities.rank_zero][INFO] - HPU available: False, using: 0 HPUs
+[2026-12-03 12:07:11,065][anemoi.training.train.train][INFO] - Loading graph data from /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/common/graphs/walps256_hidden10km.pt
+[2026-12-03 12:07:12,380][anemoi.training.train.train][INFO] - Number of data variables: 6
+[2026-12-03 12:07:12,382][anemoi.training.train.train][INFO] - Variables: ['huss', 'pr', 'psl', 'tas', 'uas', 'vas']
+[2026-12-03 12:07:12,756][lightning_fabric.utilities.seed][INFO] - [rank: 0] Seed set to 42000
+[2026-12-03 12:07:12,765][anemoi.training.train.train][INFO] - Initial seed: Rank 0, initial seed 42000, running with random seed: 42000
+/user-software/lib/python3.12/site-packages/anemoi/datasets/usage/forwards.py:626: UserWarning: The behaviour of Zip.collect_supporting_arrays() is not well defined
+  warnings.warn(f"The behaviour of {self.__class__.__name__}.collect_supporting_arrays() is not well defined")
+[2026-12-03 12:07:17,002][anemoi.training.data.datamodule.downscalingdatamodule][INFO] - Using residual statistics for 6 variables: ['huss', 'pr', 'psl', 'tas', 'uas', 'vas']
+[2026-12-03 12:07:17,002][anemoi.training.data.datamodule.downscalingdatamodule][INFO] - Variables to be used for residuals with residual statistics: ['huss', 'pr', 'psl', 'tas', 'uas', 'vas']
+/user-software/lib/python3.12/site-packages/anemoi/datasets/usage/forwards.py:626: UserWarning: The behaviour of Zip.collect_supporting_arrays() is not well defined
+  warnings.warn(f"The behaviour of {self.__class__.__name__}.collect_supporting_arrays() is not well defined")
+[2026-12-03 12:07:17,061][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: cos_julian_day is not normalized.
+[2026-12-03 12:07:17,061][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: cos_latitude is not normalized.
+[2026-12-03 12:07:17,061][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: cos_local_time is not normalized.
+[2026-12-03 12:07:17,061][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: cos_longitude is not normalized.
+[2026-12-03 12:07:17,061][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: insolation is not normalized.
+[2026-12-03 12:07:17,061][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: sin_julian_day is not normalized.
+[2026-12-03 12:07:17,061][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: sin_latitude is not normalized.
+[2026-12-03 12:07:17,061][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: sin_local_time is not normalized.
+[2026-12-03 12:07:17,062][anemoi.models.preprocessing.multi_dataset_normalizer][INFO] - Normalizing: sin_longitude is not normalized.
+[2026-12-03 12:07:17,172][anemoi.models.models.encoder_processor_decoder][INFO] - Truncation: A_down torch.Size([65536, 3249])
+[2026-12-03 12:07:17,179][anemoi.models.layers.utils][INFO] - Linear kernel: torch.nn.Linear.
+[2026-12-03 12:07:17,181][anemoi.models.layers.utils][INFO] - LayerNorm kernel: anemoi.models.layers.normalization.ConditionalLayerNorm.
+[2026-12-03 12:07:17,182][anemoi.models.layers.utils][INFO] - Activation kernel: torch.nn.GELU.
+[2026-12-03 12:07:17,182][anemoi.models.layers.utils][INFO] - QueryNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-12-03 12:07:17,183][anemoi.models.layers.utils][INFO] - KeyNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-12-03 12:07:17,250][anemoi.models.layers.utils][INFO] - Linear kernel: torch.nn.Linear.
+[2026-12-03 12:07:17,251][anemoi.models.layers.utils][INFO] - LayerNorm kernel: anemoi.models.layers.normalization.ConditionalLayerNorm.
+[2026-12-03 12:07:17,252][anemoi.models.layers.utils][INFO] - Activation kernel: torch.nn.GELU.
+[2026-12-03 12:07:17,253][anemoi.models.layers.utils][INFO] - QueryNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-12-03 12:07:17,253][anemoi.models.layers.utils][INFO] - KeyNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-12-03 12:07:17,632][anemoi.models.layers.utils][INFO] - Linear kernel: torch.nn.Linear.
+[2026-12-03 12:07:17,633][anemoi.models.layers.utils][INFO] - LayerNorm kernel: anemoi.models.layers.normalization.ConditionalLayerNorm.
+[2026-12-03 12:07:17,634][anemoi.models.layers.utils][INFO] - Activation kernel: torch.nn.GELU.
+[2026-12-03 12:07:17,635][anemoi.models.layers.utils][INFO] - QueryNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-12-03 12:07:17,636][anemoi.models.layers.utils][INFO] - KeyNorm kernel: anemoi.models.layers.normalization.AutocastLayerNorm.
+[2026-12-03 12:07:17,829][anemoi.training.train.train][INFO] - The following submodules will NOT be trained: []
+[2026-12-03 12:07:17,852][lightning_fabric.utilities.distributed][INFO] - Initializing distributed: GLOBAL_RANK: 0, MEMBER: 1/8
+[2026-12-03 12:07:17,873][pytorch_lightning.utilities.rank_zero][INFO] - ----------------------------------------------------------------------------------------------------
+distributed_backend=nccl
+All distributed processes registered. Starting with 8 processes
+----------------------------------------------------------------------------------------------------
+[2026-12-03 12:07:19,610][pytorch_lightning.accelerators.cuda][INFO] - LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2,3,4,5,6,7]
+[2026-12-03 12:07:19,725][lightning_fabric.utilities.seed][INFO] - [rank: 0] Seed set to 42000
+/opt/miniconda3/envs/pytorch/lib/python3.12/site-packages/pytorch_lightning/utilities/model_summary/model_summary.py:231: Precision bf16-mixed is not supported by the model summary.  Estimated model size in MB will not be accurate. Using 32 bits instead.
+[2026-12-03 12:07:19,733][pytorch_lightning.callbacks.model_summary][INFO] - 
+  | Name    | Type                 | Params | Mode 
+---------------------------------------------------------
+0 | model   | AnemoiModelInterface | 62.2 M | train
+1 | loss    | WeightedMSELoss      | 0      | train
+2 | metrics | ModuleDict           | 0      | train
+---------------------------------------------------------
+62.2 M    Trainable params
+0         Non-trainable params
+62.2 M    Total params
+248.690   Total estimated model params size (MB)
+467       Modules in train mode
+0         Modules in eval mode
+[2026-12-03 12:07:19,801][anemoi.training.diagnostics.mlflow.logger][INFO] - Logging 495 parameters
+[2026-12-03 12:07:20,506][pytorch_lightning.trainer.connectors.signal_connector][INFO] - SLURM auto-requeueing enabled. Setting signal handlers.
+Sanity Checking: |          | 0/? [00:00<?, ?it/s]/opt/miniconda3/envs/pytorch/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:377: You have overridden `on_after_batch_transfer` in `LightningModule` but have passed in a `LightningDataModule`. It will use the implementation from `LightningModule` instance.
+Sanity Checking DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]/opt/miniconda3/envs/pytorch/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py:4631: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+Epoch 0:   0%|          | 1/17520 [00:00<3:09:53,  1.54it/s, v_num=1518, train_weighted_mse_loss_step=1.180]
+Epoch 0:   0%|          | 68/17520 [00:30<2:11:47,  2.21it/s, v_num=1518, train_weighted_mse_loss_step=0.717]
+Epoch 0:   1%|          | 135/17520 [01:00<2:09:19,  2.24it/s, v_num=1518, train_weighted_mse_loss_step=0.864]
+Epoch 0:   1%|          | 202/17520 [01:30<2:09:28,  2.23it/s, v_num=1518, train_weighted_mse_loss_step=0.621]
+Epoch 0:   2%|▏         | 270/17520 [02:00<2:08:35,  2.24it/s, v_num=1518, train_weighted_mse_loss_step=0.534]
+Epoch 0:   2%|▏         | 336/17520 [02:30<2:08:31,  2.23it/s, v_num=1518, train_weighted_mse_loss_step=0.361]
+Epoch 0:   2%|▏         | 389/17520 [02:54<2:07:59,  2.23it/s, v_num=1518, train_weighted_mse_loss_step=0.465]
+Epoch 0:   3%|▎         | 445/17520 [03:51<2:28:08,  1.92it/s, v_num=1518, train_weighted_mse_loss_step=0.529]
+Epoch 0:   3%|▎         | 511/17520 [04:21<2:25:11,  1.95it/s, v_num=1518, train_weighted_mse_loss_step=0.492]
+Epoch 0:   3%|▎         | 576/17520 [04:51<2:22:57,  1.98it/s, v_num=1518, train_weighted_mse_loss_step=0.463]
+Epoch 0:   4%|▎         | 644/17520 [05:21<2:20:37,  2.00it/s, v_num=1518, train_weighted_mse_loss_step=0.442]
+Epoch 0:   4%|▍         | 709/17520 [05:51<2:19:05,  2.01it/s, v_num=1518, train_weighted_mse_loss_step=0.407]
+Epoch 0:   4%|▍         | 777/17520 [06:21<2:17:06,  2.04it/s, v_num=1518, train_weighted_mse_loss_step=0.494]
+Epoch 0:   5%|▍         | 843/17520 [06:51<2:15:47,  2.05it/s, v_num=1518, train_weighted_mse_loss_step=0.566]
+Epoch 0:   5%|▌         | 911/17520 [07:21<2:14:14,  2.06it/s, v_num=1518, train_weighted_mse_loss_step=0.537]
+Epoch 0:   6%|▌         | 976/17520 [07:51<2:13:14,  2.07it/s, v_num=1518, train_weighted_mse_loss_step=0.499]
+Epoch 0:   6%|▌         | 1045/17520 [08:21<2:11:45,  2.08it/s, v_num=1518, train_weighted_mse_loss_step=0.472]
+Epoch 0:   6%|▋         | 1113/17520 [08:52<2:10:42,  2.09it/s, v_num=1518, train_weighted_mse_loss_step=0.306]
+Epoch 0:   7%|▋         | 1180/17520 [09:21<2:09:41,  2.10it/s, v_num=1518, train_weighted_mse_loss_step=0.506]
+Epoch 0:   7%|▋         | 1249/17520 [09:52<2:08:32,  2.11it/s, v_num=1518, train_weighted_mse_loss_step=0.337]
+Epoch 0:   8%|▊         | 1315/17520 [10:21<2:07:43,  2.11it/s, v_num=1518, train_weighted_mse_loss_step=0.325]
+Epoch 0:   8%|▊         | 1384/17520 [10:51<2:06:39,  2.12it/s, v_num=1518, train_weighted_mse_loss_step=0.460]
+Epoch 0:   8%|▊         | 1450/17520 [11:21<2:05:55,  2.13it/s, v_num=1518, train_weighted_mse_loss_step=0.317]
+Epoch 0:   9%|▊         | 1519/17520 [11:51<2:04:59,  2.13it/s, v_num=1518, train_weighted_mse_loss_step=0.488]
+Epoch 0:   9%|▉         | 1586/17520 [12:21<2:04:13,  2.14it/s, v_num=1518, train_weighted_mse_loss_step=0.496]
+Epoch 0:   9%|▉         | 1653/17520 [12:51<2:03:28,  2.14it/s, v_num=1518, train_weighted_mse_loss_step=0.436]
+Epoch 0:  10%|▉         | 1722/17520 [13:22<2:02:40,  2.15it/s, v_num=1518, train_weighted_mse_loss_step=0.361]
+Epoch 0:  10%|█         | 1788/17520 [13:52<2:02:02,  2.15it/s, v_num=1518, train_weighted_mse_loss_step=0.345]
+Epoch 0:  11%|█         | 1856/17520 [14:22<2:01:17,  2.15it/s, v_num=1518, train_weighted_mse_loss_step=0.335]
+Epoch 0:  11%|█         | 1921/17520 [14:52<2:00:44,  2.15it/s, v_num=1518, train_weighted_mse_loss_step=0.404]
+Epoch 0:  11%|█▏        | 1989/17520 [15:21<1:59:59,  2.16it/s, v_num=1518, train_weighted_mse_loss_step=0.332]
+Epoch 0:  12%|█▏        | 2055/17520 [15:52<1:59:25,  2.16it/s, v_num=1518, train_weighted_mse_loss_step=0.302]
+Epoch 0:  12%|█▏        | 2122/17520 [16:22<1:58:46,  2.16it/s, v_num=1518, train_weighted_mse_loss_step=0.391]
+Epoch 0:  12%|█▏        | 2188/17520 [16:52<1:58:12,  2.16it/s, v_num=1518, train_weighted_mse_loss_step=0.322]
+Epoch 0:  13%|█▎        | 2255/17520 [17:22<1:57:36,  2.16it/s, v_num=1518, train_weighted_mse_loss_step=0.358]
+Epoch 0:  13%|█▎        | 2322/17520 [17:52<1:56:58,  2.17it/s, v_num=1518, train_weighted_mse_loss_step=0.400]
+Epoch 0:  14%|█▎        | 2388/17520 [18:22<1:56:24,  2.17it/s, v_num=1518, train_weighted_mse_loss_step=0.370]
+Epoch 0:  14%|█▍        | 2455/17520 [18:52<1:55:47,  2.17it/s, v_num=1518, train_weighted_mse_loss_step=0.206]
+Epoch 0:  14%|█▍        | 2521/17520 [19:22<1:55:14,  2.17it/s, v_num=1518, train_weighted_mse_loss_step=0.434]
+Epoch 0:  15%|█▍        | 2589/17520 [19:52<1:54:36,  2.17it/s, v_num=1518, train_weighted_mse_loss_step=0.306]
+Epoch 0:  15%|█▌        | 2655/17520 [20:22<1:54:04,  2.17it/s, v_num=1518, train_weighted_mse_loss_step=0.374]
+Epoch 0:  16%|█▌        | 2723/17520 [20:52<1:53:25,  2.17it/s, v_num=1518, train_weighted_mse_loss_step=0.377]
+Epoch 0:  16%|█▌        | 2789/17520 [21:22<1:52:53,  2.17it/s, v_num=1518, train_weighted_mse_loss_step=0.322]
+Epoch 0:  16%|█▋        | 2856/17520 [21:52<1:52:17,  2.18it/s, v_num=1518, train_weighted_mse_loss_step=0.383]
+Epoch 0:  17%|█▋        | 2923/17520 [22:22<1:51:42,  2.18it/s, v_num=1518, train_weighted_mse_loss_step=0.441]
+Epoch 0:  17%|█▋        | 2989/17520 [22:52<1:51:10,  2.18it/s, v_num=1518, train_weighted_mse_loss_step=0.299]
+Epoch 0:  17%|█▋        | 3057/17520 [23:22<1:50:35,  2.18it/s, v_num=1518, train_weighted_mse_loss_step=0.247]
+Epoch 0:  18%|█▊        | 3122/17520 [23:52<1:50:05,  2.18it/s, v_num=1518, train_weighted_mse_loss_step=0.279]
+Epoch 0:  18%|█▊        | 3189/17520 [24:22<1:49:30,  2.18it/s, v_num=1518, train_weighted_mse_loss_step=0.405]
+Epoch 0:  19%|█▊        | 3255/17520 [24:52<1:49:00,  2.18it/s, v_num=1518, train_weighted_mse_loss_step=0.213]
+Epoch 0:  19%|█▉        | 3322/17520 [25:22<1:48:26,  2.18it/s, v_num=1518, train_weighted_mse_loss_step=0.252]
+Epoch 0:  19%|█▉        | 3386/17520 [25:52<1:47:59,  2.18it/s, v_num=1518, train_weighted_mse_loss_step=0.262]
+Epoch 0:  20%|█▉        | 3453/17520 [26:21<1:47:24,  2.18it/s, v_num=1518, train_weighted_mse_loss_step=0.354]
+Epoch 0:  20%|██        | 3519/17520 [26:52<1:46:55,  2.18it/s, v_num=1518, train_weighted_mse_loss_step=0.338]
+Epoch 0:  20%|██        | 3585/17520 [27:22<1:46:23,  2.18it/s, v_num=1518, train_weighted_mse_loss_step=0.281]
+Epoch 0:  21%|██        | 3650/17520 [27:52<1:45:55,  2.18it/s, v_num=1518, train_weighted_mse_loss_step=0.295]
+Epoch 0:  21%|██        | 3716/17520 [28:22<1:45:22,  2.18it/s, v_num=1518, train_weighted_mse_loss_step=0.221]

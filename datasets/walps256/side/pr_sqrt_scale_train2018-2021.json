@@ -1,0 +1,53 @@
+{
+ "y_tebfix": {
+  "n_hours": 5009,
+  "n_values": 328269824,
+  "mean_sqrt_pr": 0.0020697179523562776,
+  "var_sqrt_pr": 3.156604096713489e-05,
+  "frac_negative": 0.0,
+  "frac_wet_0p1mmh": 0.10838094274544102,
+  "max_pr": 0.02619263343513012,
+  "std_s_with_c": 1.0,
+  "mean_s_with_c": 0.3683842964720379,
+  "max_s_with_c": 28.80577237966162
+ },
+ "y_dfv3": {
+  "n_hours": 5009,
+  "n_values": 328269824,
+  "mean_sqrt_pr": 0.0020697179523562776,
+  "var_sqrt_pr": 3.156604096713489e-05,
+  "frac_negative": 0.0,
+  "frac_wet_0p1mmh": 0.10838094274544102,
+  "max_pr": 0.02619263343513012,
+  "std_s_with_c": 1.0,
+  "mean_s_with_c": 0.3683842964720379,
+  "max_s_with_c": 28.80577237966162
+ },
+ "x_parent": {
+  "n_hours": 5009,
+  "n_values": 16274241,
+  "mean_sqrt_pr": 0.0021748386956624214,
+  "var_sqrt_pr": 2.895100890805408e-05,
+  "frac_negative": 0.0,
+  "frac_wet_0p1mmh": 0.12414084318893889,
+  "max_pr": 0.019513947889208794,
+  "std_s_with_c": 0.9576830337953891,
+  "mean_s_with_c": 0.3870944936867671,
+  "max_s_with_c": 24.863514249982522
+ },
+ "x_perfect": {
+  "n_hours": 5009,
+  "n_values": 16274241,
+  "mean_sqrt_pr": 0.002261344443669393,
+  "var_sqrt_pr": 2.98015230576934e-05,
+  "frac_negative": 0.0,
+  "frac_wet_0p1mmh": 0.11803684116512715,
+  "max_pr": 0.01448365394026041,
+  "std_s_with_c": 0.9716484721137115,
+  "mean_s_with_c": 0.40249145107608486,
+  "max_s_with_c": 21.42047079757257
+ },
+ "c": 3.156604096713489e-05,
+ "definition": "c = var(sqrt(max(pr,0))) of y_tebfix, every 7th hour 2018-01-01T01..2021-12-31T23; s = sqrt(pr/c) has std 1",
+ "pr_identical_y_dfv3": true
+}

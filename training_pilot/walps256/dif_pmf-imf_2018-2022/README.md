@@ -208,3 +208,35 @@ Results: `eval/diff6b_smoke/smoke_check.md`, `smoke_maps_smoke40.png`, `smoke_ma
   3. pmf chain, alternating on dev-g with the imf post-processing (average, sampling, scoring, scripts 29/23/25);
   4. pmf post-processing.
   Estimate: ~110 GPU-h in total, ~30 h if dev-g is free.
+
+
+### 2026-12-03 midday: sqrt-rain twins + full-year 2022 evaluation; pipeline until Monday (user away until Mon 2026-12-08 morning)
+- User: "make sure the evaluation is large enough (include all unseen months)" and "add two runs with sqrt rain (one pmf and one imf),
+  identical to the dry runs but with the sqrt rain transform", sampled and scored automatically.
+- slurm/run_dry_and_sqrt.sh v1 (log logs/run_dry_and_sqrt.log, STOP logs/run_dry_and_sqrt.stop) replaces slurm/run_dry_training.sh.
+  - The old pipeline stops via logs/run_dry_training.stop once its imf chain (job 24233627 onwards) has ended. The chain itself is untouched.
+  - Order and sets are in the script header.
+  - GPU work is strictly sequential on dev-g: imf dry chain -> sqrt smoke -> pmf dry chain -> imf dry post -> imf sqrt chain -> pmf dry post
+    -> pmf sqrt chain -> sqrt posts -> pmf own-input full years.
+  - CPU scoring runs in the background (one step at a time, lock logs/.cpu_post.lock).
+- Full year 2022: every model gets y2022_p1/p2/p3 (all hours Jan-Apr / May-Aug / Sep-Dec, 4 members, AR(1) tau 6 h) on its application
+  input (EUR-12).
+  - Samples are kept in inference/<tag>/y2022_p*/ (float32, ~18 GB per part) for extra scores later.
+  - Scored as year_tf_p1..3 (imf also year_tf_df_p*) on the 'small' CPU partition; scripts 23 and 25 run on every part.
+  - The pmf models also get a full year on their own input (lowest priority, last).
+- Sqrt rain (design 2026-11-28):
+  - common/pyshims/pr_transform.py v1 (md5 855c5d5b): TopNormalizerSqrtPr, a subclass of anemoi TopNormalizer under the same key.
+    It applies s = sqrt(max(pr,0)/c) to pr before the normaliser (input_lres and output) and pr = c*max(s,0)^2 after it.
+  - pr is a direct prediction field, normalizer 'none' for pr.
+  - scripts/35_pr_sqrt_scale.py v1 (md5 ec4674bb): c = var(sqrt(pr)) of the TEB-fixed y, every 7th hour 2018-2021 = 3.156604e-05 kg m-2 s-1
+    (datasets/walps256/side/pr_sqrt_scale_train2018-2021.json). 1 mm/h -> s ~ 3.0; max 2018-2021 (94 mm/h) -> s ~ 28.8; wet (>= 0.1 mm/h) 10.8 %.
+  - scripts/36_test_pr_transform.py v1.1 (md5 9e407625): CPU unit test, 12/12 PASS (round trip, dry = 0, negative s -> 0, data_index,
+    torch.save/load, refusal without pr in normalizer.none). v1 had a test bug: data_index passed to forward.
+  - configs/dif_imf_dfv3_sqrtpr_x_parent.yaml (eval dif_imf_driftfree_v3_sqrtpr) and configs/dif_pmf_urbaug_sqrtpr.yaml
+    (eval dif_pmf_urbaug_sqrtpr, dif_pmf_urbaug_sqrtpr_on_parent): identical to the dry configs except the rain lines.
+  - configs/dif_imf_dfv3_sqrtpr_smoke_x_parent.yaml: 1-epoch smoke. scripts/37_check_sqrt_smoke.py v1 (md5 3f999073) is the go/no-go
+    for the two full sqrt trainings: finite, pr >= 0, mean pr and wet fraction within x2 of the target, and RMSE within x2 (pr x2.5)
+    of the drift-free v3 fine-tune on the same 48 h. Output eval/sqrt_smoke_check.json.
+  - scripts/00_preflight.py v5 (md5 b0980c79, backup .00_preflight_v4_backup.py): P2 accepts direct_prediction_fields; unchanged for
+    the other configs. Pre-flight of the 3 sqrt configs: 23 PASS each.
+- Estimate: ~86 h on dev-g in total, ~350 GPU-h. Expected end: Sunday 2026-12-07 if dev-g has no long queues.
