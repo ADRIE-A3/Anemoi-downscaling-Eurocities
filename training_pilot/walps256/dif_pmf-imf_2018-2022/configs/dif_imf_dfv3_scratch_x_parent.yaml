@@ -1,0 +1,24 @@
+# dif_imf_dfv3_scratch_x_parent.yaml -- DRY TRAINING (rehearsal of the final recipe, no future years yet): imf FROM SCRATCH on the
+#   drift-free target v3 (user decision 2026-12-03: "launch an optimal imf and optimal pmf dry training", scope "proven parts only")
+# Path : /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/dif_pmf-imf_2018-2022/configs/dif_imf_dfv3_scratch_x_parent.yaml
+# Start: slurm/run_dry_training.sh (chain on dev-g; DATA_SQSH = TEB-fixed image, EXTRA_SQSH = v3 target image at /dfv3_sqsh)
+# Eval folder (descriptive model name): eval/dif_imf_driftfree_v3_scratch ('parent' stays in the tag: 11_sample_2022.py picks EUR-12 input).
+# Recipe = the 6b base run diff6b_x_parent (20 epochs = 87,600 steps, warm-up 1000, peak effective lr 1e-3, cosine to the end) with
+#   the data of the v3 fine-tune (dif_imf_driftfree_v3_x_parent.yaml): x = EUR-12 (TEB-fixed image), y = drift-free target v3.
+#   NOT changed (decisions, alternatives in README): no warm start (from scratch, as the final training); residual statistics = the
+#   x_parent ones of 6b (same as all tested fine-tunes; recomputing them for y_dfv3 - x would change the scale of the target);
+#   no sqrt pr, no EMA during training (user: proven parts only). Only the last 4 epoch checkpoints are kept: their weight average
+#   (scripts/34_average_checkpoints.py) is scored next to the last epoch.
+defaults:
+  - diff6b_x_parent
+  - _self_
+
+run_tag: dif_imf_dfv3_scratch_x_parent   # CHANGED (6b) (dry)
+hardware:
+  files:
+    dataset_x: eurocities-x-parent-walps256-2018-2022-tebfix.zarr   # CHANGED (6b) (dry)
+    dataset_y: ../dfv3_sqsh/eurocities-y-dfv3-walps256-2018-2022-tebfix.zarr   # CHANGED (6b) (dry): drift-free target v3
+    dataset_y_forcings: eurocities-f-walps256-2018-2022-tebfix.zarr   # CHANGED (6b) (dry)
+diagnostics:
+  checkpoint:
+    every_n_epochs: {save_frequency: 1, num_models_saved: 4}   # CHANGED (6b) (dry): last 4 epochs (17-20) for the weight average

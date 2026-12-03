@@ -1,0 +1,21 @@
+# dif_pmf_urbaug_scratch.yaml -- DRY TRAINING (rehearsal of the final recipe, no future years yet): pmf FROM SCRATCH with the
+#   URBAN-AUGMENTED input (user decision 2026-12-03: optimal pmf = urban-aug; scope "proven parts only")
+# Path : /scratch/project_465003133/adriaens/ANEMOI_downscaling/training_pilot/walps256/dif_pmf-imf_2018-2022/configs/dif_pmf_urbaug_scratch.yaml
+# Start: slurm/run_dry_training.sh (chain on dev-g after the imf chain; DATA_SQSH = TEB-fixed image, EXTRA_SQSH = urban-aug x image at /urbaug_sqsh)
+# Eval folders: eval/dif_pmf_urbaug_scratch (own input = coarsened EUROCITIES) and eval/dif_pmf_urbaug_scratch_on_parent (EUR-12 input).
+# Recipe = the 6b base run diff6b_x_perfect (20 epochs = 87,600 steps, warm-up 1000, peak effective lr 1e-3, cosine) with the data of
+#   the urban-aug fine-tune (diff6c_pmf_urbaug.yaml): x = x_cf + a (x_std - x_cf) for tas/huss, a random in 0..1.25 per hour/cell;
+#   y = TEB-fixed EUROCITIES. Residual statistics = the x_perfect ones of 6b (as in all tested pmf runs). No warm start, no sqrt pr, no EMA.
+defaults:
+  - diff6b_x_perfect
+  - _self_
+
+run_tag: dif_pmf_urbaug_scratch   # CHANGED (6b) (dry)
+hardware:
+  files:
+    dataset_x: ../urbaug_sqsh/eurocities-x-perfect-urbaug-walps256-2018-2022-tebfix.zarr   # CHANGED (6b) (dry)
+    dataset_y: eurocities-y-walps256-2018-2022-tebfix.zarr   # CHANGED (6b) (dry): TEB-fixed target
+    dataset_y_forcings: eurocities-f-walps256-2018-2022-tebfix.zarr   # CHANGED (6b) (dry)
+diagnostics:
+  checkpoint:
+    every_n_epochs: {save_frequency: 1, num_models_saved: 4}   # CHANGED (6b) (dry): last 4 epochs (17-20) for the weight average

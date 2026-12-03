@@ -182,3 +182,29 @@ Results: `eval/diff6b_smoke/smoke_check.md`, `smoke_maps_smoke40.png`, `smoke_ma
   (summer / even), dry rain 10.4 % summer (v2 2.3 %, target 3.7 %), UHI 0.28 / -0.09.
 - Cross test on coarsened EUROCITIES: dif_imf over-corrects (Tmin -1.55 K, CRPS tas 0.81); drift-free v2 transfers (Tmin -0.02, CRPS 0.31,
   spread/skill 0.83, UHI 0.19/+0.12); dif_pmf on its own input CRPS 0.12.
+
+
+### 2026-12-03: DRY TRAINING (rehearsal of the final recipe, before the future years exist); user decisions
+- User: "launch an optimal imf and optimal pmf dry training", efficiently (few credits). Scope chosen: proven parts only. Optimal pmf = urban-aug.
+  Default sampler from now on: AR(1) tau 6 h for all variables, churn 0 (per-variable tau and churn rejected, see results_20261203_noise_v3_cross.md).
+- configs/dif_imf_dfv3_scratch_x_parent.yaml (eval name dif_imf_driftfree_v3_scratch): imf FROM SCRATCH, x = EUR-12, y = drift-free target v3.
+- configs/dif_pmf_urbaug_scratch.yaml (eval names dif_pmf_urbaug_scratch = own input, dif_pmf_urbaug_scratch_on_parent = EUR-12 input):
+  pmf FROM SCRATCH, x = urban-augmented coarsened EUROCITIES, y = TEB-fixed EUROCITIES.
+- Both = the 6b base recipe (20 epochs = 87,600 steps, warm-up 1000, peak effective lr 1e-3, cosine), only the data changed; last 4 epoch
+  checkpoints kept.
+- Decisions (alternatives):
+  - 20 epochs, not 24. The current fine-tuned models had 20 + 4 epochs. 20 is the tested base schedule and ~17 % cheaper, but it is not
+    equal-compute with those models.
+  - Residual statistics unchanged: the 6b x_parent / x_perfect files, as in every tested fine-tune. Recomputing them for y_dfv3 - x would
+    better match the smaller drift-free residual, but it is a new, untested change.
+  - No EMA during training (not built in). Instead scripts/34_average_checkpoints.py averages the weights of epochs 17-20 after training
+    (CPU, no GPU cost). Both the average and the last epoch are scored on the even months to decide whether averaging helps.
+- scripts/34_average_checkpoints.py v1.1 (md5 2b8befaa): v1 had an aliasing bug (state_dict views), caught by its own check; no output kept.
+  Tested on the 4 checkpoints of dif_imf_driftfree_v3_x_parent: checks exact, average vs last epoch 0.11 % RMS relative difference;
+  output/dif_imf_driftfree_v3_x_parent/checkpoint/c8ccc0962da6405385e4a864f76bc532/inference-avg-epoch_000-003.ckpt (not sampled yet).
+- slurm/run_dry_training.sh v1 (md5 db7ad378), log logs/run_dry_training.log, STOP logs/run_dry_training.stop. Order:
+  1. md5 + pre-flight of both configs;
+  2. imf chain (dev-g, 5 jobs);
+  3. pmf chain, alternating on dev-g with the imf post-processing (average, sampling, scoring, scripts 29/23/25);
+  4. pmf post-processing.
+  Estimate: ~110 GPU-h in total, ~30 h if dev-g is free.
