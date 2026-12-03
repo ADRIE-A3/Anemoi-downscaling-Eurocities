@@ -171,3 +171,14 @@ Results: `eval/diff6b_smoke/smoke_check.md`, `smoke_maps_smoke40.png`, `smoke_ma
   v3 = v1/v2 for tas/psl/uas/vas; humidity: clip(RH_y - LP_100km(RH_y - RH_x), 0, 1) x q_sat at the shifted tas and p_s (RH_x = EUR-12 bilinear RH on the fine grid).
 - configs/dif_imf_driftfree_v3_x_parent.yaml (md5 40f1f509): as v2, dataset_y = ../dfv3_sqsh/eurocities-y-dfv3-...zarr.
 - slurm/run_imf_driftfree_v3.sh (md5 8435e149): as v2 + sampling set jja20_tauv (per-variable tau huss=8,pr=1.3,psl=15,tas=7,uas=3,vas=3, churn 0), sampling on dev-g.
+
+
+### 2026-12-03 morning: results of the cross test, noise tests and drift-free v3 (collected; no new code)
+- Table: eval/summary/results_20261203_noise_v3_cross.md (extracted from coherent_summary_*.json, member_saturation.json, uhi_cities_6c.json, even_tf*/summary.json).
+- Churn 2.5 destroys temporal coherence (lag-1 tas/huss 0.38/0.39, target 0.86/0.88; huss hourly change x3.3): rejected.
+- Per-variable tau vs AR(1) tau 6 h: hourly change of pr/uas closer to the target (pr 0.81 -> 1.03 for v3), but pr daily q99.9 drops 31.9 -> 23.9
+  (target 30.6) and wet spells 2.56 -> 1.79 h (target 2.25). CRPS unchanged.
+- v3: huss follows EUR-12 at large scale (sc100 huss 0.10 g/kg, v2 0.78, v1 0.09), huss hourly change 1.06 (v2 1.47), RH>1.02 0.09 % / 0.36 %
+  (summer / even), dry rain 10.4 % summer (v2 2.3 %, target 3.7 %), UHI 0.28 / -0.09.
+- Cross test on coarsened EUROCITIES: dif_imf over-corrects (Tmin -1.55 K, CRPS tas 0.81); drift-free v2 transfers (Tmin -0.02, CRPS 0.31,
+  spread/skill 0.83, UHI 0.19/+0.12); dif_pmf on its own input CRPS 0.12.
